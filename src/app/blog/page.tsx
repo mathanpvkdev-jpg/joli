@@ -8,9 +8,20 @@ import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { BLOG_POSTS } from '@/lib/data';
 import { BookOpen, Clock, ChevronRight, Sparkles, FileText } from 'lucide-react';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+
 export const metadata = {
   title: 'Social Group Safety Guides & Sponsored SEO Articles | GroupHub',
   description: 'Learn how to safely join WhatsApp job groups, Telegram student communities, and explore sponsored Top 10 directory articles.',
+  alternates: {
+    canonical: `${siteUrl}/blog`,
+  },
+  openGraph: {
+    title: 'Social Group Safety Guides & SEO Directory Blog | GroupHub',
+    description: 'Guides for safe WhatsApp, Arattai, and Telegram communities plus verified local service tips across India.',
+    url: `${siteUrl}/blog`,
+    type: 'website',
+  },
 };
 
 export default function BlogIndexPage() {

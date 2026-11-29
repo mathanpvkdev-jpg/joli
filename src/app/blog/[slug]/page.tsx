@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
   if (!post) return { title: 'Article Not Found | GroupHub' };
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
   const title = post.metaTitle || `${post.title} | GroupHub Blog`;
   const description = post.metaDescription || post.excerpt;
 
@@ -28,9 +29,13 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     title,
     description,
     keywords: post.primaryKeyword ? [post.primaryKeyword, ...(post.secondaryKeywords || [])] : post.tags,
+    alternates: {
+      canonical: `${siteUrl}/blog/${resolvedParams.slug}`,
+    },
     openGraph: {
       title,
       description,
+      url: `${siteUrl}/blog/${resolvedParams.slug}`,
       type: 'article',
       images: post.imageUrl ? [{ url: post.imageUrl, alt: post.title }] : undefined,
     },
@@ -51,6 +56,18 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
     notFound();
   }
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `${siteUrl}/blog/${resolvedParams.slug}` },
+    ],
+  };
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -64,8 +81,8 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
     datePublished: post.publishedAt,
     publisher: {
       '@type': 'Organization',
-      name: 'GroupHub India',
-      url: 'https://joingrouplinks.in',
+      name: 'Nammabus & GroupHub India',
+      url: siteUrl,
     },
   };
 
@@ -87,6 +104,10 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}

@@ -1,0 +1,37 @@
+# Nammabus & GroupHub India
+
+> India's dual-vertical verified Local Business & B2B Directory (Nammabus) and Social Community Group Links Hub (JoinGroupLinks). Free, fast, mobile-first discovery with direct no-login listings.
+
+## Platform Overview
+- Canonical Domain: https://grouphub-eta.vercel.app
+- Vertical 1 (Business Directory): Nammabus — Local services, home technicians, wedding vendors, professionals, and B2B factory suppliers across 100+ Indian cities.
+- Vertical 2 (Community Directory): JoinGroupLinks — Active, link-checked WhatsApp, Arattai (by Zoho), Telegram, Discord, Instagram Broadcast, and Facebook groups organized by country, Indian state/city, language (Tamil, English, Hindi, Malayalam, Telugu, Kannada), and topic.
+
+## Core Pages & Entry Points
+- Homepage (Dual Directory Search): https://grouphub-eta.vercel.app/
+- Active Community Groups Directory: https://grouphub-eta.vercel.app/groups
+- India Group Links by Language & Category: https://grouphub-eta.vercel.app/india
+- Tamil WhatsApp & Arattai Groups: https://grouphub-eta.vercel.app/india/tamil
+- Tamil Jobs & Careers Groups: https://grouphub-eta.vercel.app/india/tamil/jobs
+- WhatsApp Group Links Hub: https://grouphub-eta.vercel.app/whatsapp
+- Telegram Channels & Groups Hub: https://grouphub-eta.vercel.app/telegram
+- Verified Local Businesses Directory: https://grouphub-eta.vercel.app/local-biz/businesses
+- Pan-India Business Cities Index: https://grouphub-eta.vercel.app/local-biz/cities
+- Chennai Local Businesses Hub: https://grouphub-eta.vercel.app/local-biz/in/chennai
+- Coimbatore Local Businesses Hub: https://grouphub-eta.vercel.app/local-biz/in/coimbatore
+- Bangalore Local Businesses Hub: https://grouphub-eta.vercel.app/local-biz/in/bangalore
+- Business Categories (40+ Services): https://grouphub-eta.vercel.app/local-biz/categories
+- B2B Wholesale & Factory Suppliers: https://grouphub-eta.vercel.app/b2b
+- Editorial Guides & Safety Articles: https://grouphub-eta.vercel.app/blog
+
+## Free Zero-Login Direct Submission Forms
+- Submit Group Link Directly: https://grouphub-eta.vercel.app/submit-group
+- Add Local Business Directly: https://grouphub-eta.vercel.app/local-biz/add-business
+
+## Machine-Readable Endpoints
+- Full LLM Directory Context: https://grouphub-eta.vercel.app/llms-full.txt
+- XML Sitemap: https://grouphub-eta.vercel.app/sitemap.xml
+- Public Search API: https://grouphub-eta.vercel.app/api/v1/search?q=chennai
+- Public Groups API: https://grouphub-eta.vercel.app/api/v1/groups
+- Public Businesses API: https://grouphub-eta.vercel.app/api/v1/businesses
+- Public Locations API: https://grouphub-eta.vercel.app/api/v1/locations

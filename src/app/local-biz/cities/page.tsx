@@ -134,7 +134,7 @@ export default function CitiesPage() {
             {filteredCities.map((city) => (
               <Link
                 key={city.id}
-                href={`/local-biz/businesses?city=${city.slug}`}
+                href={`/local-biz/in/${city.slug}`}
                 className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-lg transition-all group flex flex-col justify-between"
               >
                 <div>

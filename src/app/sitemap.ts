@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SAFE_COUNTRIES, CATEGORIES, INITIAL_GROUPS, BLOG_POSTS } from '@/lib/data';
-import { SEED_BUSINESSES } from '@/lib/local-biz/seed-data';
+import { SEED_BUSINESSES, SEED_CITIES, SEED_CATEGORIES } from '@/lib/local-biz/seed-data';
 import { SUPPORTED_LANGUAGES } from '@/lib/seo-engine';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
@@ -168,6 +168,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // 6b. Programmatic Nammabus City & Category GEO Hubs
+  const businessCityRoutes: MetadataRoute.Sitemap = SEED_CITIES.map((city) => ({
+    url: `${baseUrl}/local-biz/in/${city.slug}`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly' as const,
+    priority: 0.85,
+  }));
+
+  const businessCityCatRoutes: MetadataRoute.Sitemap = [];
+  for (const b of SEED_BUSINESSES) {
+    const citySlug = b.city_name.toLowerCase().replace(/\s+/g, '-');
+    const catMatch = SEED_CATEGORIES.find(
+      (c) => c.id === b.category_id || c.name.toLowerCase() === b.category_name.toLowerCase()
+    );
+    const cityMatch = SEED_CITIES.find(
+      (c) => c.slug === citySlug || c.name.toLowerCase() === b.city_name.toLowerCase()
+    );
+    if (cityMatch && catMatch) {
+      const targetUrl = `${baseUrl}/local-biz/in/${cityMatch.slug}/${catMatch.slug}`;
+      if (!businessCityCatRoutes.some((r) => r.url === targetUrl)) {
+        businessCityCatRoutes.push({
+          url: targetUrl,
+          lastModified: currentDate,
+          changeFrequency: 'weekly' as const,
+          priority: 0.78,
+        });
+      }
+    }
+  }
+
   // 7. Editorial SEO Blog Articles (All 25 Articles)
   const blogRoutes = BLOG_POSTS.map((b) => ({
     url: `${baseUrl}/blog/${b.slug}`,
@@ -182,6 +212,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...programmaticRoutes,
     ...groupRoutes,
     ...businessRoutes,
+    ...businessCityRoutes,
+    ...businessCityCatRoutes,
     ...blogRoutes,
   ];
 }

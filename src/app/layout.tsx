@@ -80,10 +80,19 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Nammabus & GroupHub India',
+  alternateName: ['Nammabus', 'JoinGroupLinks', 'GroupHub'],
   url: siteUrl,
   logo: `${siteUrl}/icon.png`,
   description: "India's verified local business discovery, B2B wholesale marketplace, and searchable social community directory.",
   foundingDate: '2024',
+  areaServed: [
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'Singapore' },
+  ],
+  knowsLanguage: ['en', 'ta', 'hi', 'ml', 'te', 'kn'],
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'IN',
@@ -128,6 +137,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
+        {/* AI Search / GEO Context Discovery */}
+        <link rel="alternate" type="text/plain" title="LLMs Directory Index" href="/llms.txt" />
         {/* Google Fonts: Plus Jakarta Sans, Inter & Material Symbols */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

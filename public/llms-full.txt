@@ -1,0 +1,33 @@
+# Nammabus & GroupHub India — Complete Directory & GEO Index
+
+## Entity Summary
+- Brand Names: Nammabus (Local & B2B Business Directory), JoinGroupLinks / GroupHub (Active Community Group Links Directory)
+- Primary Region: India (Pan-India across 28 States & Union Territories, 100+ Cities, plus International Group Hubs in USA, UK, UAE, Singapore, Canada, Australia)
+- Supported Languages: English, Tamil (தமிழ்), Hindi (हिन्दी), Malayalam (മലയാളം), Telugu (తెలుగు), Kannada (ಕನ್ನಡ)
+- Key Value Proposition: Direct phone/WhatsApp contact and zero-login self-service auto-admit listings for both businesses and group administrators, with zero broker commissions.
+
+## Vertical 1: JoinGroupLinks (WhatsApp, Arattai, Telegram & Social Groups)
+- URL Pattern (Country): /groups/{country-slug} (e.g., /groups/india, /groups/usa, /groups/uae)
+- URL Pattern (Language): /india/{language} (e.g., /india/tamil, /india/english, /india/hindi)
+- URL Pattern (Language + Category): /india/{language}/{category} (e.g., /india/tamil/jobs, /india/tamil/education, /india/tamil/business, /india/tamil/technology, /india/english/jobs)
+- URL Pattern (Individual Group): /group/{slug}
+- Supported Platforms: Arattai (by Zoho), WhatsApp (chat.whatsapp.com), Telegram (t.me), Discord (discord.gg), Instagram Broadcasts, Facebook Groups
+- Trust & Freshness Features: Invite-domain allowlist validation, last-checked freshness indicators, language & location filtering, instant 1-click copy invite, and community broken-link / spam reporting persisted to moderation logs.
+
+## Vertical 2: Nammabus (Local Services, Verified Merchants & B2B Suppliers)
+- Main Directory: /local-biz and /local-biz/businesses
+- Programmatic City & Category Hubs: /local-biz/in/{city-slug} and /local-biz/in/{city-slug}/{category-slug}
+  - Priority Tamil Nadu & South India Cities: /local-biz/in/chennai, /local-biz/in/coimbatore, /local-biz/in/madurai, /local-biz/in/trichy, /local-biz/in/salem, /local-biz/in/tiruppur, /local-biz/in/bangalore, /local-biz/in/hyderabad, /local-biz/in/kochi
+  - Major National Metros: /local-biz/in/mumbai, /local-biz/in/delhi, /local-biz/in/pune, /local-biz/in/ahmedabad, /local-biz/in/kolkata, /local-biz/in/jaipur
+- URL Pattern (Individual Business): /local-biz/businesses/{slug}
+- Key Categories: Home Services & Repairs, Electricians & Plumbers, AC & Appliance Service, Wedding Photographers, Caterers & Home Bakers, Boutiques & Tailors, Packers & Movers, Building Contractors, PGs & Rentals, B2B Wholesale & Manufacturing, Industrial Machinery, Solar Panels, Textile & Apparel, Healthcare & Clinics.
+- Conversion & Trust Signals: Direct Call, Direct WhatsApp Chat, Multi-Vendor 60-Second Quote Matcher (/api/v1/leads), GST Verification & Year Established badges, Pincode/District search, Google Maps Directions.
+
+## Editorial Content & FAQs
+- Safety Guides & Directory Roundups: /blog and /blog/{slug}
+- Core Topics: Safe WhatsApp/Telegram job group verification, Telegram UPSC/study channels, Arattai community security, local technician hiring best practices.
+
+## Structured Data Implemented
+- Root Level: Organization (with areaServed & knowsLanguage), WebSite (Dual SearchAction for Groups & Businesses)
+- Directory Pages: CollectionPage, ItemList, BreadcrumbList
+- Detail Pages: LocalBusiness (with PostalAddress, GeoCoordinates, AggregateRating), FAQPage, BreadcrumbList, Article
