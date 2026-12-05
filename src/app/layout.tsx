@@ -6,6 +6,7 @@ import { ADSENSE_CLIENT_ID } from '@/lib/ad-config';
 import { AdSenseAccessWallModal } from '@/components/AdSenseAccessWallModal';
 import { LegalSafetyDisclaimerModal } from '@/components/LegalSafetyDisclaimerModal';
 import { RightPageScrollLine } from '@/components/common/RightPageScrollLine';
+import { FloatingWhatsAppPopup } from '@/components/FloatingWhatsAppPopup';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -191,6 +192,8 @@ export default function RootLayout({
         <AdSenseAccessWallModal />
         {/* Right Page Loaded Scroll Line & Draggable Progress */}
         <RightPageScrollLine />
+        {/* Global Blinking WhatsApp Channel Join Popup */}
+        <FloatingWhatsAppPopup />
         {children}
       </body>
     </html>
