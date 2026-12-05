@@ -14,10 +14,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Nammabus & GroupHub – Verified Business Directory & Active Group Links',
-    template: '%s | Nammabus & GroupHub',
+    default: 'JoinGroupLinks.in – Active WhatsApp, Arattai & Telegram Group Links | Nammabus',
+    template: '%s | JoinGroupLinks.in & Nammabus',
   },
-  description: "India's verified business discovery & community directory. Find verified local merchants, home technicians, wedding photographers, caterers, tailors, B2B wholesale suppliers, and active community links on WhatsApp, Telegram & Instagram.",
+  description: "India's #1 verified community group links directory (WhatsApp, Arattai by Zoho, Telegram, Discord) and trusted local business discovery platform Nammabus.",
   keywords: [
     'WhatsApp group links India',
     'Chennai job WhatsApp groups',

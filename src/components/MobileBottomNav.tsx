@@ -4,21 +4,25 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Store,
+  Home,
   Users,
   Gamepad2,
   Building2,
   PlusCircle,
-  Flame,
 } from 'lucide-react';
 
 export const MobileBottomNav: React.FC = () => {
   const pathname = usePathname();
 
-  const isHome = pathname === '/' || pathname.startsWith('/local-biz');
-  const isGroups = pathname.startsWith('/groups');
+  const isHome = pathname === '/';
+  const isGroups =
+    pathname.startsWith('/groups') ||
+    pathname.startsWith('/group') ||
+    pathname.startsWith('/whatsapp') ||
+    pathname.startsWith('/telegram') ||
+    pathname.startsWith('/india');
   const isGames = pathname.startsWith('/games');
-  const isB2B = pathname.startsWith('/b2b');
+  const isB2B = pathname.startsWith('/b2b') || pathname.startsWith('/local-biz');
 
   return (
     <nav
@@ -26,19 +30,19 @@ export const MobileBottomNav: React.FC = () => {
       className="fixed bottom-0 left-0 right-0 z-[1050] md:hidden bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 shadow-[0_-6px_25px_rgba(0,0,0,0.08)] safe-area-bottom select-none"
     >
       <div className="max-w-md mx-auto grid grid-cols-5 gap-0.5 items-center">
-        {/* 1. Home / Directory Tab */}
+        {/* 1. Home (JoinGroupLinks) Tab */}
         <Link
           href="/"
           className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer min-h-[48px] ${
-            isHome && !isGroups && !isGames && !isB2B
-              ? 'text-blue-600 dark:text-blue-400 font-black'
+            isHome
+              ? 'text-emerald-600 dark:text-emerald-400 font-black'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
           }`}
         >
           <div className="relative">
-            <Store className="w-5 h-5" />
-            {isHome && !isGroups && !isGames && !isB2B && (
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-blue-600 dark:bg-blue-400" />
+            <Home className="w-5 h-5" />
+            {isHome && (
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             )}
           </div>
           <span className="text-[10px] tracking-tight mt-0.5 leading-none">Home</span>

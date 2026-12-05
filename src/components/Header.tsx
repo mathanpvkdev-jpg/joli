@@ -87,6 +87,7 @@ function HeaderContent() {
   const searchParams = useSearchParams();
   const currentPlatform = searchParams.get('platform')?.toLowerCase() || 'all';
   const isGroupMode =
+    (pathname === '/' && searchParams.get('tab') !== 'biz' && searchParams.get('mode') !== 'biz') ||
     pathname === '/groups' ||
     pathname.startsWith('/groups') ||
     pathname.startsWith('/group') ||
@@ -105,7 +106,6 @@ function HeaderContent() {
     searchParams.get('mode') === 'games';
 
   const isBusinessPage =
-    pathname === '/' ||
     pathname.startsWith('/local-biz') ||
     pathname.startsWith('/businesses') ||
     pathname.startsWith('/categories') ||
@@ -236,9 +236,9 @@ function HeaderContent() {
         <div className="h-[74px] max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
           {/* Left: Logo & 1st Nav Group */}
           <div className="flex items-center gap-6 sm:gap-7">
-            {/* Logo (Context-Aware: joingrouplinks.in inside Groups vs Nammabus in Business/Home) */}
+            {/* Logo (Context-Aware: joingrouplinks.in on Home & Groups vs Nammabus in Business) */}
             {isGroupMode ? (
-              <Link href="/groups" className="flex items-center gap-3 group shrink-0">
+              <Link href="/" className="flex items-center gap-3 group shrink-0">
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-green-500 flex items-center justify-center text-white shadow-md shadow-emerald-600/25 group-hover:scale-105 transition-transform">
                   <span className="material-symbols-outlined text-[24px]">hub</span>
                 </div>
@@ -283,7 +283,7 @@ function HeaderContent() {
                 href="/"
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                   isCurrent('/') && pathname === '/'
-                    ? 'bg-blue-600 text-white shadow-sm'
+                    ? 'bg-emerald-600 text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
@@ -306,12 +306,12 @@ function HeaderContent() {
               <Link
                 href="/groups"
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                  isGroupMode
+                  isGroupMode && pathname !== '/'
                     ? 'bg-emerald-600 text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                <span className={`material-symbols-outlined text-[17px] ${isGroupMode ? 'text-amber-300' : 'text-amber-500'}`}>hub</span>
+                <span className={`material-symbols-outlined text-[17px] ${isGroupMode && pathname !== '/' ? 'text-amber-300' : 'text-amber-500'}`}>hub</span>
                 <span>JoinGroupLinks</span>
               </Link>
 
