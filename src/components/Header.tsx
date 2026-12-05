@@ -90,6 +90,11 @@ function HeaderContent() {
     pathname === '/groups' ||
     pathname.startsWith('/groups') ||
     pathname.startsWith('/group') ||
+    pathname.startsWith('/whatsapp') ||
+    pathname.startsWith('/telegram') ||
+    pathname.startsWith('/india') ||
+    pathname.startsWith('/submit-group') ||
+    pathname.startsWith('/promote') ||
     searchParams.get('tab') === 'groups' ||
     searchParams.get('mode') === 'groups';
 
@@ -231,25 +236,46 @@ function HeaderContent() {
         <div className="h-[74px] max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
           {/* Left: Logo & 1st Nav Group */}
           <div className="flex items-center gap-6 sm:gap-7">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group shrink-0">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-blue-600 flex items-center justify-center text-white font-headline-md font-black text-xl shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
-                N
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5 leading-tight">
-                  <span className="font-headline-md font-black text-slate-900 dark:text-white tracking-tight text-lg sm:text-xl">
-                    Namma<span className="text-blue-600 dark:text-blue-400">bus</span>
-                  </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-extrabold border border-blue-200 dark:border-blue-800">
-                    &amp; GROUPS
+            {/* Logo (Context-Aware: joingrouplinks.in inside Groups vs Nammabus in Business/Home) */}
+            {isGroupMode ? (
+              <Link href="/groups" className="flex items-center gap-3 group shrink-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-green-500 flex items-center justify-center text-white shadow-md shadow-emerald-600/25 group-hover:scale-105 transition-transform">
+                  <span className="material-symbols-outlined text-[24px]">hub</span>
+                </div>
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-1.5 leading-tight">
+                    <span className="font-headline-md font-black text-slate-900 dark:text-white tracking-tight text-base sm:text-xl">
+                      joingrouplinks<span className="text-emerald-600 dark:text-emerald-400">.in</span>
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-extrabold border border-emerald-200 dark:border-emerald-800 hidden sm:inline">
+                      GROUPS
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-slate-400 font-semibold tracking-wide hidden sm:block">
+                    Verified WhatsApp, Arattai &amp; Telegram Links
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-400 font-semibold tracking-wide hidden sm:block">
-                  Verified Directory &amp; Links
-                </span>
-              </div>
-            </Link>
+              </Link>
+            ) : (
+              <Link href="/" className="flex items-center gap-3 group shrink-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-blue-600 flex items-center justify-center text-white font-headline-md font-black text-xl shadow-md shadow-blue-600/20 group-hover:scale-105 transition-transform">
+                  N
+                </div>
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-1.5 leading-tight">
+                    <span className="font-headline-md font-black text-slate-900 dark:text-white tracking-tight text-lg sm:text-xl">
+                      Namma<span className="text-blue-600 dark:text-blue-400">bus</span>
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-extrabold border border-blue-200 dark:border-blue-800">
+                      &amp; GROUPS
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-slate-400 font-semibold tracking-wide hidden sm:block">
+                    Verified Directory &amp; Links
+                  </span>
+                </div>
+              </Link>
+            )}
 
             {/* 1st Nav Links: Home, Nammabus, JoinGroupLinks */}
             <nav className="hidden md:flex items-center gap-2">
@@ -280,12 +306,12 @@ function HeaderContent() {
               <Link
                 href="/groups"
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
-                  isCurrent('/groups')
-                    ? 'bg-blue-600 text-white shadow-sm'
+                  isGroupMode
+                    ? 'bg-emerald-600 text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                <span className="material-symbols-outlined text-[17px] text-amber-500">hub</span>
+                <span className={`material-symbols-outlined text-[17px] ${isGroupMode ? 'text-amber-300' : 'text-amber-500'}`}>hub</span>
                 <span>JoinGroupLinks</span>
               </Link>
 
