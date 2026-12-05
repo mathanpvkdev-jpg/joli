@@ -151,6 +151,8 @@ export interface BlogPost {
   excerpt: string;
   content: string;
   category: string;
+  cluster?: string;
+  geoAnswer?: string;
   author: string;
   readTime: string;
   publishedAt: string;

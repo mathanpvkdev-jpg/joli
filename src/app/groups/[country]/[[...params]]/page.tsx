@@ -410,6 +410,54 @@ export default async function DynamicGeoGroupPage({ params }: PageProps) {
 
               <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-emerald-600" />
+                  <span>
+                    {stateName
+                      ? `Explore Cities in ${stateName}`
+                      : `Explore ${countryObj.name} Regional States & Tamil Nadu Hubs`}
+                  </span>
+                </h3>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {(stateSlug
+                    ? countryObj.states.find((s) => s.slug === stateSlug)?.cities.map((c) => ({
+                        label: `${c.name} Groups`,
+                        href: `/groups/${countryObj.slug}/${stateSlug}/${c.slug}`,
+                        active: citySlug === c.slug,
+                      })) || []
+                    : [
+                        ...countryObj.states.slice(0, 8).map((s) => ({
+                          label: s.name,
+                          href: `/groups/${countryObj.slug}/${s.slug}`,
+                          active: stateSlug === s.slug,
+                        })),
+                        ...(countryObj.slug === 'india'
+                          ? (countryObj.states
+                              .find((s) => s.slug === 'tamil-nadu')
+                              ?.cities.map((c) => ({
+                                label: `${c.name} (TN)`,
+                                href: `/india/tamil-nadu/${c.slug}`,
+                                active: false,
+                              })) || [])
+                          : []),
+                      ]
+                  ).map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
+                        item.active
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <Tag className="w-4 h-4 text-blue-600" />
                   <span>Popular {langPrefix}Group Categories</span>
                 </h3>

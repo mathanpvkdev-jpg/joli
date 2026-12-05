@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date('2026-11-26');
 
   // 1. Fetch live user-generated groups & businesses from Supabase safely
-  let liveGroupEntries: Array<{ slug: string; language?: string; category_name?: string; country?: string; updated_at?: string }> = [];
+  let liveGroupEntries: Array<{ slug: string; language?: string; category_name?: string; country?: string; state?: string; city?: string; updated_at?: string }> = [];
   let liveBizEntries: Array<{ slug: string; updated_at?: string }> = [];
 
   if (isSupabaseConfigured && supabase) {
@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const [grpRes, bizRes] = await Promise.all([
         supabase
           .from('groups')
-          .select('slug, language, category_name, country, updated_at')
+          .select('slug, language, category_name, country, state, city, updated_at')
           .eq('status', 'approved')
           .limit(500),
         supabase
@@ -37,13 +37,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Merge static & live groups deduplicated by slug
-  const mergedGroupsMap = new Map<string, { slug: string; language: string; category: string; country: string; updatedAt: string }>();
+  const mergedGroupsMap = new Map<string, { slug: string; language: string; category: string; country: string; state: string; city: string; updatedAt: string }>();
   for (const g of INITIAL_GROUPS) {
     mergedGroupsMap.set(g.slug, {
       slug: g.slug,
       language: g.language || 'English',
       category: g.category || 'Technology',
       country: g.country || 'India',
+      state: g.state || '',
+      city: g.city || '',
       updatedAt: g.updatedAt || '2026-11-26',
     });
   }
@@ -54,6 +56,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         language: lg.language || 'English',
         category: lg.category_name || 'Technology',
         country: lg.country || 'India',
+        state: lg.state || '',
+        city: lg.city || '',
         updatedAt: lg.updated_at || '2026-11-26',
       });
     }
@@ -152,6 +156,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // 4b. Programmatic India State & City Hubs (e.g., /india/tamil-nadu, /india/tamil-nadu/chennai)
+  const indiaCountry = SAFE_COUNTRIES.find((c) => c.slug === 'india');
+  const stateCityRoutes: MetadataRoute.Sitemap = [];
+  if (indiaCountry) {
+    for (const st of indiaCountry.states) {
+      const stateHasGroups = allGroups.some(
+        (g) => g.country.toLowerCase() === 'india' && (g.state || '').toLowerCase() === st.name.toLowerCase()
+      );
+      if (stateHasGroups || st.slug === 'tamil-nadu') {
+        stateCityRoutes.push({
+          url: `${baseUrl}/india/${st.slug}`,
+          lastModified: currentDate,
+          changeFrequency: 'daily' as const,
+          priority: st.slug === 'tamil-nadu' ? 0.9 : 0.8,
+        });
+      }
+      for (const ct of st.cities) {
+        const cityHasGroups = allGroups.some(
+          (g) => (g.country.toLowerCase() === 'india' && (g.city || '').toLowerCase() === ct.name.toLowerCase())
+        );
+        if (cityHasGroups || st.slug === 'tamil-nadu') {
+          stateCityRoutes.push({
+            url: `${baseUrl}/india/${st.slug}/${ct.slug}`,
+            lastModified: currentDate,
+            changeFrequency: 'weekly' as const,
+            priority: st.slug === 'tamil-nadu' ? 0.85 : 0.78,
+          });
+        }
+      }
+    }
+  }
+
   // 5. Individual Verified Group Detail Pages (Static + Live UGC)
   const groupRoutes = allGroups.map((g) => ({
     url: `${baseUrl}/group/${g.slug}`,
@@ -210,6 +246,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...countryRoutes,
     ...programmaticRoutes,
+    ...stateCityRoutes,
     ...groupRoutes,
     ...businessRoutes,
     ...businessCityRoutes,

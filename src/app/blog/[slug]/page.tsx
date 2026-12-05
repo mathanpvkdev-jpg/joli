@@ -6,8 +6,11 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
+import { GroupCard } from '@/components/GroupCard';
 import { BLOG_POSTS } from '@/lib/data';
-import { BookOpen, Clock, Calendar, ChevronRight, HelpCircle, ArrowRight, Tag, ShieldCheck } from 'lucide-react';
+import { GroupStore } from '@/lib/groups/store';
+import { buildGroupItemListSchema } from '@/lib/seo-engine';
+import { BookOpen, Clock, Calendar, ChevronRight, HelpCircle, ArrowRight, Tag, ShieldCheck, Users } from 'lucide-react';
 
 interface ArticlePageProps {
   params: Promise<{
@@ -21,7 +24,33 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
   if (!post) return { title: 'Article Not Found | GroupHub' };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joli-pi.vercel.app';
+
+  const allGroups = await GroupStore.getGroups();
+  const matchTokens = [
+    post.primaryKeyword || '',
+    post.category,
+    ...post.tags,
+  ]
+    .join(' ')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w.length > 3 && !['whatsapp', 'group', 'groups', 'links', 'india', 'active'].includes(w));
+
+  const scoredGroups = allGroups
+    .map((g) => {
+      const hay = `${g.name} ${g.description} ${g.category} ${g.language} ${g.city || ''} ${g.state || ''}`.toLowerCase();
+      const score = matchTokens.reduce((acc, tok) => (hay.includes(tok) ? acc + 1 : acc), 0);
+      return { g, score };
+    })
+    .sort((a, b) => b.score - a.score || (b.g.viewsCount || 0) - (a.g.viewsCount || 0));
+
+  const matchingGroups = scoredGroups.slice(0, 4).map((x) => x.g);
+
+  const itemListSchema =
+    matchingGroups.length > 0
+      ? buildGroupItemListSchema(siteUrl, `${post.title} – Featured Communities`, matchingGroups)
+      : null;
   const title = post.metaTitle || `${post.title} | GroupHub Blog`;
   const description = post.metaDescription || post.excerpt;
 
@@ -56,7 +85,33 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joli-pi.vercel.app';
+
+  const allGroups = await GroupStore.getGroups();
+  const matchTokens = [
+    post.primaryKeyword || '',
+    post.category,
+    ...post.tags,
+  ]
+    .join(' ')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w.length > 3 && !['whatsapp', 'group', 'groups', 'links', 'india', 'active'].includes(w));
+
+  const scoredGroups = allGroups
+    .map((g) => {
+      const hay = `${g.name} ${g.description} ${g.category} ${g.language} ${g.city || ''} ${g.state || ''}`.toLowerCase();
+      const score = matchTokens.reduce((acc, tok) => (hay.includes(tok) ? acc + 1 : acc), 0);
+      return { g, score };
+    })
+    .sort((a, b) => b.score - a.score || (b.g.viewsCount || 0) - (a.g.viewsCount || 0));
+
+  const matchingGroups = scoredGroups.slice(0, 4).map((x) => x.g);
+
+  const itemListSchema =
+    matchingGroups.length > 0
+      ? buildGroupItemListSchema(siteUrl, `${post.title} – Featured Communities`, matchingGroups)
+      : null;
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -116,6 +171,12 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      {itemListSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
         />
       )}
       <Header />
@@ -185,6 +246,38 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
             className="prose prose-slate dark:prose-invert max-w-none text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-4"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
+
+          {/* Live Matching Verified Public Groups + Editorial Verification Box */}
+          {matchingGroups.length > 0 && (
+            <div className="pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Users className="w-5 h-5 text-emerald-500" />
+                  <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                    Verified Public Groups Related to This Topic
+                  </h2>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Reviewed &amp; Domain-Validated</span>
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {matchingGroups.map((grp) => (
+                  <GroupCard key={grp.id} group={grp} />
+                ))}
+              </div>
+              <div className="text-right">
+                <Link
+                  href="/groups"
+                  className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline"
+                >
+                  <span>Browse All Active Groups</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          )}
 
           {/* FAQs Section */}
           {post.faqs && post.faqs.length > 0 && (

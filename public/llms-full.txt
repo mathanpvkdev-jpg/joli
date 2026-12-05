@@ -23,9 +23,10 @@
 - Key Categories: Home Services & Repairs, Electricians & Plumbers, AC & Appliance Service, Wedding Photographers, Caterers & Home Bakers, Boutiques & Tailors, Packers & Movers, Building Contractors, PGs & Rentals, B2B Wholesale & Manufacturing, Industrial Machinery, Solar Panels, Textile & Apparel, Healthcare & Clinics.
 - Conversion & Trust Signals: Direct Call, Direct WhatsApp Chat, Multi-Vendor 60-Second Quote Matcher (/api/v1/leads), GST Verification & Year Established badges, Pincode/District search, Google Maps Directions.
 
-## Editorial Content & FAQs
-- Safety Guides & Directory Roundups: /blog and /blog/{slug}
-- Core Topics: Safe WhatsApp/Telegram job group verification, Telegram UPSC/study channels, Arattai community security, local technician hiring best practices.
+## Editorial Content & 50 Cluster A–F SEO + GEO Guides
+- Safety Guides & Directory Roundups: /blog and /blog/{slug} (75 total articles including all 50 Cluster A–F SEO & GEO guides)
+- Clusters Covered: Main WhatsApp Group Links, Education & Student Exams (NEET, JEE, UPSC, TNPSC), Jobs & Careers (India, IT Freshers, WFH, Chennai, Bangalore), Business & Tech (Entrepreneurs, MSME, Digital Marketing, AI/ML, Freelancing, Startups, Finance), Regional Languages (Tamil, Telugu, Malayalam, Kannada, Hindi, Marathi, Tamil Nadu 10 Cities, NRI), and Entertainment & Lifestyle (Cricket, Gaming, Movies, Photography, Travel, Fitness)
+- Tamil Nadu 10-City Group Hubs: /india/tamil-nadu, /india/tamil-nadu/chennai, /india/tamil-nadu/coimbatore, /india/tamil-nadu/madurai, /india/tamil-nadu/tiruppur, /india/tamil-nadu/salem, /india/tamil-nadu/trichy, /india/tamil-nadu/erode, /india/tamil-nadu/hosur, /india/tamil-nadu/vellore, /india/tamil-nadu/chengalpattu
 
 ## Structured Data Implemented
 - Root Level: Organization (with areaServed & knowsLanguage), WebSite (Dual SearchAction for Groups & Businesses)
