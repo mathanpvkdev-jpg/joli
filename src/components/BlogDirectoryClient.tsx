@@ -11,12 +11,16 @@ interface BlogDirectoryClientProps {
 
 const CLUSTER_TABS = [
   'All',
-  'Cluster A: Main WhatsApp Links',
-  'Cluster B: Education & Students',
-  'Cluster C: Jobs & Careers',
-  'Cluster D: Business & Tech',
-  'Cluster E: Regional & Languages',
-  'Cluster F: Entertainment & Lifestyle',
+  'A. General WhatsApp Groups',
+  'B. Education & Students',
+  'C. Jobs & Careers',
+  'D. Business & Finance',
+  'E. Regional & Languages',
+  'F. Entertainment & Gaming',
+  'G. Technology & Software',
+  'H. Lifestyle & Communities',
+  'I. WhatsApp Guides',
+  'J. GEO & AI-Search Content',
   'Business & Other Guides',
 ];
 

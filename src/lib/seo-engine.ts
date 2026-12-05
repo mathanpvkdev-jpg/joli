@@ -14,6 +14,10 @@ export const SUPPORTED_LANGUAGES: LanguageTaxonomy[] = [
   { slug: 'malayalam', name: 'Malayalam', nativeName: 'മലയാളം', primaryKeyword: 'Malayalam WhatsApp Group Links' },
   { slug: 'telugu', name: 'Telugu', nativeName: 'తెలుగు', primaryKeyword: 'Telugu WhatsApp Group Links' },
   { slug: 'kannada', name: 'Kannada', nativeName: 'ಕನ್ನಡ', primaryKeyword: 'Kannada WhatsApp Group Links' },
+  { slug: 'marathi', name: 'Marathi', nativeName: 'मराठी', primaryKeyword: 'Marathi WhatsApp Group Links' },
+  { slug: 'bengali', name: 'Bengali', nativeName: 'বাংলা', primaryKeyword: 'Bengali WhatsApp Group Links' },
+  { slug: 'punjabi', name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ', primaryKeyword: 'Punjabi WhatsApp Group Links' },
+  { slug: 'gujarati', name: 'Gujarati', nativeName: 'ગુજરાતી', primaryKeyword: 'Gujarati WhatsApp Group Links' },
 ];
 
 export const PRIORITY_90_DAY_CLUSTERS = [

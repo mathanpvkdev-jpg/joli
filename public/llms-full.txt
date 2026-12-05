@@ -3,7 +3,7 @@
 ## Entity Summary
 - Brand Names: Nammabus (Local & B2B Business Directory), JoinGroupLinks / GroupHub (Active Community Group Links Directory)
 - Primary Region: India (Pan-India across 28 States & Union Territories, 100+ Cities, plus International Group Hubs in USA, UK, UAE, Singapore, Canada, Australia)
-- Supported Languages: English, Tamil (தமிழ்), Hindi (हिन्दी), Malayalam (മലയാളം), Telugu (తెలుగు), Kannada (ಕನ್ನಡ)
+- Supported Languages: English, Tamil (தமிழ்), Hindi (हिन्दी), Malayalam (മലയാളം), Telugu (తెలుగు), Kannada (ಕನ್ನಡ), Marathi (मराठी), Bengali (বাংলা), Punjabi (ਪੰਜਾਬੀ), Gujarati (ગુજરાતી)
 - Key Value Proposition: Direct phone/WhatsApp contact and zero-login self-service auto-admit listings for both businesses and group administrators, with zero broker commissions.
 
 ## Vertical 1: JoinGroupLinks (WhatsApp, Arattai, Telegram & Social Groups)
@@ -23,9 +23,19 @@
 - Key Categories: Home Services & Repairs, Electricians & Plumbers, AC & Appliance Service, Wedding Photographers, Caterers & Home Bakers, Boutiques & Tailors, Packers & Movers, Building Contractors, PGs & Rentals, B2B Wholesale & Manufacturing, Industrial Machinery, Solar Panels, Textile & Apparel, Healthcare & Clinics.
 - Conversion & Trust Signals: Direct Call, Direct WhatsApp Chat, Multi-Vendor 60-Second Quote Matcher (/api/v1/leads), GST Verification & Year Established badges, Pincode/District search, Google Maps Directions.
 
-## Editorial Content & 50 Cluster A–F SEO + GEO Guides
-- Safety Guides & Directory Roundups: /blog and /blog/{slug} (75 total articles including all 50 Cluster A–F SEO & GEO guides)
-- Clusters Covered: Main WhatsApp Group Links, Education & Student Exams (NEET, JEE, UPSC, TNPSC), Jobs & Careers (India, IT Freshers, WFH, Chennai, Bangalore), Business & Tech (Entrepreneurs, MSME, Digital Marketing, AI/ML, Freelancing, Startups, Finance), Regional Languages (Tamil, Telugu, Malayalam, Kannada, Hindi, Marathi, Tamil Nadu 10 Cities, NRI), and Entertainment & Lifestyle (Cricket, Gaming, Movies, Photography, Travel, Fitness)
+## Editorial Content & 100 Cluster A–J SEO + GEO Guides
+- Safety Guides & Directory Roundups: /blog and /blog/{slug} (125 total articles including all 100 Cluster A–J SEO & GEO guides)
+- Clusters Covered:
+  - A. General WhatsApp Groups (10 articles: Main India Directory, Best 2026, Free Links, Latest Updates, Popular, Active, Public vs Private, Interests, New, Discovery)
+  - B. Education & Students (12 articles: Indian Students, School, College, NEET, JEE, UPSC, TNPSC, SSC/Railway, Banking, English Learning, Coding, Competitive Study Material)
+  - C. Jobs & Careers (12 articles: India Vacancies, Govt Alerts, Private Jobs, IT Freshers, WFH, Internships, Chennai, Bangalore, Coimbatore, Resume/Interview, Walk-in Interviews, Freelance)
+  - D. Business & Finance (10 articles: Entrepreneurs, Small Business, Startup Founders, Digital Marketing, Affiliate Marketing, E-commerce Sellers, Meesho Sellers, Stock Market Learning, Personal Finance, Business Networking)
+  - E. Regional & Languages (15 articles: Tamil, Telugu, Malayalam, Kannada, Hindi, Marathi, Bengali, Punjabi, Gujarati, Tamil Nadu, Kerala, Andhra Pradesh, Telangana, Chennai, Coimbatore)
+  - F. Entertainment & Gaming (10 articles: Cricket, IPL Fan, BGMI, Free Fire, Esports, Indian Movies, Tamil Cinema, Telugu Cinema, Music Lovers, Comedy/Memes)
+  - G. Technology & Software (10 articles: Tech Enthusiasts, AI & Machine Learning, Python, Web Dev, WordPress, Android Tips, Mobile Photography, Cybersecurity, UI/UX Design, SaaS & Indie Hackers)
+  - H. Lifestyle & Communities (8 articles: Travel India, Fitness & Gym, Cooking & Recipes, Health & Wellness, Book Readers, Pets & Animal Lovers, Photography & Reels, Hobby/Creative)
+  - I. WhatsApp Guides (8 articles: Join Link Safely, Create Invite Link, Reset Revoked Link, Submit Group Link, Verify Group Before Joining, Fix Expired/Full Errors, Admin Rules for Growing Communities, Groups vs Channels)
+  - J. GEO & AI-Search Content (5 articles: Best Active Directories India, Regional Language Communities Guide, How Students/Job Seekers Use Communities, Trust & Safety Guidelines, Complete Platform Directory Index)
 - Tamil Nadu 10-City Group Hubs: /india/tamil-nadu, /india/tamil-nadu/chennai, /india/tamil-nadu/coimbatore, /india/tamil-nadu/madurai, /india/tamil-nadu/tiruppur, /india/tamil-nadu/salem, /india/tamil-nadu/trichy, /india/tamil-nadu/erode, /india/tamil-nadu/hosur, /india/tamil-nadu/vellore, /india/tamil-nadu/chengalpattu
 
 ## Structured Data Implemented
