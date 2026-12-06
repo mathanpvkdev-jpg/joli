@@ -1,6 +1,6 @@
 export interface AdSlotConfig {
   slotId: string;
-  format: 'auto' | 'fluid' | 'rectangle' | 'horizontal' | 'vertical';
+  format: 'auto' | 'fluid' | 'rectangle' | 'horizontal' | 'vertical' | 'autorelaxed';
   label: string;
   className?: string;
   responsive?: boolean;
@@ -50,11 +50,11 @@ export const AD_SLOTS: Record<string, AdSlotConfig> = {
     responsive: true,
   },
   betweenSections: {
-    slotId: '1000000005',
-    format: 'horizontal',
-    label: 'Between-Sections Banner Ad',
-    className: 'w-full min-h-[100px] my-8',
-    responsive: true,
+    slotId: '1066035505',
+    format: 'autorelaxed',
+    label: 'Multiplex Ad Unit (1066035505)',
+    className: 'w-full min-h-[120px] my-6',
+    responsive: false,
   },
   bottomStickyAnchor: {
     slotId: '1000000006',

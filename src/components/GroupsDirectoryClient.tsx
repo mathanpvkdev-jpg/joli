@@ -13,6 +13,7 @@ import { GroupStore } from '@/lib/groups/store';
 import { ENABLE_GOOGLE_FORMS } from '@/lib/forms-config';
 import { SUPPORTED_LANGUAGES } from '@/lib/seo-engine';
 import { GroupCard } from '@/components/GroupCard';
+import { AdSenseUnit } from '@/components/AdSenseUnit';
 
 const GROUP_LANGUAGES = ['All', ...SUPPORTED_LANGUAGES.map((l) => l.name)];
 
@@ -536,6 +537,9 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                 ))}
               </div>
             )}
+
+            {/* Google AdSense Multiplex Ad Unit (1066035505) */}
+            <AdSenseUnit slotKey="betweenSections" />
 
             {/* Cross-Vertical Discovery Banner: Groups -> Nammabus Local Business Directory */}
             <div className="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-emerald-600/10 border border-blue-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

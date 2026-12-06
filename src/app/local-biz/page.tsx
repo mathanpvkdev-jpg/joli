@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { LocalBizStore } from '@/lib/local-biz/store';
 import { Business, Category, City, Product } from '@/types/local-biz';
 import { SEED_CATEGORIES, SEED_CITIES, SEED_PROFESSIONALS } from '@/lib/local-biz/seed-data';
@@ -575,6 +576,10 @@ export default function LocalBizHomePage() {
               </div>
             </div>
           </section>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-gutter">
+          <AdSenseUnit slotKey="betweenSections" />
         </div>
       </main>
 

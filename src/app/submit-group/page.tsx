@@ -472,7 +472,7 @@ export default function SubmitGroupPage() {
           </div>
         </section>
 
-        <AdSenseUnit slotKey="inArticle" />
+        <AdSenseUnit slotKey="betweenSections" />
       </main>
 
       <Footer />

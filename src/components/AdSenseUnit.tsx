@@ -24,7 +24,6 @@ export const AdSenseUnit: React.FC<AdSenseUnitProps> = ({ slotKey, className = '
     }
   }, [isRealSlot]);
 
-  // Do not render dummy placeholder boxes or push invalid slot IDs so Google Auto Ads run cleanly
   if (!isRealSlot) {
     return null;
   }
@@ -41,12 +40,14 @@ export const AdSenseUnit: React.FC<AdSenseUnitProps> = ({ slotKey, className = '
 
       <div className="relative overflow-hidden rounded-xl">
         <ins
-          className="adsbygoogle block"
+          className="adsbygoogle"
           style={{ display: 'block' }}
+          data-ad-format={slot.format}
           data-ad-client={ADSENSE_CLIENT_ID}
           data-ad-slot={slot.slotId}
-          data-ad-format={slot.format}
-          data-full-width-responsive={slot.responsive ? 'true' : 'false'}
+          {...(slot.format !== 'autorelaxed' && slot.responsive
+            ? { 'data-full-width-responsive': 'true' }
+            : {})}
         />
       </div>
     </div>
