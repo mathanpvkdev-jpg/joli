@@ -1,79 +1,95 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 
 /**
  * RightPageScrollLine:
- * A stylish, modern vertical scroll line positioned on the right edge of the page.
- * Displays page loaded/scroll percentage with an interactive draggable handle
- * ("drag down like scroll line small stylish").
+ * Vertical interactive scroll progress bar on the right edge of the viewport.
+ * On group detail pages (#join-section present), displays clear STEP 1 -> STEP 2
+ * markers and maps dragging the scrollbar directly down to reach STEP 2 cleanly.
  */
 export const RightPageScrollLine: React.FC = () => {
+  const pathname = usePathname();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [isScrolling, setIsScrolling] = useState(false);
   const [isScrollable, setIsScrollable] = useState(false);
+  const [hasJoinSteps, setHasJoinSteps] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
-  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Calculate current page scroll progress (0% - 100%)
+  const getTargetScrollRange = useCallback(() => {
+    if (typeof window === 'undefined') {
+      return { maxScroll: 0, hasSteps: false };
+    }
+    const doc = document.documentElement;
+    const fullMaxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+    const step2El = document.getElementById('join-section');
+
+    if (step2El) {
+      const rect = step2El.getBoundingClientRect();
+      const absTop = rect.top + (window.scrollY || doc.scrollTop || 0);
+      const step2TargetY = Math.min(
+        fullMaxScroll,
+        Math.max(180, absTop - Math.round(window.innerHeight * 0.22))
+      );
+      return { maxScroll: step2TargetY, hasSteps: true };
+    }
+
+    return { maxScroll: fullMaxScroll, hasSteps: false };
+  }, []);
+
+  // Calculate current scroll progress (0% - 100% toward Step 2 or Page End)
   const updateScrollProgress = useCallback(() => {
     if (typeof window === 'undefined') return;
     const doc = document.documentElement;
     const scrollTop = window.scrollY || doc.scrollTop || 0;
-    const scrollHeight = doc.scrollHeight || 0;
-    const clientHeight = window.innerHeight || doc.clientHeight || 0;
-    const maxScroll = scrollHeight - clientHeight;
+    const fullMax = doc.scrollHeight - window.innerHeight;
+    const { maxScroll, hasSteps } = getTargetScrollRange();
 
-    if (maxScroll > 150) {
+    setHasJoinSteps(hasSteps);
+
+    if (fullMax > 120 && maxScroll > 0) {
       setIsScrollable(true);
       const progress = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
       setScrollProgress(progress);
     } else {
       setIsScrollable(false);
     }
-  }, []);
+  }, [getTargetScrollRange]);
 
-  // Listen for scroll & resize events
   useEffect(() => {
-    const handleScroll = () => {
-      updateScrollProgress();
-      setIsScrolling(true);
-      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-      scrollTimeoutRef.current = setTimeout(() => {
-        setIsScrolling(false);
-      }, 1200);
-    };
-
     updateScrollProgress();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
     window.addEventListener('resize', updateScrollProgress, { passive: true });
 
+    // Re-check after route navigation/DOM paint so #join-section is detected immediately
+    const syncTimer = setTimeout(updateScrollProgress, 250);
+
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', updateScrollProgress);
       window.removeEventListener('resize', updateScrollProgress);
-      if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
+      clearTimeout(syncTimer);
     };
-  }, [updateScrollProgress]);
+  }, [updateScrollProgress, pathname]);
 
-  // Scroll to target progress ratio (0 to 1)
-  const scrollToRatio = useCallback((ratio: number, smooth: boolean = false) => {
-    if (typeof window === 'undefined') return;
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - window.innerHeight;
-    const clampedRatio = Math.min(1, Math.max(0, ratio));
-    const targetY = clampedRatio * maxScroll;
+  const scrollToRatio = useCallback(
+    (ratio: number, smooth: boolean = false) => {
+      if (typeof window === 'undefined') return;
+      const { maxScroll } = getTargetScrollRange();
+      const clampedRatio = Math.min(1, Math.max(0, ratio));
+      const targetY = clampedRatio * maxScroll;
 
-    if (smooth) {
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: targetY });
-    }
-  }, []);
+      if (smooth) {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: targetY });
+      }
+    },
+    [getTargetScrollRange]
+  );
 
-  // Click on track to jump directly
   const handleTrackClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!trackRef.current) return;
     const rect = trackRef.current.getBoundingClientRect();
@@ -82,7 +98,6 @@ export const RightPageScrollLine: React.FC = () => {
     scrollToRatio(ratio, true);
   };
 
-  // Drag handle down / up (Mouse & Touch)
   const handleDragStart = (e: React.MouseEvent | React.TouchEvent) => {
     e.stopPropagation();
     setIsDragging(true);
@@ -120,74 +135,124 @@ export const RightPageScrollLine: React.FC = () => {
     window.addEventListener('touchend', handleDragEnd);
   };
 
-  const scrollToTop = () => {
-    if (typeof window !== 'undefined') {
+  const scrollToStep1 = () => {
+    if (typeof window === 'undefined') return;
+    const step1El = document.getElementById('step-1-banner');
+    if (step1El) {
+      step1El.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  const scrollToBottom = () => {
-    if (typeof window !== 'undefined') {
+  const scrollToStep2 = () => {
+    if (typeof window === 'undefined') return;
+    const step2El = document.getElementById('join-section');
+    if (step2El) {
+      step2El.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
       window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
     }
   };
 
   if (!isScrollable) return null;
 
+  const reachedStep2 = scrollProgress >= 92;
+
   return (
     <aside
-      aria-label="Page scroll progress and drag-down navigation"
-      className="fixed right-1.5 sm:right-3 top-24 bottom-20 z-40 flex flex-col items-center justify-between pointer-events-none select-none transition-opacity duration-300"
+      aria-label={hasJoinSteps ? 'Step 1 to Step 2 scroll progress bar' : 'Page scroll progress bar'}
+      className={`fixed right-2 sm:right-4 z-40 flex flex-col items-center justify-between pointer-events-none select-none transition-all duration-200 ${
+        hasJoinSteps ? 'top-24 bottom-56 sm:bottom-60' : 'top-28 bottom-56 sm:bottom-60'
+      }`}
     >
-      {/* Top Jump Button */}
+      {/* Top Action: STEP 1 or TOP */}
       <button
         type="button"
-        onClick={scrollToTop}
-        title="Scroll to top of page (0%)"
-        aria-label="Scroll to top"
-        className="w-6 h-6 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200/80 dark:border-slate-700 shadow-md backdrop-blur-md flex items-center justify-center transition-all hover:scale-110 pointer-events-auto cursor-pointer mb-1.5"
+        onClick={scrollToStep1}
+        title={hasJoinSteps ? 'Go to STEP 1' : 'Scroll to top'}
+        aria-label={hasJoinSteps ? 'Go to Step 1' : 'Scroll to top'}
+        className={`pointer-events-auto cursor-pointer flex items-center gap-1 rounded-xl font-black shadow-lg border transition-all hover:scale-105 mb-2 ${
+          hasJoinSteps
+            ? `px-2.5 py-1.5 text-xs sm:text-sm ${
+                !reachedStep2
+                  ? 'bg-emerald-600 text-white border-emerald-400 shadow-emerald-600/30'
+                  : 'bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 border-slate-300 dark:border-slate-700'
+              }`
+            : 'w-7 h-7 justify-center bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+        }`}
       >
-        <ChevronUp className="w-3.5 h-3.5" />
+        <ChevronUp className="w-3.5 h-3.5 shrink-0" />
+        {hasJoinSteps && <span>STEP 1</span>}
       </button>
 
-      {/* Main Small Stylish Vertical Scroll Track */}
+      {/* Main Draggable Vertical Scroll Track */}
       <div
         ref={trackRef}
         onClick={handleTrackClick}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="relative flex-1 w-1 sm:w-1.5 rounded-full bg-slate-300/40 dark:bg-slate-700/50 hover:bg-slate-300/70 dark:hover:bg-slate-700/80 backdrop-blur-md cursor-pointer pointer-events-auto transition-colors group shadow-inner my-1"
-        title="Click or drag down to scroll page"
+        className={`relative flex-1 rounded-full backdrop-blur-md cursor-pointer pointer-events-auto transition-all group shadow-inner my-1 ${
+          hasJoinSteps
+            ? 'w-3 sm:w-3.5 bg-slate-300/80 dark:bg-slate-700/85 hover:bg-slate-300 dark:hover:bg-slate-600'
+            : 'w-1.5 sm:w-2 bg-slate-300/50 dark:bg-slate-700/60 hover:bg-slate-300/80 dark:hover:bg-slate-700'
+        }`}
+        title={hasJoinSteps ? 'Drag scroll bar down to reach STEP 2' : 'Click or drag to scroll page'}
       >
-        {/* Filled Progress Line (Active Scrolled Area) */}
+        {/* Filled Progress Line */}
         <div
-          className="absolute top-0 left-0 right-0 rounded-full bg-gradient-to-b from-blue-500 via-indigo-500 to-emerald-400 shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all duration-75"
+          className="absolute top-0 left-0 right-0 rounded-full bg-gradient-to-b from-emerald-500 via-teal-500 to-amber-400 shadow-[0_0_12px_rgba(16,185,129,0.55)] transition-all duration-75"
           style={{ height: `${scrollProgress}%` }}
         />
 
-        {/* Small Stylish Drag Handle Thumb (Drag Down) */}
+        {/* Drag Handle Thumb */}
         <div
           onMouseDown={handleDragStart}
           onTouchStart={handleDragStart}
-          className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-white dark:bg-slate-950 border-2 border-blue-600 dark:border-blue-400 shadow-md shadow-blue-500/40 flex items-center justify-center transition-transform cursor-grab active:cursor-grabbing hover:scale-125 z-10 ${
-            isDragging ? 'scale-125 ring-4 ring-blue-500/30' : ''
-          }`}
+          className={`absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white dark:bg-slate-950 border-2 border-emerald-600 dark:border-emerald-400 shadow-lg flex items-center justify-center transition-transform cursor-grab active:cursor-grabbing hover:scale-115 z-10 ${
+            hasJoinSteps ? 'w-6 h-6 sm:w-7 sm:h-7' : 'w-4 h-4 sm:w-5 sm:h-5'
+          } ${isDragging ? 'scale-125 ring-4 ring-emerald-500/35' : ''}`}
           style={{ top: `${scrollProgress}%` }}
         >
-          {/* Inner Glowing Core */}
-          <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 animate-pulse" />
+          <div className="w-2 h-2 rounded-full bg-gradient-to-r from-emerald-500 to-amber-500 animate-pulse" />
+
+          {/* Floating Drag / Percentage Hint */}
+          {(hasJoinSteps || isDragging || isHovered) && (
+            <span
+              className={`hidden sm:inline-flex items-center gap-1 absolute right-8 px-2.5 py-1 rounded-lg text-xs font-black whitespace-nowrap shadow-md border ${
+                reachedStep2 && hasJoinSteps
+                  ? 'bg-emerald-600 text-white border-emerald-400'
+                  : 'bg-slate-900/95 text-white border-slate-700'
+              }`}
+            >
+              {hasJoinSteps
+                ? reachedStep2
+                  ? 'STEP 2 ✓'
+                  : `Move ↓ ${Math.round(scrollProgress)}%`
+                : `${Math.round(scrollProgress)}%`}
+            </span>
+          )}
         </div>
       </div>
 
-      {/* Bottom Jump Button */}
+      {/* Bottom Action: STEP 2 or END */}
       <button
         type="button"
-        onClick={scrollToBottom}
-        title="Scroll to bottom of page (100%)"
-        aria-label="Scroll to bottom"
-        className="w-6 h-6 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 border border-slate-200/80 dark:border-slate-700 shadow-md backdrop-blur-md flex items-center justify-center transition-all hover:scale-110 pointer-events-auto cursor-pointer mt-1.5"
+        onClick={scrollToStep2}
+        title={hasJoinSteps ? 'Jump to STEP 2 Join Link' : 'Scroll to bottom'}
+        aria-label={hasJoinSteps ? 'Go to Step 2' : 'Scroll to bottom'}
+        className={`pointer-events-auto cursor-pointer flex items-center gap-1 rounded-xl font-black shadow-lg border transition-all hover:scale-105 mt-2 ${
+          hasJoinSteps
+            ? `px-2.5 py-1.5 text-xs sm:text-sm ${
+                reachedStep2
+                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-amber-400/40 animate-pulse'
+                  : 'bg-slate-900 text-amber-300 border-amber-400/60 hover:bg-slate-800'
+              }`
+            : 'w-7 h-7 justify-center bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+        }`}
       >
-        <ChevronDown className="w-3.5 h-3.5" />
+        {hasJoinSteps && <span>{reachedStep2 ? 'STEP 2 ✓' : 'STEP 2'}</span>}
+        <ChevronDown className="w-3.5 h-3.5 shrink-0" />
       </button>
     </aside>
   );
