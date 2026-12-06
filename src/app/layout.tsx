@@ -186,7 +186,8 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Google AdSense Head Script (ca-pub-7310125345457713) */}
+        {/* Google AdSense Verification Meta Tag & Head Script (ca-pub-7310125345457713) */}
+        <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
