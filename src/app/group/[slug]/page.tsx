@@ -226,7 +226,7 @@ export default async function GroupDetailPage({ params }: GroupPageProps) {
                 <div>
                   <span className="text-slate-500 dark:text-slate-400 font-bold block text-xs uppercase">📍 Location</span>
                   <span className="font-black text-slate-900 dark:text-white">
-                    {group.city ? `${group.city}, ${group.country}` : group.country}
+                    {[group.city, group.state, group.country].filter(Boolean).join(', ')}
                   </span>
                 </div>
 
@@ -239,7 +239,7 @@ export default async function GroupDetailPage({ params }: GroupPageProps) {
                   <span className="text-slate-500 dark:text-slate-400 font-bold block text-xs uppercase">⭐ Members</span>
                   <span className="font-black text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                     <Users className="w-4 h-4" />
-                    <span>{group.memberCount.toLocaleString()}</span>
+                    <span>{group.memberCount > 1 ? group.memberCount.toLocaleString() : 'Active Community'}</span>
                   </span>
                 </div>
               </div>

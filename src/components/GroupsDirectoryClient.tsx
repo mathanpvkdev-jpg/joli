@@ -57,6 +57,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
     language: 'English',
     state: 'Tamil Nadu',
     city: '',
+    memberCount: '',
     inviteUrl: '',
     description: '',
   });
@@ -114,6 +115,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
         language: formData.language,
         state: formData.state || undefined,
         city: formData.city.trim() || undefined,
+        memberCount: formData.memberCount ? parseInt(formData.memberCount, 10) : undefined,
         inviteUrl: formData.inviteUrl.trim(),
         description: formData.description.trim() || `${formData.name} community group.`,
       });
@@ -127,6 +129,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
         language: 'English',
         state: 'Tamil Nadu',
         city: '',
+        memberCount: '',
         inviteUrl: '',
         description: '',
       });
@@ -711,6 +714,19 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-on-surface mb-space-xs">Approx. Members / Followers (Optional)</label>
+                  <input
+                    className="w-full bg-surface-container-low px-space-md py-space-sm rounded-xl text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-primary border border-transparent transition-all"
+                    placeholder="e.g., 250 (leave empty to show Active Community)"
+                    type="number"
+                    min={1}
+                    max={1000000}
+                    value={formData.memberCount}
+                    onChange={(e) => setFormData({ ...formData, memberCount: e.target.value })}
+                  />
                 </div>
 
                 <div>

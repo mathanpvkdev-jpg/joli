@@ -141,6 +141,7 @@ class GroupStoreClass {
     city?: string;
     area?: string;
     language?: string;
+    memberCount?: number;
   }): Promise<Group> {
     this.initStore();
 
@@ -150,6 +151,10 @@ class GroupStoreClass {
       .replace(/(^-|-$)/g, '');
     const slug = `${baseSlug || 'community-group'}-${Math.floor(1000 + Math.random() * 9000)}`;
     const now = new Date().toISOString();
+    const safeMemberCount =
+      typeof data.memberCount === 'number' && Number.isFinite(data.memberCount) && data.memberCount > 0
+        ? Math.min(1000000, Math.floor(data.memberCount))
+        : 1;
 
     const newGroup: Group = {
       id: `grp-${Date.now()}`,
@@ -165,7 +170,7 @@ class GroupStoreClass {
       area: data.area || '',
       category: data.category || 'Technology',
       language: data.language || 'English',
-      memberCount: 1,
+      memberCount: safeMemberCount,
       status: 'approved', // Instant Auto-Approve for immediate directory listing
       isVerified: true,
       isFeatured: false,
@@ -200,7 +205,7 @@ class GroupStoreClass {
               city: newGroup.city || null,
               area: newGroup.area || null,
               language: newGroup.language,
-              member_count: 1,
+              member_count: safeMemberCount,
               status: 'approved',
               is_verified: true,
               is_featured: false,

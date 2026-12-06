@@ -32,6 +32,7 @@ export default function SubmitGroupPage() {
   const [state, setState] = useState('Tamil Nadu');
   const [city, setCity] = useState('Chennai');
   const [language, setLanguage] = useState('English');
+  const [memberCountInput, setMemberCountInput] = useState('');
   const [description, setDescription] = useState('');
   const [agreed, setAgreed] = useState(true);
 
@@ -73,6 +74,7 @@ export default function SubmitGroupPage() {
         state: state.trim(),
         city: city.trim(),
         language,
+        memberCount: memberCountInput ? parseInt(memberCountInput, 10) : undefined,
       });
 
       setCreatedGroup({
@@ -84,6 +86,7 @@ export default function SubmitGroupPage() {
       // Reset form inputs
       setName('');
       setInviteUrl('');
+      setMemberCountInput('');
       setDescription('');
     } catch (err: any) {
       setError(err?.message || 'Could not submit group. Please try again.');
@@ -369,6 +372,22 @@ export default function SubmitGroupPage() {
                     <option value="Multilingual">Multilingual</option>
                   </select>
                 </div>
+              </div>
+
+              {/* Optional Approx. Members / Followers */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Approx. Current Members / Followers (Optional)
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={1000000}
+                  value={memberCountInput}
+                  onChange={(e) => setMemberCountInput(e.target.value)}
+                  placeholder="e.g. 250 (leave blank to display as Active Community)"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
               </div>
 
               {/* Row 4: Description */}

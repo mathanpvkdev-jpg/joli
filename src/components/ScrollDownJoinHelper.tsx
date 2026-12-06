@@ -116,7 +116,11 @@ export const BottomJoinSection: React.FC<ScrollDownJoinHelperProps> = ({ group }
           </span>
           <span className="flex items-center gap-1.5 text-slate-200 font-bold">
             <Users className="w-4 h-4" />
-            <span>{group.memberCount.toLocaleString()} members</span>
+            <span>
+              {group.memberCount > 1
+                ? `${group.memberCount.toLocaleString()} members`
+                : 'Public Community'}
+            </span>
           </span>
         </div>
 

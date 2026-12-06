@@ -4,19 +4,13 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Group } from '@/lib/types';
 import {
-  MapPin,
   Clock,
-  Star,
-  ExternalLink,
   Flag,
   Share2,
   CheckCircle2,
   Zap,
-  ShieldAlert,
   Users,
-  TrendingUp,
-  Copy,
-  Check,
+  ArrowRight,
 } from 'lucide-react';
 import { ReportModal } from './ReportModal';
 
@@ -102,13 +96,6 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
     }
   };
 
-  const handleCopyInvite = () => {
-    if (typeof window !== 'undefined' && group.inviteUrl) {
-      navigator.clipboard.writeText(group.inviteUrl);
-      showToast('✓ Invite URL copied!');
-    }
-  };
-
   return (
     <>
       <div
@@ -177,12 +164,18 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
             </span>
           </div>
 
-          {/* Members · Active + Quick Utility Buttons */}
+          {/* Members · Active + Share/Report Utility Buttons */}
           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 font-medium pt-1">
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-1">
                 <Users className="w-3.5 h-3.5 text-slate-400" />
-                <strong>{group.memberCount.toLocaleString()}</strong> Members
+                {group.memberCount > 1 ? (
+                  <>
+                    <strong>{group.memberCount.toLocaleString()}</strong> Members
+                  </>
+                ) : (
+                  <strong>Active Community</strong>
+                )}
               </span>
               <span>·</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
@@ -192,14 +185,6 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
             </div>
 
             <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={handleCopyInvite}
-                title="Copy Direct Invite Link"
-                className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
-              >
-                <Copy className="w-3.5 h-3.5" />
-              </button>
               <button
                 type="button"
                 onClick={handleShare}
@@ -219,11 +204,11 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
             </div>
           </div>
 
-          {/* Primary Actions: [ View & Join Page ] + [ Direct Invite ] */}
-          <div className="pt-2 flex items-center gap-2">
+          {/* Primary Action: Only View & Join Group (opens full detail page) */}
+          <div className="pt-2">
             <Link
               href={`/group/${group.slug}`}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold text-center flex items-center justify-center gap-1.5 shadow-sm transition-all ${
+              className={`w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold text-center flex items-center justify-center gap-1.5 shadow-sm transition-all ${
                 group.platform === 'whatsapp'
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/20'
                   : group.platform === 'telegram'
@@ -235,18 +220,9 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
                   : 'bg-slate-900 hover:bg-slate-800 text-white'
               }`}
             >
-              <span>View &amp; Join</span>
+              <span>View &amp; Join Group</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <a
-              href={group.inviteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={`Open ${pStyle.label} invite directly`}
-              className="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 flex items-center gap-1 transition-colors shrink-0"
-            >
-              <span>Direct</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
 
