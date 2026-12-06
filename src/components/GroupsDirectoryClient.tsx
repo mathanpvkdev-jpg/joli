@@ -70,8 +70,21 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
         if (!matchesTokens) return false;
       }
       if (selectedPlatform !== 'all' && g.platform !== selectedPlatform) return false;
-      if (selectedCategory !== 'all' && g.category.toLowerCase() !== selectedCategory.toLowerCase()) return false;
-      if (selectedLanguage !== 'All' && (g.language || 'English').toLowerCase() !== selectedLanguage.toLowerCase()) return false;
+      if (selectedCategory !== 'all') {
+        const catLower = selectedCategory.toLowerCase();
+        const catTokens = catLower
+          .split(/[^a-z0-9]+/)
+          .filter((t) => t.length >= 3 && !['and', 'the', 'for', 'india', 'jobs', 'prep', 'groups'].includes(t));
+        const hay = `${g.category} ${g.name} ${g.description}`.toLowerCase();
+        const exactCat = g.category.toLowerCase() === catLower;
+        const tokenHit = catTokens.some((tok) => hay.includes(tok));
+        if (!exactCat && !hay.includes(catLower) && !tokenHit) return false;
+      }
+      if (
+        selectedLanguage !== 'All' &&
+        !(g.language || 'English').toLowerCase().includes(selectedLanguage.toLowerCase())
+      )
+        return false;
       if (verifiedOnly && !g.isVerified) return false;
       return true;
     }).sort((a, b) => {
@@ -158,38 +171,39 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                 Connect with like-minded individuals across Arattai (by Zoho), WhatsApp, Telegram, Instagram Broadcast, and Discord groups. Explore verified local communities, professional circles, tech hubs, and educational channels.
               </p>
 
-              {/* AI Search Prompt / Location & Pincode Tip Banner */}
-              <div className="w-full max-w-4xl mb-space-sm p-3 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-primary/10 to-purple-500/10 border border-emerald-500/20 text-xs sm:text-sm text-left flex items-center gap-2.5 shadow-sm">
+              {/* AI Search Prompt / Group Name, Language, Location & Pincode Tip Banner */}
+              <div className="w-full max-w-5xl mb-space-sm p-3 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-primary/10 to-purple-500/10 border border-emerald-500/20 text-xs sm:text-sm text-left flex items-center gap-2.5 shadow-sm">
                 <span className="material-symbols-outlined text-primary text-[20px]">auto_awesome</span>
                 <span className="text-on-surface font-medium">
-                  <strong className="text-primary font-bold">✨ AI Search Tip:</strong> Enter <strong>Area Name, Pincode (e.g. 600017) and City</strong> to get business and community group search faster in AI.
+                  <strong className="text-primary font-bold">✨ AI Search Tip:</strong> Enter <strong>Group Name, Category, Language (e.g. Tamil, Hindi), Area Name, Pincode (e.g. 600017) and City</strong> to get business and community group search faster in AI.
                 </span>
               </div>
 
               {/* Prominent Search Bar Component */}
-              <div className="w-full max-w-4xl bg-surface-container-lowest p-space-sm rounded-2xl shadow-xl flex flex-col md:flex-row items-center gap-space-sm mb-space-xl border border-slate-200 dark:border-slate-800">
-                <div className="flex items-center gap-space-sm px-space-md w-full md:w-1/2 py-space-sm">
+              <div className="w-full max-w-5xl bg-surface-container-lowest p-space-sm rounded-2xl shadow-xl flex flex-col lg:flex-row items-center gap-space-sm mb-space-xl border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center gap-space-sm px-space-md w-full lg:flex-1 py-space-sm">
                   <span className="material-symbols-outlined text-outline">search</span>
                   <input
                     className="w-full bg-transparent text-on-surface placeholder:text-outline focus:outline-none text-sm font-medium"
-                    placeholder="Search topic, area name, pincode (e.g. 600017) or city..."
+                    placeholder="Search group names, topic, language, area, pincode (e.g. 600017) or city..."
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
                 </div>
 
-                <div className="hidden md:block w-[1px] h-8 bg-surface-container-high" />
+                <div className="hidden lg:block w-[1px] h-8 bg-surface-container-high" />
 
-                <div className="flex items-center gap-space-sm px-space-md w-full md:w-1/3 py-space-sm">
+                <div className="flex items-center gap-space-sm px-space-md w-full lg:w-56 py-space-sm">
                   <span className="material-symbols-outlined text-outline">category</span>
                   <select
+                    aria-label="Filter by category"
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
                     className="w-full bg-transparent text-on-surface focus:outline-none text-sm font-medium cursor-pointer"
                   >
-                    <option value="all">All Categories</option>
-                    {CATEGORIES.slice(0, 15).map((c) => (
+                    <option value="all">All Categories ({CATEGORIES.length})</option>
+                    {CATEGORIES.map((c) => (
                       <option key={c.id} value={c.name}>
                         {c.name}
                       </option>
@@ -197,10 +211,30 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                   </select>
                 </div>
 
-                <div className="w-full md:w-auto">
+                <div className="hidden lg:block w-[1px] h-8 bg-surface-container-high" />
+
+                <div className="flex items-center gap-space-sm px-space-md w-full lg:w-48 py-space-sm">
+                  <span className="material-symbols-outlined text-outline">translate</span>
+                  <select
+                    aria-label="Filter by language"
+                    value={selectedLanguage}
+                    onChange={(e) => setSelectedLanguage(e.target.value)}
+                    className="w-full bg-transparent text-on-surface focus:outline-none text-sm font-medium cursor-pointer"
+                  >
+                    <option value="All">All Languages ({SUPPORTED_LANGUAGES.length})</option>
+                    {SUPPORTED_LANGUAGES.map((lang) => (
+                      <option key={lang.slug} value={lang.name}>
+                        {lang.name} ({lang.nativeName})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="w-full lg:w-auto">
                   <button
+                    type="button"
                     onClick={() => {}}
-                    className="w-full md:w-auto px-space-xl py-space-md bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-primary-container transition-all flex items-center justify-center gap-space-sm shadow-md cursor-pointer"
+                    className="w-full lg:w-auto px-space-xl py-space-md bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-primary-container transition-all flex items-center justify-center gap-space-sm shadow-md cursor-pointer"
                   >
                     <span>Search</span>
                     <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
@@ -556,6 +590,9 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                       <option value="arattai">Arattai (by Zoho) - India Priority</option>
                       <option value="whatsapp">WhatsApp Community / Group</option>
                       <option value="telegram">Telegram Channel / Group</option>
+                      <option value="instagram">Instagram Broadcast Channel</option>
+                      <option value="youtube">YouTube Channel / Community</option>
+                      <option value="twitter">X (Twitter) Community</option>
                       <option value="discord">Discord Server</option>
                       <option value="facebook">Facebook Group</option>
                     </select>
@@ -570,12 +607,11 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                     >
-                      <option value="Tech & Startups">Tech &amp; Startups</option>
-                      <option value="Education & Study">Education &amp; Study</option>
-                      <option value="Jobs & Careers">Jobs &amp; Careers</option>
-                      <option value="Local Community">Local Community</option>
-                      <option value="Crypto & Finance">Crypto &amp; Finance</option>
-                      <option value="Entertainment & Arts">Entertainment &amp; Arts</option>
+                      {CATEGORIES.map((c) => (
+                        <option key={c.id} value={c.name}>
+                          {c.name}
+                        </option>
+                      ))}
                     </select>
                   </div>
                   <div>

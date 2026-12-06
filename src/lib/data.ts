@@ -1,5 +1,6 @@
 import { CountryLocation, Category, Group, PaidPromotionBanner, BlogPost, Platform } from './types';
 import { SEO_GEO_50_ARTICLES } from './seo-geo-articles';
+import { EXTRA_200_CATEGORIES } from './extra-categories';
 
 export const PLATFORM_MAP: Record<
   Platform,
@@ -84,6 +85,7 @@ export const CATEGORIES: Category[] = [
   { id: 'books', name: 'Book Summaries & Literature', slug: 'books', iconName: 'BookOpen', description: 'Self-help book summaries, regional literature, audiobooks, reading clubs.', groupCount: 105, isAutoApproved: true, badgeTag: '⭐ POPULAR' },
   { id: 'history', name: 'History & Mythology', slug: 'history', iconName: 'Landmark', description: 'Ancient Indian history, temple architecture, mythology secrets, dynasties.', groupCount: 130, isAutoApproved: true, badgeTag: '⭐ POPULAR' },
   { id: 'bni-networking', name: 'BNI & Networking', slug: 'bni-networking', iconName: 'Handshake', description: 'BNI chapter referral marketing, B2B networks, corporate circles.', groupCount: 185, isAutoApproved: true, badgeTag: '🔥 TOP CATEGORY' },
+  ...EXTRA_200_CATEGORIES,
 ];
 
 export const SAFE_COUNTRIES: CountryLocation[] = [
