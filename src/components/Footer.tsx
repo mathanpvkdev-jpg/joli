@@ -85,6 +85,39 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* SEO SECTION 3: PLATFORM & AI HUBS (SEO + GEO) */}
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <Globe className="w-4 h-4 text-sky-400" />
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-200">
+              Platform Directories, Channels &amp; AI Assistants Guide (SEO + GEO)
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {[
+              { label: 'WhatsApp Groups (/whatsappgroup)', href: '/whatsappgroup' },
+              { label: 'Telegram Channels (/telegram)', href: '/telegram' },
+              { label: 'Arattai by Zoho (/aratai)', href: '/aratai' },
+              { label: 'Instagram Broadcast (/instagram)', href: '/instagram' },
+              { label: 'YouTube Channels (/youtube)', href: '/youtube' },
+              { label: 'Google & SEO Hub (/google)', href: '/google' },
+              { label: 'All Broadcast Channels (/channels)', href: '/channels' },
+              { label: 'X Communities (/x)', href: '/x' },
+              { label: 'ChatGPT, Gemini, Grok, Claude, Antigravity, Codex, Claude Code, Meta AI & Qwen (/chatgpt)', href: '/chatgpt' },
+              { label: 'Tamil Communities (/india/tamil)', href: '/india/tamil' },
+              { label: 'Tamil Nadu Cities (/india/tamil-nadu)', href: '/india/tamil-nadu' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[11px] px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors font-semibold"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* 4 COLUMN BRAND & TRUST NAVIGATION */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-slate-800/80 text-xs">
           <div className="col-span-2 space-y-3">

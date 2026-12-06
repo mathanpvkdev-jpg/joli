@@ -7,6 +7,7 @@
 - Key Value Proposition: Direct phone/WhatsApp contact and zero-login self-service auto-admit listings for both businesses and group administrators, with zero broker commissions.
 
 ## Vertical 1: JoinGroupLinks (WhatsApp, Arattai, Telegram & Social Groups)
+- Core Platform & AI Hub Pages: /whatsappgroup, /telegram, /aratai, /instagram, /youtube, /google, /channels, /x, /chatgpt (explaining ChatGPT, Gemini AI, Grok AI, Claude AI, Antigravity, Codex, Claude Code, Meta AI, and Qwen AI)
 - URL Pattern (Country): /groups/{country-slug} (e.g., /groups/india, /groups/usa, /groups/uae)
 - URL Pattern (Language): /india/{language} (e.g., /india/tamil, /india/english, /india/hindi)
 - URL Pattern (Language + Category): /india/{language}/{category} (e.g., /india/tamil/jobs, /india/tamil/education, /india/tamil/business, /india/tamil/technology, /india/english/jobs)

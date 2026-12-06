@@ -79,7 +79,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     '',
     '/whatsapp',
+    '/whatsappgroup',
     '/telegram',
+    '/aratai',
+    '/instagram',
+    '/youtube',
+    '/google',
+    '/channels',
+    '/x',
+    '/chatgpt',
     '/groups',
     '/groups-2026',
     '/india',
@@ -108,7 +116,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${baseUrl}${route}`,
     lastModified: currentDate,
     changeFrequency: 'daily' as const,
-    priority: route === '' ? 1.0 : route === '/india' || route === '/groups' || route === '/local-biz' || route === '/games' ? 0.9 : 0.8,
+    priority:
+      route === ''
+        ? 1.0
+        : [
+            '/india',
+            '/groups',
+            '/local-biz',
+            '/games',
+            '/whatsappgroup',
+            '/telegram',
+            '/aratai',
+            '/instagram',
+            '/youtube',
+            '/google',
+            '/channels',
+            '/x',
+            '/chatgpt',
+          ].includes(route)
+        ? 0.9
+        : 0.8,
   }));
 
   // 3. Country GEO Hubs

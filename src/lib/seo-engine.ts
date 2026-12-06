@@ -46,6 +46,10 @@ export const ALLOWED_INVITE_DOMAINS = [
   'fb.com',
   'instagram.com',
   'ig.me',
+  'youtube.com',
+  'youtu.be',
+  'x.com',
+  'twitter.com',
 ];
 
 /**
