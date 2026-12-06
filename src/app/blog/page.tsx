@@ -9,7 +9,7 @@ import { BLOG_POSTS } from '@/lib/data';
 import { BlogDirectoryClient } from '@/components/BlogDirectoryClient';
 import { BookOpen, FileText } from 'lucide-react';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
 export const metadata = {
   title: 'Social Group Safety Guides & Sponsored SEO Articles | GroupHub',

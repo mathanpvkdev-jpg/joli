@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: GroupPageProps): Promise<Meta
 
   if (!group) return { title: 'Group Not Found | GroupHub' };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
   const title = `${group.name} – Join Active ${group.platform.toUpperCase()} Group (${group.city || group.country})`;
   const description = `${group.description.slice(0, 155)}...`;
 
@@ -76,7 +76,7 @@ export default async function GroupDetailPage({ params }: GroupPageProps) {
     (g) => g.id !== group.id && (g.category === group.category || g.city === group.city)
   ).slice(0, 3);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
   // BreadcrumbList Schema
   const breadcrumbSchema = {

@@ -10,7 +10,7 @@ import { FloatingWhatsAppPopup } from '@/components/FloatingWhatsAppPopup';
 
 const inter = Inter({ subsets: ['latin'] });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

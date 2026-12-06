@@ -18,7 +18,7 @@ interface CityGeoPageProps {
   }>;
 }
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
 function resolveGeoContext(citySlug: string, categorySegs?: string[]) {
   const normalizedCity = citySlug.toLowerCase();

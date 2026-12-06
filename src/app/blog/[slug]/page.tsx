@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
   if (!post) return { title: 'Article Not Found | GroupHub' };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joli-pi.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
   const allGroups = await GroupStore.getGroups();
   const matchTokens = [
@@ -85,7 +85,7 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joli-pi.vercel.app';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
   const allGroups = await GroupStore.getGroups();
   const matchTokens = [

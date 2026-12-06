@@ -8,7 +8,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://grouphub-eta.vercel.app';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
   const currentDate = new Date('2026-11-26');
 
   // 1. Fetch live user-generated groups & businesses from Supabase safely
