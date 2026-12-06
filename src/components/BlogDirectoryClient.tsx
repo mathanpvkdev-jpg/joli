@@ -12,6 +12,7 @@ interface BlogDirectoryClientProps {
 const CLUSTER_TABS = [
   'All',
   'Batch 1: WhatsApp Pillar Guides',
+  'Master Plan Batch 1 (Cat A: Main Hub)',
   'A. General WhatsApp Groups',
   'B. Education & Students',
   'C. Jobs & Careers',

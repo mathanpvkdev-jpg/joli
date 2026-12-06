@@ -1,6 +1,7 @@
 import { CountryLocation, Category, Group, PaidPromotionBanner, BlogPost, Platform } from './types';
 import { SEO_GEO_50_ARTICLES } from './seo-geo-articles';
 import { BATCH1_WHATSAPP_ARTICLES } from './batch1-whatsapp-articles';
+import { MASTER50_BATCH1_CATEGORY_A } from './master50-batch1-category-a';
 import { EXTRA_200_CATEGORIES } from './extra-categories';
 
 export const PLATFORM_MAP: Record<
@@ -1499,6 +1500,7 @@ export const PAID_PROMOTION_BANNERS: PaidPromotionBanner[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   ...BATCH1_WHATSAPP_ARTICLES,
+  ...MASTER50_BATCH1_CATEGORY_A,
   {
     id: 'blog-01-whatsapp-group-links-india',
     title: 'Active WhatsApp Group Links in India – State & City Wise Directory (2026)',

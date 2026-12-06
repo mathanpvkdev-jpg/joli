@@ -1,9 +1,15 @@
 import { Metadata } from 'next';
 import { BATCH1_WHATSAPP_ARTICLES } from './batch1-whatsapp-articles';
+import { MASTER50_BATCH1_CATEGORY_A } from './master50-batch1-category-a';
 import { BlogPost } from './types';
 
+export const ALL_ROOT_GUIDES: BlogPost[] = [
+  ...BATCH1_WHATSAPP_ARTICLES,
+  ...MASTER50_BATCH1_CATEGORY_A,
+];
+
 export function getBatch1PostBySlug(slug: string): BlogPost | undefined {
-  return BATCH1_WHATSAPP_ARTICLES.find((p) => p.slug === slug);
+  return ALL_ROOT_GUIDES.find((p) => p.slug === slug);
 }
 
 export function buildEditorialGuideMetadata(slug: string): Metadata {

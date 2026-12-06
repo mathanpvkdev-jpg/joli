@@ -129,6 +129,15 @@ export const Footer: React.FC = () => {
           <div className="flex flex-wrap gap-2 pt-1">
             {[
               { label: '2027 WhatsApp Group Links Hub', href: '/whatsapp-group-links-2027' },
+              { label: 'Active WhatsApp Groups', href: '/active-whatsapp-groups' },
+              { label: 'Best WhatsApp Groups India', href: '/best-whatsapp-groups-india' },
+              { label: 'Free WhatsApp Group Links', href: '/free-whatsapp-group-links' },
+              { label: 'New WhatsApp Group Links 2027', href: '/new-whatsapp-group-links' },
+              { label: 'Public WhatsApp Groups', href: '/public-whatsapp-groups' },
+              { label: 'Links Without Approval Guide', href: '/whatsapp-group-links-guide' },
+              { label: 'Join Groups Safely 2027', href: '/how-to-join-whatsapp-groups' },
+              { label: 'Create WhatsApp Group', href: '/create-whatsapp-group' },
+              { label: 'Submit WhatsApp Group Link', href: '/submit-whatsapp-group-link' },
               { label: 'Best WhatsApp Groups in India', href: '/find-best-whatsapp-groups-india' },
               { label: 'WhatsApp Groups for Students', href: '/whatsapp-groups-for-students' },
               { label: 'Job Updates WhatsApp Groups', href: '/whatsapp-groups-for-job-updates-india' },

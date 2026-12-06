@@ -6,7 +6,7 @@ import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { GroupCard } from '@/components/GroupCard';
 import { GroupStore } from '@/lib/groups/store';
 import { buildGroupItemListSchema } from '@/lib/seo-engine';
-import { BATCH1_WHATSAPP_ARTICLES } from '@/lib/batch1-whatsapp-articles';
+import { ALL_ROOT_GUIDES } from '@/lib/editorial-guide-helpers';
 import { BlogPost } from '@/lib/types';
 import {
   ArrowRight,
@@ -116,8 +116,8 @@ export async function EditorialGuideView({ post }: EditorialGuideViewProps) {
 
   const siblingGuides =
     post.slug === 'whatsapp-group-links-2027'
-      ? BATCH1_WHATSAPP_ARTICLES.filter((g) => g.slug !== post.slug).slice(0, 10)
-      : BATCH1_WHATSAPP_ARTICLES.filter((g) => g.slug !== post.slug).slice(0, 4);
+      ? ALL_ROOT_GUIDES.filter((g) => g.slug !== post.slug).slice(0, 12)
+      : ALL_ROOT_GUIDES.filter((g) => g.slug !== post.slug).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
