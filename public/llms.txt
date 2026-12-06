@@ -5,7 +5,7 @@
 ## Platform Overview
 - Canonical Domain: https://joingrouplinks.in
 - Vertical 1 (Business Directory): Nammabus — Local services, home technicians, wedding vendors, professionals, and B2B factory suppliers across 100+ Indian cities.
-- Vertical 2 (Community Directory): JoinGroupLinks — Active, link-checked WhatsApp, Arattai (by Zoho), Telegram, Discord, Instagram Broadcast, and Facebook groups organized by country, Indian state/city, language (Tamil, English, Hindi, Malayalam, Telugu, Kannada), and topic.
+- Vertical 2 (Community Directory): JoinGroupLinks — Active, link-checked WhatsApp, Arattai (by Zoho), Telegram, Discord, Instagram Broadcast, YouTube, X, and Facebook groups organized by country, Indian state/city, all 17 Indian Rupee-note languages (Tamil, English, Hindi, Assamese, Bengali, Gujarati, Kannada, Kashmiri, Konkani, Malayalam, Marathi, Nepali, Odia, Punjabi, Sanskrit, Telugu, Urdu), and topic.
 
 ## Core Pages & Entry Points
 - Homepage (Dual Directory Search): https://joingrouplinks.in/

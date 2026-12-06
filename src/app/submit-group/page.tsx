@@ -21,7 +21,7 @@ import { CATEGORIES, SAFE_COUNTRIES } from '@/lib/data';
 import { Platform } from '@/lib/types';
 import { GroupStore } from '@/lib/groups/store';
 import { ENABLE_GOOGLE_FORMS, FORMS_CONFIG } from '@/lib/forms-config';
-import { validateGroupInviteUrl } from '@/lib/seo-engine';
+import { SUPPORTED_LANGUAGES, validateGroupInviteUrl } from '@/lib/seo-engine';
 
 export default function SubmitGroupPage() {
   const [name, setName] = useState('');
@@ -313,12 +313,11 @@ export default function SubmitGroupPage() {
                     onChange={(e) => setLanguage(e.target.value)}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                   >
-                    <option value="English">English</option>
-                    <option value="Tamil">Tamil</option>
-                    <option value="Hindi">Hindi</option>
-                    <option value="Malayalam">Malayalam</option>
-                    <option value="Telugu">Telugu</option>
-                    <option value="Kannada">Kannada</option>
+                    {SUPPORTED_LANGUAGES.map((lang) => (
+                      <option key={lang.slug} value={lang.name}>
+                        {lang.name} ({lang.nativeName})
+                      </option>
+                    ))}
                     <option value="Multilingual">Multilingual</option>
                   </select>
                 </div>

@@ -7,7 +7,7 @@ import { GroupCard } from '@/components/GroupCard';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { GroupStore } from '@/lib/groups/store';
-import { buildGroupItemListSchema } from '@/lib/seo-engine';
+import { buildGroupItemListSchema, SUPPORTED_LANGUAGES } from '@/lib/seo-engine';
 import { PLATFORM_HUBS, PLATFORM_HUB_LIST, PlatformHubSlug } from '@/lib/platform-hubs';
 import {
   ChevronRight,
@@ -347,19 +347,13 @@ export async function PlatformSeoHubPage({ slug }: { slug: PlatformHubSlug }) {
           <div className="flex flex-wrap gap-2">
             {[
               { label: '🇮🇳 All India Groups', href: '/india' },
-              { label: 'Tamil Groups (/india/tamil)', href: '/india/tamil' },
               { label: 'Tamil Nadu 10 Cities', href: '/india/tamil-nadu' },
               { label: 'Chennai Groups', href: '/india/tamil-nadu/chennai' },
               { label: 'Coimbatore Groups', href: '/india/tamil-nadu/coimbatore' },
-              { label: 'English Groups', href: '/india/english' },
-              { label: 'Hindi Groups', href: '/india/hindi' },
-              { label: 'Telugu Groups', href: '/india/telugu' },
-              { label: 'Malayalam Groups', href: '/india/malayalam' },
-              { label: 'Kannada Groups', href: '/india/kannada' },
-              { label: 'Marathi Groups', href: '/india/marathi' },
-              { label: 'Bengali Groups', href: '/india/bengali' },
-              { label: 'Gujarati Groups', href: '/india/gujarati' },
-              { label: 'Punjabi Groups', href: '/india/punjabi' },
+              ...SUPPORTED_LANGUAGES.map((lang) => ({
+                label: `${lang.name} (${lang.nativeName})`,
+                href: `/india/${lang.slug}`,
+              })),
               { label: '🏪 Nammabus Local Businesses', href: '/local-biz' },
             ].map((item) => (
               <Link

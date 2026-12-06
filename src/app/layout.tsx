@@ -93,7 +93,7 @@ const organizationSchema = {
     { '@type': 'Country', name: 'United Kingdom' },
     { '@type': 'Country', name: 'Singapore' },
   ],
-  knowsLanguage: ['en', 'ta', 'hi', 'ml', 'te', 'kn'],
+  knowsLanguage: ['en', 'ta', 'hi', 'as', 'bn', 'gu', 'kn', 'ks', 'kok', 'ml', 'mr', 'ne', 'or', 'pa', 'sa', 'te', 'ur'],
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'IN',

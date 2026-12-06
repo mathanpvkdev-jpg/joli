@@ -11,21 +11,10 @@ import { JustdialHeroStrip } from '@/components/common/JustdialHeroStrip';
 import { TypewriterText } from '@/components/common/TypewriterText';
 import { GroupStore } from '@/lib/groups/store';
 import { ENABLE_GOOGLE_FORMS } from '@/lib/forms-config';
+import { SUPPORTED_LANGUAGES } from '@/lib/seo-engine';
 import { GroupCard } from '@/components/GroupCard';
 
-const GROUP_LANGUAGES = [
-  'All',
-  'Tamil',
-  'English',
-  'Hindi',
-  'Telugu',
-  'Malayalam',
-  'Kannada',
-  'Marathi',
-  'Bengali',
-  'Gujarati',
-  'Punjabi',
-];
+const GROUP_LANGUAGES = ['All', ...SUPPORTED_LANGUAGES.map((l) => l.name)];
 
 function PlatformQuerySync({ onPlatformChange }: { onPlatformChange: (platform: string) => void }) {
   const searchParams = useSearchParams();
@@ -610,12 +599,12 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                       value={formData.language}
                       onChange={(e) => setFormData({ ...formData, language: e.target.value })}
                     >
-                      <option value="English">English</option>
-                      <option value="Tamil">Tamil</option>
-                      <option value="Hindi">Hindi</option>
-                      <option value="Telugu">Telugu</option>
-                      <option value="Malayalam">Malayalam</option>
-                      <option value="Kannada">Kannada</option>
+                      {SUPPORTED_LANGUAGES.map((lang) => (
+                        <option key={lang.slug} value={lang.name}>
+                          {lang.name} ({lang.nativeName})
+                        </option>
+                      ))}
+                      <option value="Multilingual">Multilingual</option>
                     </select>
                   </div>
                   <div>
