@@ -86,21 +86,79 @@ export function validateGroupInviteUrl(rawUrl: string): { valid: boolean; reason
 }
 
 /**
+ * Minimum number of active, approved groups required before a programmatic
+ * city/language/category intersection is eligible for search indexation.
+ */
+export const MIN_INDEXABLE_GROUPS = 5;
+
+/**
  * Indexation Manager: Prevents Google scaled content abuse / thin doorway penalties.
- * Only allows search engines to index programmatic landing pages that have actual active listings.
+ * Only allows search engines to index programmatic landing pages that meet the listing
+ * threshold (or populated root country/flagship hubs). Empty/thin slices stay noindex, follow.
  */
 export function getIndexationRobots(matchingCount: number = 0, isRootHub: boolean = false) {
-  void matchingCount;
-  void isRootHub;
+  const shouldIndex =
+    (isRootHub && matchingCount > 0) || matchingCount >= MIN_INDEXABLE_GROUPS;
+
   return {
-    index: true,
+    index: shouldIndex,
     follow: true,
     googleBot: {
-      index: true,
+      index: shouldIndex,
       follow: true,
       'max-snippet': -1,
       'max-image-preview': 'large' as const,
     },
+  };
+}
+
+/**
+ * Computes real, dynamic aggregate metrics for a list of matched groups
+ * so programmatic hubs render unique data instead of static boilerplate counts.
+ */
+export function computeGroupAggregates(groups: Group[]) {
+  const totalGroups = groups.length;
+  const totalMembers = groups.reduce((acc, g) => acc + Math.max(0, g.memberCount || 0), 0);
+
+  const platformCounts = new Map<string, number>();
+  let latestTimestamp = 0;
+
+  for (const g of groups) {
+    const label = g.platform.charAt(0).toUpperCase() + g.platform.slice(1);
+    platformCounts.set(label, (platformCounts.get(label) || 0) + 1);
+    const ts = Date.parse(g.lastChecked || g.updatedAt || '');
+    if (!Number.isNaN(ts) && ts > latestTimestamp) {
+      latestTimestamp = ts;
+    }
+  }
+
+  const sortedPlatforms = Array.from(platformCounts.entries()).sort((a, b) => b[1] - a[1]);
+  const topPlatform = sortedPlatforms[0]?.[0] || 'WhatsApp';
+  const topPlatformCount = sortedPlatforms[0]?.[1] || 0;
+  const platformSummary =
+    sortedPlatforms.length > 0
+      ? sortedPlatforms
+          .slice(0, 4)
+          .map(([name, count]) => `${count} ${name}`)
+          .join(', ')
+      : '0 verified listings';
+
+  const latestVerifiedLabel =
+    latestTimestamp > 0
+      ? new Date(latestTimestamp).toLocaleDateString('en-IN', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        })
+      : 'Dec 2026';
+
+  return {
+    totalGroups,
+    totalMembers,
+    topPlatform,
+    topPlatformCount,
+    platformSummary,
+    latestVerifiedLabel,
   };
 }
 
@@ -116,17 +174,30 @@ export function buildProgrammaticSeoMeta(opts: {
   languageName?: string;
   categoryName?: string;
   matchingCount: number;
+  isRootHub?: boolean;
 }) {
-  const { siteUrl, canonicalPath, countryName, stateName, cityName, languageName, categoryName, matchingCount } = opts;
+  const {
+    siteUrl,
+    canonicalPath,
+    countryName,
+    stateName,
+    cityName,
+    languageName,
+    categoryName,
+    matchingCount,
+    isRootHub,
+  } = opts;
 
   const locationParts = [cityName, stateName, countryName].filter(Boolean);
   const locationLabel = locationParts.join(', ');
   const langLabel = languageName ? `${languageName} ` : '';
   const catLabel = categoryName ? `${categoryName} ` : '';
 
-  void matchingCount;
-  const title = `${langLabel}${catLabel}WhatsApp, Arattai, Telegram & Social Media Groups in ${locationLabel}`;
-  const description = `Browse 1,000+ verified ${langLabel.toLowerCase()}${catLabel.toLowerCase()}WhatsApp, Arattai, Telegram, Instagram, YouTube, X, Discord & Facebook community links in ${locationLabel}. Direct invites, zero spam.`;
+  const title = `${langLabel}${catLabel}WhatsApp, Arattai & Telegram Groups in ${locationLabel}`;
+  const description =
+    matchingCount > 0
+      ? `Browse ${matchingCount} checked ${langLabel.toLowerCase()}${catLabel.toLowerCase()}WhatsApp, Arattai, Telegram & community group links in ${locationLabel}. Direct invites, zero spam.`
+      : `Explore ${langLabel.toLowerCase()}${catLabel.toLowerCase()}online communities in ${locationLabel} on JoinGroupLinks.in. Submit a verified group link free.`;
 
   const keywords = [
     `${langLabel}${catLabel}WhatsApp group links`,
@@ -136,12 +207,15 @@ export function buildProgrammaticSeoMeta(opts: {
     'active group invite links',
   ].map((k) => k.trim());
 
+  const computedRoot =
+    isRootHub ?? (!stateName && !cityName && !categoryName && !languageName);
+
   return {
     title,
     description,
     keywords,
     canonical: `${siteUrl}${canonicalPath}`,
-    robots: getIndexationRobots(matchingCount, !stateName && !cityName && !categoryName && !languageName),
+    robots: getIndexationRobots(matchingCount, computedRoot),
   };
 }
 

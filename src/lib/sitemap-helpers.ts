@@ -1,0 +1,315 @@
+import { SAFE_COUNTRIES, CATEGORIES, INITIAL_GROUPS, BLOG_POSTS } from '@/lib/data';
+import { SEED_BUSINESSES, SEED_CITIES, SEED_CATEGORIES } from '@/lib/local-biz/seed-data';
+import { SUPPORTED_LANGUAGES, MIN_INDEXABLE_GROUPS, validateGroupInviteUrl } from '@/lib/seo-engine';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
+
+export interface SitemapEntry {
+  url: string;
+  lastModified: Date;
+  changeFrequency: 'daily' | 'weekly' | 'monthly';
+  priority: number;
+}
+
+export async function buildSegmentedSitemapData() {
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
+  const currentDate = new Date('2026-12-06');
+
+  let liveGroupEntries: Array<{
+    slug: string;
+    invite_url?: string;
+    language?: string;
+    category_name?: string;
+    country?: string;
+    state?: string;
+    city?: string;
+    is_verified?: boolean;
+    reports_count?: number;
+    updated_at?: string;
+  }> = [];
+  let liveBizEntries: Array<{ slug: string; updated_at?: string }> = [];
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const [grpRes, bizRes] = await Promise.all([
+        supabase
+          .from('groups')
+          .select('slug, invite_url, language, category_name, country, state, city, is_verified, reports_count, updated_at')
+          .eq('status', 'approved')
+          .limit(500),
+        supabase
+          .from('businesses')
+          .select('slug, updated_at')
+          .eq('is_active', true)
+          .limit(500),
+      ]);
+      if (!grpRes.error && grpRes.data) liveGroupEntries = grpRes.data;
+      if (!bizRes.error && bizRes.data) liveBizEntries = bizRes.data;
+    } catch {
+      // Fall back safely to seed records
+    }
+  }
+
+  const mergedGroupsMap = new Map<
+    string,
+    {
+      slug: string;
+      language: string;
+      category: string;
+      country: string;
+      state: string;
+      city: string;
+      updatedAt: string;
+    }
+  >();
+
+  for (const g of INITIAL_GROUPS) {
+    if (
+      g.status === 'approved' &&
+      g.isVerified &&
+      (g.reportsCount || 0) < 3 &&
+      validateGroupInviteUrl(g.inviteUrl || '').valid
+    ) {
+      mergedGroupsMap.set(g.slug, {
+        slug: g.slug,
+        language: g.language || 'English',
+        category: g.category || 'Technology',
+        country: g.country || 'India',
+        state: g.state || '',
+        city: g.city || '',
+        updatedAt: g.updatedAt || '2026-12-06',
+      });
+    }
+  }
+
+  for (const lg of liveGroupEntries) {
+    if (
+      !mergedGroupsMap.has(lg.slug) &&
+      (lg.is_verified ?? true) &&
+      (lg.reports_count || 0) < 3 &&
+      (!lg.invite_url || validateGroupInviteUrl(lg.invite_url).valid)
+    ) {
+      mergedGroupsMap.set(lg.slug, {
+        slug: lg.slug,
+        language: lg.language || 'English',
+        category: lg.category_name || 'Technology',
+        country: lg.country || 'India',
+        state: lg.state || '',
+        city: lg.city || '',
+        updatedAt: lg.updated_at || '2026-12-06',
+      });
+    }
+  }
+
+  const allGroups = Array.from(mergedGroupsMap.values());
+
+  const mergedBizMap = new Map<string, { slug: string; updatedAt: string }>();
+  for (const b of SEED_BUSINESSES) {
+    mergedBizMap.set(b.slug, { slug: b.slug, updatedAt: b.updated_at || '2026-12-06' });
+  }
+  for (const lb of liveBizEntries) {
+    if (!mergedBizMap.has(lb.slug)) {
+      mergedBizMap.set(lb.slug, { slug: lb.slug, updatedAt: lb.updated_at || '2026-12-06' });
+    }
+  }
+
+  // 1. Core Static Pages
+  const coreRoutes: SitemapEntry[] = [
+    '',
+    '/whatsapp',
+    '/whatsappgroup',
+    '/telegram',
+    '/aratai',
+    '/instagram',
+    '/youtube',
+    '/google',
+    '/channels',
+    '/x',
+    '/chatgpt',
+    '/groups',
+    '/groups-2026',
+    '/india',
+    '/games',
+    '/local-biz',
+    '/b2b',
+    '/pricing',
+    '/local-biz/add-business',
+    '/local-biz/businesses',
+    '/local-biz/categories',
+    '/local-biz/cities',
+    '/local-biz/professionals',
+    '/local-biz/products',
+    '/local-biz/services',
+    '/submit-group',
+    '/promote',
+    '/blog',
+    '/about',
+    '/contact',
+    '/privacy-policy',
+    '/terms',
+    '/disclaimer',
+    '/dmca',
+    '/community-guidelines',
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: currentDate,
+    changeFrequency: 'daily',
+    priority: route === '' ? 1.0 : 0.85,
+  }));
+
+  // 2. Threshold-Gated Cities & States (sitemap-cities.xml)
+  const cityEntries: SitemapEntry[] = [];
+  for (const c of SAFE_COUNTRIES) {
+    const countryCount = allGroups.filter(
+      (g) => g.country.toLowerCase() === c.name.toLowerCase()
+    ).length;
+    if (countryCount > 0) {
+      cityEntries.push({
+        url: `${baseUrl}/groups/${c.slug}`,
+        lastModified: currentDate,
+        changeFrequency: 'daily',
+        priority: 0.9,
+      });
+    }
+  }
+
+  const indiaCountry = SAFE_COUNTRIES.find((c) => c.slug === 'india');
+  if (indiaCountry) {
+    for (const st of indiaCountry.states) {
+      const stateCount = allGroups.filter(
+        (g) => g.country.toLowerCase() === 'india' && g.state.toLowerCase() === st.name.toLowerCase()
+      ).length;
+      if (stateCount >= MIN_INDEXABLE_GROUPS) {
+        cityEntries.push({
+          url: `${baseUrl}/india/${st.slug}`,
+          lastModified: currentDate,
+          changeFrequency: 'daily',
+          priority: 0.88,
+        });
+      }
+      for (const ct of st.cities) {
+        const cityCount = allGroups.filter(
+          (g) => g.country.toLowerCase() === 'india' && g.city.toLowerCase() === ct.name.toLowerCase()
+        ).length;
+        if (cityCount >= MIN_INDEXABLE_GROUPS) {
+          cityEntries.push({
+            url: `${baseUrl}/india/${st.slug}/${ct.slug}`,
+            lastModified: currentDate,
+            changeFrequency: 'weekly',
+            priority: 0.85,
+          });
+        }
+      }
+    }
+  }
+
+  for (const city of SEED_CITIES) {
+    cityEntries.push({
+      url: `${baseUrl}/local-biz/in/${city.slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'weekly',
+      priority: 0.82,
+    });
+  }
+
+  // 3. Threshold-Gated Language & Category Hubs (sitemap-categories.xml)
+  const categoryEntries: SitemapEntry[] = [];
+  for (const lang of SUPPORTED_LANGUAGES) {
+    const langCount = allGroups.filter(
+      (g) =>
+        g.country.toLowerCase() === 'india' &&
+        g.language.toLowerCase().includes(lang.name.toLowerCase())
+    ).length;
+    if (langCount >= MIN_INDEXABLE_GROUPS) {
+      categoryEntries.push({
+        url: `${baseUrl}/india/${lang.slug}`,
+        lastModified: currentDate,
+        changeFrequency: 'daily',
+        priority: 0.85,
+      });
+    }
+
+    for (const cat of CATEGORIES.slice(0, 20)) {
+      const catCount = allGroups.filter(
+        (g) =>
+          g.country.toLowerCase() === 'india' &&
+          g.language.toLowerCase().includes(lang.name.toLowerCase()) &&
+          (g.category.toLowerCase().includes(cat.name.toLowerCase()) ||
+            (cat.slug === 'jobs' && g.category.toLowerCase().includes('job')) ||
+            (cat.slug === 'education' &&
+              (g.category.toLowerCase().includes('education') || g.category.toLowerCase().includes('study'))))
+      ).length;
+      if (catCount >= MIN_INDEXABLE_GROUPS) {
+        categoryEntries.push({
+          url: `${baseUrl}/india/${lang.slug}/${cat.slug}`,
+          lastModified: currentDate,
+          changeFrequency: 'weekly',
+          priority: 0.8,
+        });
+      }
+    }
+  }
+
+  for (const b of SEED_BUSINESSES) {
+    const citySlug = b.city_name.toLowerCase().replace(/\s+/g, '-');
+    const catMatch = SEED_CATEGORIES.find(
+      (c) => c.id === b.category_id || c.name.toLowerCase() === b.category_name.toLowerCase()
+    );
+    const cityMatch = SEED_CITIES.find(
+      (c) => c.slug === citySlug || c.name.toLowerCase() === b.city_name.toLowerCase()
+    );
+    if (cityMatch && catMatch) {
+      const targetUrl = `${baseUrl}/local-biz/in/${cityMatch.slug}/${catMatch.slug}`;
+      if (!categoryEntries.some((r) => r.url === targetUrl)) {
+        categoryEntries.push({
+          url: targetUrl,
+          lastModified: currentDate,
+          changeFrequency: 'weekly',
+          priority: 0.78,
+        });
+      }
+    }
+  }
+
+  // 4. Verified Individual Groups & Local Businesses (sitemap-groups.xml)
+  const groupEntries: SitemapEntry[] = [
+    ...allGroups.map((g) => ({
+      url: `${baseUrl}/group/${g.slug}`,
+      lastModified: new Date(g.updatedAt),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+    ...Array.from(mergedBizMap.values()).map((b) => ({
+      url: `${baseUrl}/local-biz/businesses/${b.slug}`,
+      lastModified: new Date(b.updatedAt),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
+  ];
+
+  // 5. Editorial Guides & SEO Blog Articles (sitemap-guides.xml)
+  const guideEntries: SitemapEntry[] = BLOG_POSTS.map((b) => ({
+    url: `${baseUrl}${b.canonicalPath || `/blog/${b.slug}`}`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly' as const,
+    priority: b.canonicalPath ? 0.9 : 0.75,
+  }));
+
+  return {
+    coreRoutes,
+    cityEntries,
+    categoryEntries,
+    groupEntries,
+    guideEntries,
+  };
+}
+
+export function renderXmlUrlSet(entries: SitemapEntry[]): string {
+  const urls = entries
+    .map(
+      (e) =>
+        `  <url>\n    <loc>${e.url}</loc>\n    <lastmod>${e.lastModified.toISOString()}</lastmod>\n    <changefreq>${e.changeFrequency}</changefreq>\n    <priority>${e.priority.toFixed(2)}</priority>\n  </url>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}

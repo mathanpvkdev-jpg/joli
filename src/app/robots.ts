@@ -14,6 +14,10 @@ export default function robots(): MetadataRoute.Robots {
     '/merchant',
     '/login',
     '/sign-up',
+    '/*?*sort=*',
+    '/*?*lang=*',
+    '/*?*platform=*',
+    '/*?*q=*',
   ];
 
   return {
@@ -38,7 +42,13 @@ export default function robots(): MetadataRoute.Robots {
         disallow: disallowPrivate,
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: [
+      `${baseUrl}/sitemap.xml`,
+      `${baseUrl}/sitemap-guides.xml`,
+      `${baseUrl}/sitemap-cities.xml`,
+      `${baseUrl}/sitemap-categories.xml`,
+      `${baseUrl}/sitemap-groups.xml`,
+    ],
     host: baseUrl,
   };
 }

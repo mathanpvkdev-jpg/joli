@@ -24,9 +24,13 @@ export async function generateMetadata({ params }: GroupPageProps): Promise<Meta
   if (!group) {
     return {
       title: 'Community Group Details | JoinGroupLinks.in',
-      robots: { index: true, follow: true },
+      robots: { index: false, follow: true },
     };
   }
+
+  // Pre-index moderation & dead-link shield: only allow verified, healthy, approved groups into search index
+  const shouldIndexGroup =
+    group.status === 'approved' && group.isVerified && (group.reportsCount || 0) < 3;
 
   const title = `${group.name} – Join Active ${group.platform.toUpperCase()} Group (${group.city || group.country})`;
   const description = `${group.description.slice(0, 155)}...`;
@@ -34,6 +38,10 @@ export async function generateMetadata({ params }: GroupPageProps): Promise<Meta
   return {
     title,
     description,
+    robots: {
+      index: shouldIndexGroup,
+      follow: true,
+    },
     alternates: {
       canonical: `${siteUrl}/group/${resolvedParams.slug}`,
     },

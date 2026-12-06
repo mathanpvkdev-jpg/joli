@@ -129,7 +129,7 @@ export const BottomJoinSection: React.FC<ScrollDownJoinHelperProps> = ({ group }
           <a
             href={group.inviteUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="ugc nofollow noopener noreferrer"
             className="w-full py-5 px-7 rounded-2xl text-lg sm:text-2xl font-black text-slate-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-2xl shadow-amber-500/35 transition-all flex items-center justify-center gap-3 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
           >
             <MessageSquare className="w-6 h-6 fill-slate-950 shrink-0" />

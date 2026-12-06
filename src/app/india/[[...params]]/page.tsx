@@ -1,8 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
-import DynamicGeoGroupPage, {
-  generateMetadata as generateGeoMetadata,
-} from '@/app/groups/[country]/[[...params]]/page';
+import { GeoDirectoryPageView } from '@/components/GeoDirectoryPageView';
+import { generateGeoDirectoryMetadata } from '@/lib/geo-directory-helpers';
+
+export const revalidate = 3600;
 
 interface IndiaPageProps {
   params: Promise<{
@@ -12,22 +13,16 @@ interface IndiaPageProps {
 
 export async function generateMetadata({ params }: IndiaPageProps): Promise<Metadata> {
   const resolved = await params;
-  return generateGeoMetadata({
-    params: Promise.resolve({
-      country: 'india',
-      params: resolved.params,
-    }),
-  });
+  return generateGeoDirectoryMetadata('india', resolved.params || [], true);
 }
 
 export default async function IndiaGeoGroupPage({ params }: IndiaPageProps) {
   const resolved = await params;
   return (
-    <DynamicGeoGroupPage
-      params={Promise.resolve({
-        country: 'india',
-        params: resolved.params,
-      })}
+    <GeoDirectoryPageView
+      countrySlug="india"
+      paramArray={resolved.params || []}
+      preferIndiaRoot={true}
     />
   );
 }

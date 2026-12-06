@@ -134,7 +134,7 @@ const SingleScrollBanner: React.FC<SingleBannerProps> = ({
           <a
             href={websiteUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored nofollow noopener noreferrer"
             className="group/btn flex items-center justify-between p-2 sm:p-2.5 rounded-xl border bg-[#eef7ff] dark:bg-slate-800/90 border-[#d2e8fc] dark:border-sky-900/50 shadow-xs hover:shadow-sm hover:scale-[1.01] transition-all cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -166,7 +166,7 @@ const SingleScrollBanner: React.FC<SingleBannerProps> = ({
           <a
             href={arattaiUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored nofollow noopener noreferrer"
             className="group/btn flex items-center justify-between p-2 sm:p-2.5 rounded-xl border bg-[#fff9e6] dark:bg-slate-800/90 border-[#ffecb3] dark:border-amber-900/50 shadow-xs hover:shadow-sm hover:scale-[1.01] transition-all cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -198,7 +198,7 @@ const SingleScrollBanner: React.FC<SingleBannerProps> = ({
           <a
             href={whatsappUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored nofollow noopener noreferrer"
             className="group/btn flex items-center justify-between p-2 sm:p-2.5 rounded-xl border bg-[#eafaf1] dark:bg-slate-800/90 border-[#c8f2d8] dark:border-emerald-900/50 shadow-xs hover:shadow-sm hover:scale-[1.01] transition-all cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -230,7 +230,7 @@ const SingleScrollBanner: React.FC<SingleBannerProps> = ({
           <a
             href={telegramUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="sponsored nofollow noopener noreferrer"
             className="group/btn flex items-center justify-between p-2 sm:p-2.5 rounded-xl border bg-[#eaf5ff] dark:bg-slate-800/90 border-[#cde7ff] dark:border-sky-900/50 shadow-xs hover:shadow-sm hover:scale-[1.01] transition-all cursor-pointer"
           >
             <div className="flex items-center gap-2.5 min-w-0">
