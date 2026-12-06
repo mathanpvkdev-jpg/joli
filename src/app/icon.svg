@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="jgl-bg" x1="12" y1="116" x2="116" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="50%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#jgl-bg)"/>
+  <!-- Spokes -->
+  <g stroke="#ffffff" stroke-width="6.5" stroke-linecap="round">
+    <line x1="64" y1="64" x2="64" y2="31"/>
+    <line x1="64" y1="64" x2="94" y2="48"/>
+    <line x1="64" y1="64" x2="86" y2="93"/>
+    <line x1="64" y1="64" x2="41" y2="93"/>
+    <line x1="64" y1="64" x2="34" y2="50"/>
+  </g>
+  <!-- Center & Outer Nodes -->
+  <circle cx="64" cy="64" r="12.5" fill="#ffffff"/>
+  <circle cx="64" cy="30" r="8" fill="#ffffff"/>
+  <circle cx="95" cy="48" r="8" fill="#ffffff"/>
+  <circle cx="86" cy="94" r="8" fill="#ffffff"/>
+  <circle cx="41" cy="94" r="8" fill="#ffffff"/>
+  <circle cx="33" cy="50" r="8" fill="#ffffff"/>
+</svg>
