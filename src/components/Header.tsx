@@ -32,13 +32,19 @@ import { SEED_CITIES } from '@/lib/local-biz/seed-data';
 import { STATES, UNION_TERRITORIES, ALL_INDIA_LOCATIONS, getDistrictsForState } from '@/lib/india';
 import { MobileBottomNav } from './MobileBottomNav';
 import { BusinessAnnouncementBanner } from './BusinessAnnouncementBanner';
+import { SafetyWarningBanner } from './SafetyWarningBanner';
 import { REGISTER_BUSINESS_URL, SUBMIT_GROUP_URL, ADMIN_PORTAL_LOCKED } from '@/lib/forms-config';
 
 export const Header: React.FC = () => {
   return (
-    <Suspense fallback={<div className="h-[74px] bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" />}>
-      <HeaderContent />
-    </Suspense>
+    <>
+      <Suspense fallback={<div className="h-[74px] bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" />}>
+        <HeaderContent />
+      </Suspense>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 w-full">
+        <SafetyWarningBanner />
+      </div>
+    </>
   );
 };
 

@@ -4,7 +4,6 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { GroupCard } from '@/components/GroupCard';
-import { SafetyWarningBanner } from '@/components/SafetyWarningBanner';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { TopScrollDownBanner, BottomJoinSection } from '@/components/ScrollDownJoinHelper';
 import { ContextualSafetyBanner } from '@/components/ContextualSafetyBanner';
@@ -31,9 +30,6 @@ export function GroupDetailView({ group, relatedGroups }: GroupDetailViewProps) 
       <Header />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-6 flex-grow space-y-6">
-        {/* Mandatory Safety & Privacy Warning Banner */}
-        <SafetyWarningBanner />
-
         {/* 1. TOP SCROLL DOWN TO JOIN ARROW BANNER (STEP 1) */}
         <TopScrollDownBanner group={group} />
 

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AdSenseUnit } from '@/components/AdSenseUnit';
-import { SafetyWarningBanner } from '@/components/SafetyWarningBanner';
 import {
   ShieldCheck,
   ShieldAlert,
@@ -100,7 +99,6 @@ export default function SubmitGroupPage() {
       <Header />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-grow space-y-6">
-        <SafetyWarningBanner />
         <AdSenseUnit slotKey="headerLeaderboard" />
 
         {/* Page Header */}
