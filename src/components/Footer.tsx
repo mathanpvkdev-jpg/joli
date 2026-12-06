@@ -128,6 +128,7 @@ export const Footer: React.FC = () => {
           </div>
           <div className="flex flex-wrap gap-2 pt-1">
             {[
+              { label: '2027 WhatsApp Group Links Hub', href: '/whatsapp-group-links-2027' },
               { label: 'Best WhatsApp Groups in India', href: '/find-best-whatsapp-groups-india' },
               { label: 'WhatsApp Groups for Students', href: '/whatsapp-groups-for-students' },
               { label: 'Job Updates WhatsApp Groups', href: '/whatsapp-groups-for-job-updates-india' },

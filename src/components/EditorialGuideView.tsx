@@ -114,7 +114,10 @@ export async function EditorialGuideView({ post }: EditorialGuideViewProps) {
         }
       : null;
 
-  const siblingGuides = BATCH1_WHATSAPP_ARTICLES.filter((g) => g.slug !== post.slug).slice(0, 4);
+  const siblingGuides =
+    post.slug === 'whatsapp-group-links-2027'
+      ? BATCH1_WHATSAPP_ARTICLES.filter((g) => g.slug !== post.slug).slice(0, 10)
+      : BATCH1_WHATSAPP_ARTICLES.filter((g) => g.slug !== post.slug).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
