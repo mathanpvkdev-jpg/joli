@@ -60,9 +60,12 @@ export function proxy(request: NextRequest) {
   // Attach distributed correlation ID
   response.headers.set('x-request-id', requestId);
 
-  // Hardened HTTP Security Headers
+  // Hardened HTTP Security Headers (CSP frame-ancestors allows Google AdSense Preview while blocking arbitrary clickjacking)
   response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('X-Frame-Options', 'SAMEORIGIN');
+  response.headers.set(
+    'Content-Security-Policy',
+    "frame-ancestors 'self' https://adsense.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net"
+  );
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
