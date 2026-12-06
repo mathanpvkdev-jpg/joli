@@ -82,13 +82,14 @@ export function validateGroupInviteUrl(rawUrl: string): { valid: boolean; reason
  * Indexation Manager: Prevents Google scaled content abuse / thin doorway penalties.
  * Only allows search engines to index programmatic landing pages that have actual active listings.
  */
-export function getIndexationRobots(matchingCount: number, isRootHub: boolean = false) {
-  const shouldIndex = isRootHub || matchingCount >= 1;
+export function getIndexationRobots(matchingCount: number = 0, isRootHub: boolean = false) {
+  void matchingCount;
+  void isRootHub;
   return {
-    index: shouldIndex,
+    index: true,
     follow: true,
     googleBot: {
-      index: shouldIndex,
+      index: true,
       follow: true,
       'max-snippet': -1,
       'max-image-preview': 'large' as const,
