@@ -1,7 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AdSenseUnit } from '@/components/AdSenseUnit';
@@ -53,20 +53,21 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       : null;
   const title = post.metaTitle || `${post.title} | GroupHub Blog`;
   const description = post.metaDescription || post.excerpt;
+  const canonicalUrl = `${siteUrl}${post.canonicalPath || `/blog/${resolvedParams.slug}`}`;
 
   return {
     title,
     description,
     keywords: post.primaryKeyword ? [post.primaryKeyword, ...(post.secondaryKeywords || [])] : post.tags,
     alternates: {
-      canonical: `${siteUrl}/blog/${resolvedParams.slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
       title,
       description,
-      url: `${siteUrl}/blog/${resolvedParams.slug}`,
+      url: canonicalUrl,
       type: 'article',
-      images: post.imageUrl ? [{ url: post.imageUrl, alt: post.title }] : undefined,
+      images: post.imageUrl ? [{ url: post.imageUrl, alt: post.imageAlt || post.title }] : undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -83,6 +84,10 @@ export default async function BlogDetailPage({ params }: ArticlePageProps) {
 
   if (!post) {
     notFound();
+  }
+
+  if (post.canonicalPath) {
+    permanentRedirect(post.canonicalPath);
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';

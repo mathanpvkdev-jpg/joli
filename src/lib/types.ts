@@ -148,15 +148,19 @@ export interface BlogPost {
   id: string;
   title: string;
   slug: string;
+  canonicalPath?: string;
   excerpt: string;
   content: string;
   category: string;
   cluster?: string;
   geoAnswer?: string;
   author: string;
+  authorRole?: string;
   readTime: string;
   publishedAt: string;
+  updatedAt?: string;
   imageUrl: string;
+  imageAlt?: string;
   tags: string[];
   metaTitle?: string;
   metaDescription?: string;
@@ -164,6 +168,7 @@ export interface BlogPost {
   secondaryKeywords?: string[];
   faqs?: { q: string; a: string }[];
   internalLinks?: { anchor: string; href: string }[];
+  sources?: { title: string; url: string; note?: string }[];
 }
 
 // -------------------------------------------------------------

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 
 export const metadata = {
@@ -18,8 +17,6 @@ export default function DmcaPage() {
         {/* 2 Promotional Banners */}
         <PaidPromotionCarousel />
 
-        <AdSenseUnit slotKey="headerLeaderboard" />
-
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-10 space-y-6 shadow-sm">
           <h1 className="text-3xl font-black text-slate-900 dark:text-white">DMCA Copyright Policy</h1>
 
@@ -32,8 +29,6 @@ export default function DmcaPage() {
             </p>
           </div>
         </div>
-
-        <AdSenseUnit slotKey="betweenSections" />
       </main>
 
       <Footer />

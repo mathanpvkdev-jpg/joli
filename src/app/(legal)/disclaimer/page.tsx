@@ -1,7 +1,6 @@
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { AlertCircle, ShieldCheck } from 'lucide-react';
 import { ContextualSafetyBanner } from '@/components/ContextualSafetyBanner';
@@ -20,8 +19,6 @@ export default function DisclaimerPage() {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-grow space-y-6">
         {/* Promotional Banners */}
         <PaidPromotionCarousel />
-
-        <AdSenseUnit slotKey="headerLeaderboard" />
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-10 space-y-6 shadow-sm">
           <div className="flex items-center gap-3">
@@ -77,8 +74,6 @@ export default function DisclaimerPage() {
             </section>
           </div>
         </div>
-
-        <AdSenseUnit slotKey="betweenSections" />
       </main>
 
       <Footer />

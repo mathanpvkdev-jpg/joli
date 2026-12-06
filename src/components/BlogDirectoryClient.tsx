@@ -11,6 +11,7 @@ interface BlogDirectoryClientProps {
 
 const CLUSTER_TABS = [
   'All',
+  'Batch 1: WhatsApp Pillar Guides',
   'A. General WhatsApp Groups',
   'B. Education & Students',
   'C. Jobs & Careers',
@@ -129,7 +130,7 @@ export const BlogDirectoryClient: React.FC<BlogDirectoryClientProps> = ({ posts 
         {filteredPosts.map((post) => (
           <Link
             key={post.id}
-            href={`/blog/${post.slug}`}
+            href={post.canonicalPath || `/blog/${post.slug}`}
             className="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all flex flex-col justify-between shadow-sm"
           >
             {post.imageUrl && (

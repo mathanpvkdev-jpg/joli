@@ -118,6 +118,38 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* SEO SECTION 4: BATCH 1 WHATSAPP COMMUNITY & SAFETY GUIDES */}
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-200">
+              WhatsApp Community Discovery &amp; Safety Guides (2026–2027)
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {[
+              { label: 'Best WhatsApp Groups in India', href: '/find-best-whatsapp-groups-india' },
+              { label: 'WhatsApp Groups for Students', href: '/whatsapp-groups-for-students' },
+              { label: 'Job Updates WhatsApp Groups', href: '/whatsapp-groups-for-job-updates-india' },
+              { label: 'Business Owner Groups', href: '/whatsapp-groups-for-business-owners' },
+              { label: 'How to Join Group Link', href: '/how-to-join-whatsapp-group-link' },
+              { label: 'How to Create WhatsApp Group', href: '/how-to-create-whatsapp-group' },
+              { label: 'WhatsApp Group Safety Tips', href: '/whatsapp-group-safety-tips' },
+              { label: 'Coding & Programming Groups', href: '/whatsapp-groups-for-coding-programming' },
+              { label: 'Tamil Nadu WhatsApp Groups', href: '/tamil-nadu-whatsapp-groups' },
+              { label: 'Grow a WhatsApp Community', href: '/how-to-grow-whatsapp-community' },
+            ].map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="text-[11px] px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors font-semibold"
+              >
+                {guide.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* 4 COLUMN BRAND & TRUST NAVIGATION */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-slate-800/80 text-xs">
           <div className="col-span-2 space-y-3">

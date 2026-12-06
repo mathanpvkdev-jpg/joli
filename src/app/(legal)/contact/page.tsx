@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { Mail, CheckCircle } from 'lucide-react';
 
@@ -17,8 +16,6 @@ export default function ContactPage() {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-grow space-y-6">
         {/* 2 Promotional Banners */}
         <PaidPromotionCarousel />
-
-        <AdSenseUnit slotKey="headerLeaderboard" />
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 md:p-10 space-y-6 shadow-sm">
           <h1 className="text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -58,8 +55,6 @@ export default function ContactPage() {
             </form>
           )}
         </div>
-
-        <AdSenseUnit slotKey="betweenSections" />
       </main>
 
       <Footer />

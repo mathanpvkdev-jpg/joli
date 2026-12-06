@@ -9,7 +9,7 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
-  const currentDate = new Date('2026-11-26');
+  const currentDate = new Date('2026-12-06');
 
   // 1. Fetch live user-generated groups & businesses from Supabase safely
   let liveGroupEntries: Array<{ slug: string; language?: string; category_name?: string; country?: string; state?: string; city?: string; updated_at?: string }> = [];
@@ -261,12 +261,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 7. Editorial SEO Blog Articles (All 25 Articles)
+  // 7. Editorial SEO Blog & Root Pillar Guides
   const blogRoutes = BLOG_POSTS.map((b) => ({
-    url: `${baseUrl}/blog/${b.slug}`,
+    url: `${baseUrl}${b.canonicalPath || `/blog/${b.slug}`}`,
     lastModified: currentDate,
-    changeFrequency: 'monthly' as const,
-    priority: 0.75,
+    changeFrequency: 'weekly' as const,
+    priority: b.canonicalPath ? 0.9 : 0.75,
   }));
 
   return [
