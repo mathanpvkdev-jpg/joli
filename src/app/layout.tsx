@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: 'JoinGroupLinks.in – Active WhatsApp, Arattai & Telegram Group Links | Nammabus',
     template: '%s | JoinGroupLinks.in & Nammabus',
   },
-  description: "India's #1 verified community group links directory (WhatsApp, Arattai by Zoho, Telegram, Discord) and trusted local business discovery platform Nammabus.",
+  description: "Browse 1,000+ verified WhatsApp, Arattai (by Zoho), Telegram, Instagram, YouTube, X, Discord & Facebook group links across India and worldwide, plus Nammabus local businesses.",
   keywords: [
     'WhatsApp group links India',
     'Chennai job WhatsApp groups',

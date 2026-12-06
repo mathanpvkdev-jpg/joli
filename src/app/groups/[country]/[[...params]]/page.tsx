@@ -211,7 +211,7 @@ export default async function DynamicGeoGroupPage({ params }: PageProps) {
 
   const displayLocation = [cityName, stateName, countryObj.name].filter(Boolean).join(', ');
   const langPrefix = languageName ? `${languageName} ` : '';
-  const catHeading = categoryName || 'WhatsApp & Telegram Groups';
+  const catHeading = categoryName || 'WhatsApp, Arattai, Telegram & Social Media Groups';
 
   // JSON-LD Breadcrumbs (Clean live domain, no placeholder URLs)
   const breadcrumbItems: Array<{ '@type': string; position: number; name: string; item: string }> = [
@@ -339,7 +339,7 @@ export default async function DynamicGeoGroupPage({ params }: PageProps) {
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-            Browse verified {langPrefix.toLowerCase()}WhatsApp group links, Telegram channels, and Arattai communities operating in {displayLocation}. Updated regularly to eliminate expired links and prevent spam.
+            Browse 1,000+ verified {langPrefix.toLowerCase()}WhatsApp group links, Arattai (by Zoho), Telegram channels, Instagram, YouTube, X, Discord, and Facebook communities operating in {displayLocation}. Updated regularly to eliminate expired links and prevent spam.
           </p>
         </div>
 

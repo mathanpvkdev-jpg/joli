@@ -124,11 +124,9 @@ export function buildProgrammaticSeoMeta(opts: {
   const langLabel = languageName ? `${languageName} ` : '';
   const catLabel = categoryName ? `${categoryName} ` : '';
 
-  const title = `${langLabel}${catLabel}WhatsApp & Telegram Groups in ${locationLabel} – Active Invites`;
-  const description =
-    matchingCount > 0
-      ? `Browse ${matchingCount}+ verified ${langLabel.toLowerCase()}${catLabel.toLowerCase()}WhatsApp, Telegram & Arattai groups in ${locationLabel}. Direct invite links, zero spam, updated regularly.`
-      : `Discover or add verified ${langLabel.toLowerCase()}${catLabel.toLowerCase()}WhatsApp & Telegram groups in ${locationLabel}. Free instant directory listing without login.`;
+  void matchingCount;
+  const title = `${langLabel}${catLabel}WhatsApp, Arattai, Telegram & Social Media Groups in ${locationLabel}`;
+  const description = `Browse 1,000+ verified ${langLabel.toLowerCase()}${catLabel.toLowerCase()}WhatsApp, Arattai, Telegram, Instagram, YouTube, X, Discord & Facebook community links in ${locationLabel}. Direct invites, zero spam.`;
 
   const keywords = [
     `${langLabel}${catLabel}WhatsApp group links`,

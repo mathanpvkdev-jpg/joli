@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
 export const metadata: Metadata = {
-  title: 'Active WhatsApp, Arattai & Telegram Group Links Directory',
+  title: 'Browse 1,000+ Verified WhatsApp, Arattai, Telegram & Social Media Groups',
   description:
-    'Discover verified active WhatsApp, Arattai (by Zoho), Telegram, Discord, and Facebook group links by language, city, and category. Zero spam, direct invite links, and instant no-login submission.',
+    'Browse 1,000+ verified WhatsApp, Arattai (by Zoho), Telegram, Instagram, YouTube, X, Discord, and Facebook group links by language, city, and category. Zero spam, direct invites, free submission.',
   keywords: [
     'WhatsApp group links',
     'Tamil WhatsApp group links',
