@@ -29,6 +29,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: disallowPrivate,
       },
       {
+        userAgent: 'Mediapartners-Google',
+        allow: '/',
+      },
+      {
         userAgent: ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended'],
         allow: ['/', '/groups', '/india', '/local-biz', '/blog', '/llms.txt', '/llms-full.txt'],
         disallow: disallowPrivate,

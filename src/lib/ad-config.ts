@@ -8,9 +8,16 @@ export interface AdSlotConfig {
 
 export const ADSENSE_CLIENT_ID = 'ca-pub-7310125345457713';
 
+/**
+ * Returns true only when a real Google AdSense numeric slot ID (not a 10000000xx demo placeholder) is configured.
+ */
+export function isRealAdSlotId(slotId: string): boolean {
+  return /^\d{10}$/.test(slotId) && !slotId.startsWith('10000000');
+}
+
 // LIVE LAUNCH CONFIGURATION SWITCH:
-// Set IS_PRODUCTION_LIVE_AD to true when deploying live to serve real Google AdSense Video/VAST Ads.
-export const IS_PRODUCTION_LIVE_AD = false;
+// Auto Ads run globally via the <head> script. Set real 10-digit slot IDs below if you also want manual ad units.
+export const IS_PRODUCTION_LIVE_AD = true;
 export const PRODUCTION_VIDEO_AD_SLOT = '1000000007';
 
 export const AD_SLOTS: Record<string, AdSlotConfig> = {
