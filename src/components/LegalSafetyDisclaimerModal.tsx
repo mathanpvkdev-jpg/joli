@@ -26,24 +26,7 @@ export const LegalSafetyDisclaimerModal: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    // Check if user has already acknowledged this version
-    try {
-      const acknowledged = localStorage.getItem(STORAGE_KEY);
-      if (!acknowledged) {
-        // Small delay so page mounts smoothly before showing
-        const timer = setTimeout(() => {
-          setIsOpen(true);
-        }, 700);
-        return () => clearTimeout(timer);
-      }
-    } catch {
-      // Fallback if localStorage is disabled
-      setIsOpen(true);
-    }
-  }, []);
-
-  // Listen for custom trigger to reopen popup manually (e.g. from footer)
+  // Listen for custom trigger to open popup manually (e.g. from footer or safety banner)
   useEffect(() => {
     const handleOpen = () => {
       setIsOpen(true);
@@ -52,19 +35,19 @@ export const LegalSafetyDisclaimerModal: React.FC = () => {
     return () => window.removeEventListener('open-safety-notice-modal', handleOpen);
   }, []);
 
-  // Trap focus inside modal when open
+  // Trap Escape key inside modal when open
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isChecked) {
-        handleDismiss();
+      if (e.key === 'Escape') {
+        setIsOpen(false);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, isChecked]);
+  }, [isOpen]);
 
   const handleDismiss = () => {
     if (!isChecked) return;
@@ -117,6 +100,14 @@ export const LegalSafetyDisclaimerModal: React.FC = () => {
               </p>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close safety notice"
+            className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Scrollable Body Content */}
