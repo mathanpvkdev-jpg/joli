@@ -227,7 +227,7 @@ export const RightPageScrollLine: React.FC = () => {
             >
               {hasJoinSteps
                 ? reachedStep2
-                  ? 'STEP 2 ✓'
+                  ? 'Ready! Join Here ↓'
                   : `Move ↓ ${Math.round(scrollProgress)}%`
                 : `${Math.round(scrollProgress)}%`}
             </span>
@@ -235,24 +235,35 @@ export const RightPageScrollLine: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Action: STEP 2 or END */}
+      {/* Bottom Action: STEP 2 (+ Join Here) or END */}
       <button
         type="button"
         onClick={scrollToStep2}
         title={hasJoinSteps ? 'Jump to STEP 2 Join Link' : 'Scroll to bottom'}
-        aria-label={hasJoinSteps ? 'Go to Step 2' : 'Scroll to bottom'}
-        className={`pointer-events-auto cursor-pointer flex items-center gap-1 rounded-xl font-black shadow-lg border transition-all hover:scale-105 mt-2 ${
+        aria-label={hasJoinSteps ? 'Go to Step 2 - Join Here' : 'Scroll to bottom'}
+        className={`pointer-events-auto cursor-pointer flex flex-col items-center justify-center rounded-xl font-black shadow-lg border transition-all hover:scale-105 mt-2 ${
           hasJoinSteps
-            ? `px-2.5 py-1.5 text-xs sm:text-sm ${
+            ? `px-3 py-1.5 leading-tight ${
                 reachedStep2
                   ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-amber-400/40 animate-pulse'
                   : 'bg-slate-900 text-amber-300 border-amber-400/60 hover:bg-slate-800'
               }`
-            : 'w-7 h-7 justify-center bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+            : 'w-7 h-7 bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
         }`}
       >
-        {hasJoinSteps && <span>{reachedStep2 ? 'STEP 2 ✓' : 'STEP 2'}</span>}
-        <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+        {hasJoinSteps ? (
+          <>
+            <span className="flex items-center gap-1 text-xs sm:text-sm font-black">
+              <span>{reachedStep2 ? 'STEP 2 ✓' : 'STEP 2'}</span>
+              <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+            </span>
+            <span className="text-[11px] sm:text-xs font-extrabold tracking-tight">
+              Join Here
+            </span>
+          </>
+        ) : (
+          <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+        )}
       </button>
     </aside>
   );
