@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { ADSENSE_CLIENT_ID } from '@/lib/ad-config';
-import { AdSenseAccessWallModal } from '@/components/AdSenseAccessWallModal';
 import { LegalSafetyDisclaimerModal } from '@/components/LegalSafetyDisclaimerModal';
 import { RightPageScrollLine } from '@/components/common/RightPageScrollLine';
 import { FloatingWhatsAppPopup } from '@/components/FloatingWhatsAppPopup';
@@ -197,8 +196,6 @@ export default function RootLayout({
       <body className={`${inter.className} min-h-full antialiased transition-colors duration-200 pb-16 md:pb-0`}>
         {/* First-Visit Legal Disclaimer, User Safety & Fraud Awareness Modal */}
         <LegalSafetyDisclaimerModal />
-        {/* 6-Hour Google AdSense Access Gate Modal */}
-        <AdSenseAccessWallModal />
         {/* Right Page Loaded Scroll Line & Draggable Progress */}
         <RightPageScrollLine />
         {/* Global Blinking WhatsApp Channel Join Popup */}

@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { AdSenseUnit } from '@/components/AdSenseUnit';
 import {
   ShieldCheck,
   ShieldAlert,
@@ -99,8 +98,6 @@ export default function SubmitGroupPage() {
       <Header />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-8 flex-grow space-y-6">
-        <AdSenseUnit slotKey="headerLeaderboard" />
-
         {/* Page Header */}
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
@@ -471,8 +468,6 @@ export default function SubmitGroupPage() {
             </div>
           </div>
         </section>
-
-        <AdSenseUnit slotKey="betweenSections" />
       </main>
 
       <Footer />

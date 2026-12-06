@@ -13,7 +13,7 @@ export const TopMoneyMakingGroupsTicker: React.FC = () => {
           <div className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-            <span>Top 100+ Most Popular Money-Making Groups Ticker</span>
+            <span>Trending Verified Community Groups</span>
           </h3>
         </div>
         <span className="text-[10px] font-bold text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded border border-amber-800/50">

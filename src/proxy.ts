@@ -64,7 +64,7 @@ export function proxy(request: NextRequest) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set(
     'Content-Security-Policy',
-    "frame-ancestors 'self' https://adsense.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net"
+    "frame-ancestors 'self' https://adsense.google.com https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.googleusercontent.com https://*.gstatic.com"
   );
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');

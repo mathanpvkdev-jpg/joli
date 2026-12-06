@@ -22,10 +22,10 @@ export default function DmcaPage() {
 
           <div className="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             <p>
-              GroupHub respects the intellectual property rights of others. If you believe your copyrighted work or group trademark has been listed without permission, submit a DMCA takedown request to our compliance officer.
+              JoinGroupLinks.in respects the intellectual property rights of others. If you believe your copyrighted work or group trademark has been listed without permission, submit a DMCA takedown request to our compliance team.
             </p>
             <p>
-              Email your URL, trademark documentation, and contact details to <strong>dmca@grouphub.example.com</strong>.
+              Send your URL, trademark documentation, and contact details to <strong>support@joingrouplinks.in</strong> or submit a notice via our <a href="/contact" className="text-emerald-600 dark:text-emerald-400 font-semibold underline">Contact Page</a>.
             </p>
           </div>
         </div>

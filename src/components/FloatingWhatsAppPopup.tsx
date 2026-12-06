@@ -25,7 +25,7 @@ const BUSINESS_ROUTE_PREFIXES = [
 
 export const FloatingWhatsAppPopup: React.FC = () => {
   const pathname = usePathname() || '/';
-  const [minimized, setMinimized] = useState(false);
+  const [minimized, setMinimized] = useState(true);
 
   // Never show on locked admin portals
   if (pathname.startsWith('/admin') || pathname.startsWith('/local-biz/admin') || pathname.startsWith('/moderation')) {
