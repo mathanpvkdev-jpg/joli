@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { INITIAL_GROUPS, CATEGORIES } from '@/lib/data';
+import { INITIAL_GROUPS, CATEGORIES, INDIAN_STATES, INDIAN_UNION_TERRITORIES } from '@/lib/data';
 import { Group, Platform } from '@/lib/types';
 import { JustdialHeroStrip } from '@/components/common/JustdialHeroStrip';
 import { TypewriterText } from '@/components/common/TypewriterText';
@@ -32,6 +32,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
   const [selectedPlatform, setSelectedPlatform] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLanguage, setSelectedLanguage] = useState<string>('All');
+  const [selectedState, setSelectedState] = useState<string>('All');
   const [verifiedOnly, setVerifiedOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<'popular' | 'latest' | 'members'>('popular');
 
@@ -54,6 +55,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
     platform: 'whatsapp' as Platform,
     category: 'Technology',
     language: 'English',
+    state: 'Tamil Nadu',
     city: '',
     inviteUrl: '',
     description: '',
@@ -85,6 +87,11 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
         !(g.language || 'English').toLowerCase().includes(selectedLanguage.toLowerCase())
       )
         return false;
+      if (
+        selectedState !== 'All' &&
+        !(g.state || '').toLowerCase().includes(selectedState.toLowerCase())
+      )
+        return false;
       if (verifiedOnly && !g.isVerified) return false;
       return true;
     }).sort((a, b) => {
@@ -92,7 +99,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
       if (sortBy === 'latest') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       return (b.viewsCount || 0) - (a.viewsCount || 0);
     });
-  }, [groups, searchQuery, selectedPlatform, selectedCategory, selectedLanguage, verifiedOnly, sortBy]);
+  }, [groups, searchQuery, selectedPlatform, selectedCategory, selectedLanguage, selectedState, verifiedOnly, sortBy]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,6 +112,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
         platform: formData.platform,
         category: formData.category,
         language: formData.language,
+        state: formData.state || undefined,
         city: formData.city.trim() || undefined,
         inviteUrl: formData.inviteUrl.trim(),
         description: formData.description.trim() || `${formData.name} community group.`,
@@ -117,6 +125,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
         platform: 'whatsapp',
         category: 'Technology',
         language: 'English',
+        state: 'Tamil Nadu',
         city: '',
         inviteUrl: '',
         description: '',
@@ -427,15 +436,40 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                   ))}
                 </div>
 
-                <label className="inline-flex items-center gap-2 text-xs font-bold text-on-surface cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={verifiedOnly}
-                    onChange={(e) => setVerifiedOnly(e.target.checked)}
-                    className="w-4 h-4 rounded accent-emerald-600 cursor-pointer"
-                  />
-                  <span>Verified Active Only</span>
-                </label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <select
+                    aria-label="Filter by Indian state or union territory"
+                    value={selectedState}
+                    onChange={(e) => setSelectedState(e.target.value)}
+                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+                  >
+                    <option value="All">All Indian States (36 Regions)</option>
+                    <optgroup label="States of India (28)">
+                      {INDIAN_STATES.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Union Territories (8)">
+                      {INDIAN_UNION_TERRITORIES.map((ut) => (
+                        <option key={ut} value={ut}>
+                          {ut}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </select>
+
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-on-surface cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={verifiedOnly}
+                      onChange={(e) => setVerifiedOnly(e.target.checked)}
+                      className="w-4 h-4 rounded accent-emerald-600 cursor-pointer"
+                    />
+                    <span>Verified Active Only</span>
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -627,7 +661,7 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
                   <div>
                     <label className="block text-xs font-bold text-on-surface mb-space-xs">Language</label>
                     <select
@@ -641,6 +675,30 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
                         </option>
                       ))}
                       <option value="Multilingual">Multilingual</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-on-surface mb-space-xs">Indian State / UT</label>
+                    <select
+                      aria-label="Select Indian State"
+                      className="w-full bg-surface-container-low px-space-md py-space-sm rounded-xl text-on-surface text-sm focus:outline-none focus:ring-2 focus:ring-primary border border-transparent transition-all cursor-pointer"
+                      value={formData.state}
+                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                    >
+                      <optgroup label="States of India (28)">
+                        {INDIAN_STATES.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Union Territories (8)">
+                        {INDIAN_UNION_TERRITORIES.map((ut) => (
+                          <option key={ut} value={ut}>
+                            {ut}
+                          </option>
+                        ))}
+                      </optgroup>
                     </select>
                   </div>
                   <div>

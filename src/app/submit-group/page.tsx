@@ -17,7 +17,7 @@ import {
   Globe,
   PlusCircle,
 } from 'lucide-react';
-import { CATEGORIES, SAFE_COUNTRIES } from '@/lib/data';
+import { CATEGORIES, SAFE_COUNTRIES, INDIAN_STATES, INDIAN_UNION_TERRITORIES } from '@/lib/data';
 import { Platform } from '@/lib/types';
 import { GroupStore } from '@/lib/groups/store';
 import { ENABLE_GOOGLE_FORMS, FORMS_CONFIG } from '@/lib/forms-config';
@@ -266,7 +266,18 @@ export default function SubmitGroupPage() {
                   </label>
                   <select
                     value={country}
-                    onChange={(e) => setCountry(e.target.value)}
+                    onChange={(e) => {
+                      const nextCountry = e.target.value;
+                      setCountry(nextCountry);
+                      if (nextCountry === 'India') {
+                        if (!INDIAN_STATES.includes(state) && !INDIAN_UNION_TERRITORIES.includes(state)) {
+                          setState('Tamil Nadu');
+                        }
+                      } else {
+                        const found = SAFE_COUNTRIES.find((c) => c.name === nextCountry);
+                        setState(found?.states?.[0]?.name || '');
+                      }
+                    }}
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
                   >
                     {SAFE_COUNTRIES.map((c) => (
@@ -282,13 +293,50 @@ export default function SubmitGroupPage() {
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     State / Region
                   </label>
-                  <input
-                    type="text"
-                    value={state}
-                    onChange={(e) => setState(e.target.value)}
-                    placeholder="e.g. Tamil Nadu"
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
+                  {country === 'India' ? (
+                    <select
+                      aria-label="Select Indian State or Union Territory"
+                      value={state}
+                      onChange={(e) => setState(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                    >
+                      <optgroup label="States of India (28)">
+                        {INDIAN_STATES.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Union Territories (8)">
+                        {INDIAN_UNION_TERRITORIES.map((ut) => (
+                          <option key={ut} value={ut}>
+                            {ut}
+                          </option>
+                        ))}
+                      </optgroup>
+                    </select>
+                  ) : SAFE_COUNTRIES.find((c) => c.name === country)?.states.length ? (
+                    <select
+                      aria-label="Select State or Region"
+                      value={state}
+                      onChange={(e) => setState(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                    >
+                      {SAFE_COUNTRIES.find((c) => c.name === country)?.states.map((st) => (
+                        <option key={st.slug} value={st.name}>
+                          {st.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      value={state}
+                      onChange={(e) => setState(e.target.value)}
+                      placeholder="e.g. Region / State"
+                      className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  )}
                 </div>
 
                 <div>
