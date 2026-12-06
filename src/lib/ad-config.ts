@@ -6,7 +6,7 @@ export interface AdSlotConfig {
   responsive?: boolean;
 }
 
-export const ADSENSE_CLIENT_ID = 'ca-pub-9876543210123456';
+export const ADSENSE_CLIENT_ID = 'ca-pub-7310125345457713';
 
 // LIVE LAUNCH CONFIGURATION SWITCH:
 // Set IS_PRODUCTION_LIVE_AD to true when deploying live to serve real Google AdSense Video/VAST Ads.

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import Script from 'next/script';
 import './globals.css';
 import { ADSENSE_CLIENT_ID } from '@/lib/ad-config';
 import { AdSenseAccessWallModal } from '@/components/AdSenseAccessWallModal';
@@ -187,12 +186,11 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Next.js Optimized Google AdSense Script Injection */}
-        <Script
+        {/* Google AdSense Head Script (ca-pub-7310125345457713) */}
+        <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
           crossOrigin="anonymous"
-          strategy="afterInteractive"
         />
       </head>
       <body className={`${inter.className} min-h-full antialiased transition-colors duration-200 pb-16 md:pb-0`}>
