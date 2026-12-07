@@ -7,12 +7,12 @@ import { GroupCard } from '@/components/GroupCard';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { TopScrollDownBanner, BottomJoinSection } from '@/components/ScrollDownJoinHelper';
 import { ContextualSafetyBanner } from '@/components/ContextualSafetyBanner';
+import { AdminGrowthBadgeCard } from '@/components/AdminGrowthBadgeCard';
 import { Group } from '@/lib/types';
 import {
   MessageSquare,
   ShieldCheck,
   Users,
-  Star,
   Clock,
   ChevronRight,
   HelpCircle,
@@ -77,11 +77,6 @@ export function GroupDetailView({ group, relatedGroups }: GroupDetailViewProps) 
                 </div>
 
                 <div className="flex items-center gap-3 text-xs font-medium text-slate-500">
-                  <span className="flex items-center gap-1 text-amber-500 font-bold">
-                    <Star className="w-4 h-4 fill-amber-500" />
-                    <span>4.8 Rating</span>
-                  </span>
-                  <span>•</span>
                   <span className="flex items-center gap-1 text-emerald-500 font-semibold">
                     <Clock className="w-3.5 h-3.5" />
                     <span>Checked: {group.lastChecked}</span>
@@ -214,6 +209,13 @@ export function GroupDetailView({ group, relatedGroups }: GroupDetailViewProps) 
 
             {/* Permanent Contextual Safety Advisory */}
             <ContextualSafetyBanner variant="group" />
+
+            {/* Admin Growth Loop: Verified Community Badge & Referral Share-to-Bump */}
+            <AdminGrowthBadgeCard
+              groupName={group.name}
+              groupSlug={group.slug}
+              platform={group.platform}
+            />
 
             {/* Cross-Vertical Discovery: Related Local Businesses */}
             <div className="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-emerald-600/10 border border-blue-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

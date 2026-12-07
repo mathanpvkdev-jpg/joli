@@ -19,7 +19,8 @@ import {
   filterHealthyGroupsByGeo,
   resolveGeoPathSegments,
 } from '@/lib/geo-directory-helpers';
-import { MapPin, Globe, ChevronRight, Users, Languages, Tag, HelpCircle, ShieldCheck } from 'lucide-react';
+import { getTnLocalProfile } from '@/lib/tamil-local-seo';
+import { MapPin, Globe, ChevronRight, Users, Languages, Tag, HelpCircle, ShieldCheck, Building2 } from 'lucide-react';
 
 interface GeoDirectoryPageViewProps {
   countrySlug: string;
@@ -150,6 +151,16 @@ export async function GeoDirectoryPageView({
         }))
     : [];
 
+  const tnProfile =
+    stateSlug === 'tamil-nadu' && !categorySlug && !languageSlug
+      ? getTnLocalProfile(citySlug || 'tamil-nadu')
+      : null;
+  const taRouteHref = tnProfile
+    ? citySlug
+      ? `/ta/india/tamil-nadu/${citySlug}`
+      : '/ta/india/tamil-nadu'
+    : null;
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
       <script
@@ -221,6 +232,15 @@ export async function GeoDirectoryPageView({
                 <span>{stats.totalGroups} Checked · Verified {stats.latestVerifiedLabel}</span>
               </span>
             )}
+            {taRouteHref && (
+              <Link
+                href={taRouteHref}
+                className="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                <span>தமிழ் பதிப்பு (Tamil)</span>
+              </Link>
+            )}
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
@@ -241,6 +261,19 @@ export async function GeoDirectoryPageView({
               </>
             )}
           </p>
+
+          {tnProfile && (
+            <div className="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+              <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <Building2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>Local Corridors &amp; Industry Brief: {tnProfile.enCorridors}</span>
+              </div>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                {tnProfile.enIndustrySummary}{' '}
+                <strong className="text-amber-700 dark:text-amber-300">Safety Tip:</strong> {tnProfile.enAntiScamTip}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Layout Grid (Main Content + Sidebar) */}

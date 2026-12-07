@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { AdminGrowthBadgeCard } from '@/components/AdminGrowthBadgeCard';
 import {
   ShieldCheck,
   ShieldAlert,
@@ -148,6 +149,13 @@ export default function SubmitGroupPage() {
                   Your {createdGroup.platform.toUpperCase()} community link is now live and indexed in our directory for visitors across India &amp; globally.
                 </p>
               </div>
+
+              <AdminGrowthBadgeCard
+                groupName={createdGroup.name}
+                groupSlug={createdGroup.slug}
+                platform={createdGroup.platform}
+                compact
+              />
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link

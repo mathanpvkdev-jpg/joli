@@ -190,6 +190,15 @@ export async function generateGeoDirectoryMetadata(
     isRootHub: !parsed.stateName && !parsed.cityName && !parsed.categoryName && !parsed.languageName,
   });
 
+  // Bilingual hreflang linking for Tamil Nadu state & city hubs
+  const isTamilNaduRoute = parsed.stateSlug === 'tamil-nadu' && !parsed.categorySlug && !parsed.languageSlug;
+  const languagesAlt = isTamilNaduRoute
+    ? {
+        'en-IN': `${siteUrl}/india/${paramArray.join('/')}`,
+        'ta-IN': `${siteUrl}/ta/india/${paramArray.join('/')}`,
+      }
+    : undefined;
+
   return {
     title: seo.title,
     description: seo.description,
@@ -197,6 +206,7 @@ export async function generateGeoDirectoryMetadata(
     robots: seo.robots,
     alternates: {
       canonical: seo.canonical,
+      languages: languagesAlt,
     },
     openGraph: {
       title: seo.title,

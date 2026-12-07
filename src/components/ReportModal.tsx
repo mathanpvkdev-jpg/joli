@@ -2,15 +2,12 @@
 
 import React, { useState } from 'react';
 import { X, AlertTriangle, CheckCircle } from 'lucide-react';
-import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
 interface ReportModalProps {
   groupId: string;
   groupName: string;
   onClose: () => void;
 }
-
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const ReportModal: React.FC<ReportModalProps> = ({ groupId, groupName, onClose }) => {
   const [reason, setReason] = useState<'dead_link' | 'spam' | 'adult_content' | 'misleading' | 'other'>('dead_link');
@@ -22,20 +19,19 @@ export const ReportModal: React.FC<ReportModalProps> = ({ groupId, groupName, on
     e.preventDefault();
     setSubmitting(true);
 
-    if (isSupabaseConfigured && supabase) {
-      try {
-        await supabase.from('group_reports').insert([
-          {
-            group_id: UUID_REGEX.test(groupId) ? groupId : null,
-            group_name: groupName.slice(0, 180),
-            reason,
-            message: message.trim().slice(0, 500) || null,
-            status: 'pending',
-          },
-        ]);
-      } catch (err) {
-        console.warn('Report fallback notice:', err);
-      }
+    try {
+      await fetch('/api/v1/groups/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          groupId,
+          groupName: groupName.slice(0, 180),
+          reason,
+          message: message.trim().slice(0, 500),
+        }),
+      });
+    } catch (err) {
+      console.warn('Report submission fallback notice:', err);
     }
 
     setSubmitting(false);

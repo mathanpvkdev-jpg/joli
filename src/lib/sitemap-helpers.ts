@@ -185,6 +185,14 @@ export async function buildSegmentedSitemapData() {
           changeFrequency: 'daily',
           priority: 0.88,
         });
+        if (st.slug === 'tamil-nadu') {
+          cityEntries.push({
+            url: `${baseUrl}/ta/india/tamil-nadu`,
+            lastModified: currentDate,
+            changeFrequency: 'daily',
+            priority: 0.88,
+          });
+        }
       }
       for (const ct of st.cities) {
         const cityCount = allGroups.filter(
@@ -197,6 +205,14 @@ export async function buildSegmentedSitemapData() {
             changeFrequency: 'weekly',
             priority: 0.85,
           });
+          if (st.slug === 'tamil-nadu') {
+            cityEntries.push({
+              url: `${baseUrl}/ta/india/tamil-nadu/${ct.slug}`,
+              lastModified: currentDate,
+              changeFrequency: 'weekly',
+              priority: 0.85,
+            });
+          }
         }
       }
     }
