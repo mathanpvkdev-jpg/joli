@@ -1,5 +1,6 @@
 import { Group, Platform } from '@/lib/types';
 import { INITIAL_GROUPS } from '@/lib/data';
+import { getSixMonthsAgoDate, isGroupActiveWithin6Months } from '@/lib/group-retention';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
 const GROUPS_STORAGE_KEY = 'grouphub_custom_groups';
@@ -17,7 +18,13 @@ class GroupStoreClass {
       try {
         const stored = localStorage.getItem(GROUPS_STORAGE_KEY);
         if (stored) {
-          this.customGroups = JSON.parse(stored);
+          const parsed: Group[] = JSON.parse(stored);
+          // Automatically purge local custom submissions older than 6 months
+          const validOnly = parsed.filter((g) => isGroupActiveWithin6Months(g));
+          this.customGroups = validOnly;
+          if (validOnly.length !== parsed.length) {
+            this.persistCustomGroups();
+          }
         }
         this.initialized = true;
       } catch (e) {
@@ -66,15 +73,16 @@ class GroupStoreClass {
   }
 
   /**
-   * Synchronous list of custom + initial groups for immediate render
+   * Synchronous list of custom + initial groups for immediate render (enforcing 6-month active retention)
    */
   getGroupsSync(): Group[] {
     this.initStore();
     const seenSlugs = new Set<string>();
     const combined: Group[] = [];
+    const now = new Date();
 
     for (const g of [...this.customGroups, ...INITIAL_GROUPS]) {
-      if (!seenSlugs.has(g.slug)) {
+      if (!seenSlugs.has(g.slug) && isGroupActiveWithin6Months(g, now)) {
         seenSlugs.add(g.slug);
         combined.push(g);
       }
@@ -83,11 +91,13 @@ class GroupStoreClass {
   }
 
   /**
-   * Async list merging Supabase live rows + custom local groups + initial seed groups
+   * Async list merging Supabase live rows + custom local groups + initial seed groups (6-month retention)
    */
   async getGroups(): Promise<Group[]> {
     this.initStore();
     let supabaseGroups: Group[] = [];
+    const now = new Date();
+    const sixMonthsCutoffIso = getSixMonthsAgoDate(now).toISOString();
 
     if (isSupabaseConfigured && supabase) {
       try {
@@ -95,6 +105,7 @@ class GroupStoreClass {
           .from('groups')
           .select('*')
           .eq('status', 'approved')
+          .gte('created_at', sixMonthsCutoffIso)
           .order('created_at', { ascending: false })
           .limit(100);
 
@@ -112,7 +123,11 @@ class GroupStoreClass {
 
     for (const g of [...supabaseGroups, ...this.customGroups, ...INITIAL_GROUPS]) {
       const urlKey = g.inviteUrl.trim().toLowerCase();
-      if (!seenSlugs.has(g.slug) && !seenInviteUrls.has(urlKey)) {
+      if (
+        !seenSlugs.has(g.slug) &&
+        !seenInviteUrls.has(urlKey) &&
+        isGroupActiveWithin6Months(g, now)
+      ) {
         seenSlugs.add(g.slug);
         seenInviteUrls.add(urlKey);
         combined.push(g);

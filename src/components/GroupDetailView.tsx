@@ -8,6 +8,7 @@ import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { TopScrollDownBanner, BottomJoinSection } from '@/components/ScrollDownJoinHelper';
 import { ContextualSafetyBanner } from '@/components/ContextualSafetyBanner';
 import { AdminGrowthBadgeCard } from '@/components/AdminGrowthBadgeCard';
+import { formatPostedWeeksAgo } from '@/lib/group-retention';
 import { Group } from '@/lib/types';
 import {
   MessageSquare,
@@ -76,10 +77,14 @@ export function GroupDetailView({ group, relatedGroups }: GroupDetailViewProps) 
                   )}
                 </div>
 
-                <div className="flex items-center gap-3 text-xs font-medium text-slate-500">
-                  <span className="flex items-center gap-1 text-emerald-500 font-semibold">
+                <div className="flex items-center gap-3 text-xs font-medium text-slate-500 flex-wrap">
+                  <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>Checked: {group.lastChecked}</span>
+                    <span>{formatPostedWeeksAgo(group.createdAt)}</span>
+                  </span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1 text-emerald-500 font-semibold">
+                    <span>Checked: {group.lastChecked} · 6-Month Active Listing</span>
                   </span>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { SAFE_COUNTRIES, CATEGORIES, INITIAL_GROUPS, BLOG_POSTS } from '@/lib/data';
 import { SEED_BUSINESSES, SEED_CITIES, SEED_CATEGORIES } from '@/lib/local-biz/seed-data';
 import { SUPPORTED_LANGUAGES, MIN_INDEXABLE_GROUPS, validateGroupInviteUrl } from '@/lib/seo-engine';
+import { getSixMonthsAgoDate, isGroupActiveWithin6Months } from '@/lib/group-retention';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
 export interface SitemapEntry {
@@ -12,7 +13,9 @@ export interface SitemapEntry {
 
 export async function buildSegmentedSitemapData() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
+  const nowDate = new Date();
   const currentDate = new Date('2026-12-06');
+  const sixMonthsCutoffIso = getSixMonthsAgoDate(nowDate).toISOString();
 
   let liveGroupEntries: Array<{
     slug: string;
@@ -24,6 +27,7 @@ export async function buildSegmentedSitemapData() {
     city?: string;
     is_verified?: boolean;
     reports_count?: number;
+    created_at?: string;
     updated_at?: string;
   }> = [];
   let liveBizEntries: Array<{ slug: string; updated_at?: string }> = [];
@@ -33,8 +37,9 @@ export async function buildSegmentedSitemapData() {
       const [grpRes, bizRes] = await Promise.all([
         supabase
           .from('groups')
-          .select('slug, invite_url, language, category_name, country, state, city, is_verified, reports_count, updated_at')
+          .select('slug, invite_url, language, category_name, country, state, city, is_verified, reports_count, created_at, updated_at')
           .eq('status', 'approved')
+          .gte('created_at', sixMonthsCutoffIso)
           .limit(500),
         supabase
           .from('businesses')
@@ -67,6 +72,7 @@ export async function buildSegmentedSitemapData() {
       g.status === 'approved' &&
       g.isVerified &&
       (g.reportsCount || 0) < 3 &&
+      isGroupActiveWithin6Months(g, nowDate) &&
       validateGroupInviteUrl(g.inviteUrl || '').valid
     ) {
       mergedGroupsMap.set(g.slug, {
@@ -86,6 +92,7 @@ export async function buildSegmentedSitemapData() {
       !mergedGroupsMap.has(lg.slug) &&
       (lg.is_verified ?? true) &&
       (lg.reports_count || 0) < 3 &&
+      isGroupActiveWithin6Months({ createdAt: lg.created_at, updatedAt: lg.updated_at }, nowDate) &&
       (!lg.invite_url || validateGroupInviteUrl(lg.invite_url).valid)
     ) {
       mergedGroupsMap.set(lg.slug, {

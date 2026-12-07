@@ -2,6 +2,7 @@ import React from 'react';
 import { Metadata } from 'next';
 import { INITIAL_GROUPS } from '@/lib/data';
 import { GroupStore } from '@/lib/groups/store';
+import { isGroupActiveWithin6Months } from '@/lib/group-retention';
 import { GroupDetailView } from '@/components/GroupDetailView';
 import { ClientGroupSlugFallback } from '@/components/ClientGroupSlugFallback';
 
@@ -28,9 +29,12 @@ export async function generateMetadata({ params }: GroupPageProps): Promise<Meta
     };
   }
 
-  // Pre-index moderation & dead-link shield: only allow verified, healthy, approved groups into search index
+  // Pre-index moderation, 6-month expiry & dead-link shield
   const shouldIndexGroup =
-    group.status === 'approved' && group.isVerified && (group.reportsCount || 0) < 3;
+    group.status === 'approved' &&
+    group.isVerified &&
+    (group.reportsCount || 0) < 3 &&
+    isGroupActiveWithin6Months(group);
 
   const title = `${group.name} – Join Active ${group.platform.toUpperCase()} Group (${group.city || group.country})`;
   const description = `${group.description.slice(0, 155)}...`;

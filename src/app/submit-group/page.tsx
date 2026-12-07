@@ -111,7 +111,7 @@ export default function SubmitGroupPage() {
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-            Add your WhatsApp, Arattai, Telegram, or Discord group link directly to our public directory. Zero registration, zero fees — goes live immediately for organic traffic!
+            Add your WhatsApp, Arattai, Telegram, or Discord group link directly to our public directory. Zero registration, zero fees — goes live immediately and stays active for 6 months before automatic database cleanup!
           </p>
         </div>
 

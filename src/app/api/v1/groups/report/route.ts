@@ -50,15 +50,17 @@ export async function POST(request: NextRequest) {
         if (current) {
           newReportsCount = (current.reports_count || 0) + 1;
           autoHidden = newReportsCount >= 3;
-          await sb
-            .from('groups')
-            .update({
-              reports_count: newReportsCount,
-              status: autoHidden ? 'rejected' : undefined,
-              is_verified: autoHidden ? false : undefined,
-              updated_at: new Date().toISOString(),
-            })
-            .eq('id', groupId);
+          if (autoHidden) {
+            await sb.from('groups').delete().eq('id', groupId);
+          } else {
+            await sb
+              .from('groups')
+              .update({
+                reports_count: newReportsCount,
+                updated_at: new Date().toISOString(),
+              })
+              .eq('id', groupId);
+          }
         }
       }
     }

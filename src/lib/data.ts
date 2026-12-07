@@ -378,7 +378,7 @@ export const INITIAL_GROUPS: Group[] = [
     viewsCount: 24200,
     clicksCount: 15100,
     adminEmail: 'demo@zoho.example.com',
-    createdAt: '2026-01-01',
+    createdAt: '2026-09-01',
     updatedAt: '2026-10-30',
   },
   {
@@ -404,7 +404,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 18500,
     clicksCount: 11200,
-    createdAt: '2026-01-15',
+    createdAt: '2026-09-15',
     updatedAt: '2026-10-30',
   },
   {
@@ -430,7 +430,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 12300,
     clicksCount: 7800,
-    createdAt: '2026-02-01',
+    createdAt: '2026-10-01',
     updatedAt: '2026-10-30',
   },
   ...INSTAGRAM_GROUPS,
@@ -458,7 +458,7 @@ export const INITIAL_GROUPS: Group[] = [
     viewsCount: 12400,
     clicksCount: 8900,
     adminEmail: 'jobsdemo@example.com',
-    createdAt: '2026-01-02',
+    createdAt: '2026-09-02',
     updatedAt: '2026-10-30',
   },
   {
@@ -484,7 +484,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 15400,
     clicksCount: 9200,
-    createdAt: '2026-02-10',
+    createdAt: '2026-10-10',
     updatedAt: '2026-10-30',
   },
   {
@@ -510,7 +510,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 19800,
     clicksCount: 13400,
-    createdAt: '2026-02-15',
+    createdAt: '2026-10-15',
     updatedAt: '2026-10-30',
   },
   {
@@ -536,7 +536,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 31200,
     clicksCount: 19400,
-    createdAt: '2026-01-20',
+    createdAt: '2026-09-20',
     updatedAt: '2026-10-30',
   },
   {
@@ -562,7 +562,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 22100,
     clicksCount: 14300,
-    createdAt: '2026-02-12',
+    createdAt: '2026-10-12',
     updatedAt: '2026-10-30',
   },
   {
@@ -588,7 +588,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 19200,
     clicksCount: 11800,
-    createdAt: '2026-03-01',
+    createdAt: '2026-10-01',
     updatedAt: '2026-11-26',
   },
   {
@@ -614,7 +614,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 11400,
     clicksCount: 7200,
-    createdAt: '2026-03-05',
+    createdAt: '2026-10-05',
     updatedAt: '2026-11-26',
   },
   {
@@ -640,7 +640,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 21500,
     clicksCount: 14900,
-    createdAt: '2026-03-10',
+    createdAt: '2026-10-10',
     updatedAt: '2026-11-26',
   },
   {
@@ -666,7 +666,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 42000,
     clicksCount: 28900,
-    createdAt: '2026-03-12',
+    createdAt: '2026-10-12',
     updatedAt: '2026-11-26',
   },
   {
@@ -692,7 +692,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 14800,
     clicksCount: 9100,
-    createdAt: '2026-03-14',
+    createdAt: '2026-10-14',
     updatedAt: '2026-11-26',
   },
   {
@@ -718,7 +718,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 12900,
     clicksCount: 8100,
-    createdAt: '2026-03-16',
+    createdAt: '2026-10-16',
     updatedAt: '2026-11-26',
   },
   {
@@ -744,7 +744,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 25400,
     clicksCount: 17100,
-    createdAt: '2026-03-18',
+    createdAt: '2026-10-18',
     updatedAt: '2026-11-26',
   },
   {
@@ -770,7 +770,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 29800,
     clicksCount: 21400,
-    createdAt: '2026-03-20',
+    createdAt: '2026-10-20',
     updatedAt: '2026-11-26',
   },
   {
@@ -796,7 +796,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 9200,
     clicksCount: 5100,
-    createdAt: '2026-04-02',
+    createdAt: '2026-11-02',
     updatedAt: '2026-12-05',
   },
   {
@@ -822,7 +822,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 8400,
     clicksCount: 4900,
-    createdAt: '2026-04-04',
+    createdAt: '2026-11-04',
     updatedAt: '2026-12-05',
   },
   {
@@ -848,7 +848,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 10300,
     clicksCount: 6200,
-    createdAt: '2026-04-06',
+    createdAt: '2026-11-06',
     updatedAt: '2026-12-05',
   },
   {
@@ -874,7 +874,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 6900,
     clicksCount: 3800,
-    createdAt: '2026-04-08',
+    createdAt: '2026-11-08',
     updatedAt: '2026-12-05',
   },
   {
@@ -900,7 +900,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 11200,
     clicksCount: 6700,
-    createdAt: '2026-04-10',
+    createdAt: '2026-11-10',
     updatedAt: '2026-12-05',
   },
   {
@@ -926,7 +926,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 7800,
     clicksCount: 4400,
-    createdAt: '2026-04-12',
+    createdAt: '2026-11-12',
     updatedAt: '2026-12-05',
   },
   {
@@ -952,7 +952,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 7400,
     clicksCount: 4100,
-    createdAt: '2026-04-14',
+    createdAt: '2026-11-14',
     updatedAt: '2026-12-05',
   },
   {
@@ -978,7 +978,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 13200,
     clicksCount: 7900,
-    createdAt: '2026-04-16',
+    createdAt: '2026-11-16',
     updatedAt: '2026-12-05',
   },
   {
@@ -1004,7 +1004,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 9100,
     clicksCount: 5200,
-    createdAt: '2026-04-18',
+    createdAt: '2026-11-18',
     updatedAt: '2026-12-05',
   },
   {
@@ -1030,7 +1030,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 10800,
     clicksCount: 6400,
-    createdAt: '2026-04-20',
+    createdAt: '2026-11-20',
     updatedAt: '2026-12-05',
   },
   {
@@ -1056,7 +1056,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 11600,
     clicksCount: 6800,
-    createdAt: '2026-04-22',
+    createdAt: '2026-11-22',
     updatedAt: '2026-12-05',
   },
   {
@@ -1082,7 +1082,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 8600,
     clicksCount: 4900,
-    createdAt: '2026-04-24',
+    createdAt: '2026-11-24',
     updatedAt: '2026-12-05',
   },
   {
@@ -1108,7 +1108,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 22400,
     clicksCount: 13900,
-    createdAt: '2026-05-01',
+    createdAt: '2026-11-01',
     updatedAt: '2026-12-06',
   },
   {
@@ -1134,7 +1134,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 19300,
     clicksCount: 11200,
-    createdAt: '2026-05-03',
+    createdAt: '2026-11-03',
     updatedAt: '2026-12-06',
   },
   {
@@ -1160,7 +1160,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 14700,
     clicksCount: 8600,
-    createdAt: '2026-05-05',
+    createdAt: '2026-11-05',
     updatedAt: '2026-12-06',
   },
   {
@@ -1186,7 +1186,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 16800,
     clicksCount: 9700,
-    createdAt: '2026-05-06',
+    createdAt: '2026-11-06',
     updatedAt: '2026-12-06',
   },
   {
@@ -1212,7 +1212,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 28400,
     clicksCount: 19200,
-    createdAt: '2026-05-08',
+    createdAt: '2026-11-08',
     updatedAt: '2026-12-06',
   },
   {
@@ -1238,7 +1238,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 7200,
     clicksCount: 4100,
-    createdAt: '2026-05-10',
+    createdAt: '2026-11-10',
     updatedAt: '2026-12-06',
   },
   {
@@ -1264,7 +1264,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 8300,
     clicksCount: 4700,
-    createdAt: '2026-05-11',
+    createdAt: '2026-11-11',
     updatedAt: '2026-12-06',
   },
   {
@@ -1290,7 +1290,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 6900,
     clicksCount: 3800,
-    createdAt: '2026-05-12',
+    createdAt: '2026-11-12',
     updatedAt: '2026-12-06',
   },
   {
@@ -1316,7 +1316,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 6100,
     clicksCount: 3400,
-    createdAt: '2026-05-13',
+    createdAt: '2026-11-13',
     updatedAt: '2026-12-06',
   },
   {
@@ -1342,7 +1342,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 6400,
     clicksCount: 3600,
-    createdAt: '2026-05-14',
+    createdAt: '2026-11-14',
     updatedAt: '2026-12-06',
   },
   {
@@ -1368,7 +1368,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 5900,
     clicksCount: 3300,
-    createdAt: '2026-05-15',
+    createdAt: '2026-11-15',
     updatedAt: '2026-12-06',
   },
   {
@@ -1394,7 +1394,7 @@ export const INITIAL_GROUPS: Group[] = [
     reportsCount: 0,
     viewsCount: 8900,
     clicksCount: 5100,
-    createdAt: '2026-05-16',
+    createdAt: '2026-11-16',
     updatedAt: '2026-12-06',
   },
 ];

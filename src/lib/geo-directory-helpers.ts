@@ -8,6 +8,7 @@ import {
   computeGroupAggregates,
   validateGroupInviteUrl,
 } from '@/lib/seo-engine';
+import { isGroupActiveWithin6Months } from '@/lib/group-retention';
 
 export interface ParsedGeoSegments {
   countryObj: (typeof SAFE_COUNTRIES)[number];
@@ -123,6 +124,7 @@ export function filterHealthyGroupsByGeo(
     // Link-health & UGC moderation gate: exclude unapproved, heavily-reported, or invalid domain links
     if (g.status !== 'approved') return false;
     if ((g.reportsCount || 0) >= 3) return false;
+    if (!isGroupActiveWithin6Months(g)) return false;
     if (!validateGroupInviteUrl(g.inviteUrl || '').valid) return false;
 
     if (g.country.toLowerCase() !== resolved.countryObj.name.toLowerCase()) return false;
