@@ -57,6 +57,18 @@ export function proxy(request: NextRequest) {
 
   const response = NextResponse.next();
 
+  // Keep auth & private account dashboards crawlable cleanly while preventing indexation
+  if (
+    pathname === '/login' ||
+    pathname === '/sign-up' ||
+    pathname === '/dashboard' ||
+    pathname.startsWith('/dashboard/') ||
+    pathname === '/merchant' ||
+    pathname === '/local-biz/dashboard'
+  ) {
+    response.headers.set('X-Robots-Tag', 'noindex, follow');
+  }
+
   // Attach distributed correlation ID
   response.headers.set('x-request-id', requestId);
 

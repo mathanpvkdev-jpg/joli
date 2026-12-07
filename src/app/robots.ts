@@ -2,6 +2,10 @@ import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
+
+  // Only disallow non-public backend APIs and locked admin/moderation portals.
+  // Auth/dashboard pages use X-Robots-Tag: noindex and query facets use rel="canonical"
+  // so Googlebot never reports "Blocked by robots.txt" on navigable links.
   const disallowPrivate = [
     '/admin',
     '/admin/*',
@@ -9,15 +13,6 @@ export default function robots(): MetadataRoute.Robots {
     '/local-biz/admin/*',
     '/api/*',
     '/moderation',
-    '/dashboard',
-    '/dashboard/*',
-    '/merchant',
-    '/login',
-    '/sign-up',
-    '/*?*sort=*',
-    '/*?*lang=*',
-    '/*?*platform=*',
-    '/*?*q=*',
   ];
 
   return {
@@ -38,7 +33,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended'],
-        allow: ['/', '/groups', '/india', '/local-biz', '/blog', '/llms.txt', '/llms-full.txt'],
+        allow: ['/', '/groups', '/india', '/ta/india/tamil-nadu', '/local-biz', '/blog', '/llms.txt', '/llms-full.txt'],
         disallow: disallowPrivate,
       },
     ],
