@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { GeoDirectoryPageView } from '@/components/GeoDirectoryPageView';
 import { generateGeoDirectoryMetadata } from '@/lib/geo-directory-helpers';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 interface IndiaPageProps {
   params: Promise<{

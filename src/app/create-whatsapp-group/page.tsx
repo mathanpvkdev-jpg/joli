@@ -4,7 +4,7 @@ import { EditorialGuideView } from '@/components/EditorialGuideView';
 import { buildEditorialGuideMetadata, getBatch1PostBySlug } from '@/lib/editorial-guide-helpers';
 
 const SLUG = 'create-whatsapp-group';
-export const revalidate = 3600;
+export const revalidate = 604800;
 export const metadata = buildEditorialGuideMetadata(SLUG);
 
 export default async function GuidePage() {

@@ -4,7 +4,7 @@ import { GroupsDirectoryClient } from '@/components/GroupsDirectoryClient';
 import { GroupStore } from '@/lib/groups/store';
 import { buildGroupItemListSchema } from '@/lib/seo-engine';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
 

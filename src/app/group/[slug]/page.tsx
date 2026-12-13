@@ -6,7 +6,7 @@ import { isGroupActiveWithin6Months } from '@/lib/group-retention';
 import { GroupDetailView } from '@/components/GroupDetailView';
 import { ClientGroupSlugFallback } from '@/components/ClientGroupSlugFallback';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 interface GroupPageProps {
   params: Promise<{

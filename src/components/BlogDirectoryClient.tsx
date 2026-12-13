@@ -5,8 +5,24 @@ import Link from 'next/link';
 import { BlogPost } from '@/lib/types';
 import { Clock, ChevronRight, Search, MapPin, Sparkles } from 'lucide-react';
 
+export type BlogSummary = Pick<
+  BlogPost,
+  | 'id'
+  | 'title'
+  | 'slug'
+  | 'canonicalPath'
+  | 'excerpt'
+  | 'category'
+  | 'cluster'
+  | 'readTime'
+  | 'imageUrl'
+  | 'imageAlt'
+  | 'primaryKeyword'
+  | 'tags'
+>;
+
 interface BlogDirectoryClientProps {
-  posts: BlogPost[];
+  posts: BlogSummary[];
 }
 
 const CLUSTER_TABS = [

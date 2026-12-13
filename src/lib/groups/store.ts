@@ -4,10 +4,18 @@ import { getSixMonthsAgoDate, isGroupActiveWithin6Months } from '@/lib/group-ret
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
 const GROUPS_STORAGE_KEY = 'grouphub_custom_groups';
+const SERVER_CACHE_TTL_MS = 5 * 60 * 1000; // 5-min in-memory cache to save Supabase Free Tier egress & queries
 
 class GroupStoreClass {
   private customGroups: Group[] = [];
   private initialized: boolean = false;
+  private serverCache: Group[] | null = null;
+  private serverCacheExpiresAt: number = 0;
+
+  invalidateServerCache() {
+    this.serverCache = null;
+    this.serverCacheExpiresAt = 0;
+  }
 
   constructor() {
     this.initStore();
@@ -95,15 +103,22 @@ class GroupStoreClass {
    */
   async getGroups(): Promise<Group[]> {
     this.initStore();
-    let supabaseGroups: Group[] = [];
+    const isServer = typeof window === 'undefined';
     const now = new Date();
+    if (isServer && this.serverCache && Date.now() < this.serverCacheExpiresAt) {
+      return this.serverCache;
+    }
+
+    let supabaseGroups: Group[] = [];
     const sixMonthsCutoffIso = getSixMonthsAgoDate(now).toISOString();
 
     if (isSupabaseConfigured && supabase) {
       try {
         const { data, error } = await supabase
           .from('groups')
-          .select('*')
+          .select(
+            'id, name, slug, description, platform_slug, invite_url, country, country_code, state, city, area, category_name, language, member_count, status, is_verified, is_featured, reports_count, views_count, clicks_count, created_at, updated_at'
+          )
           .eq('status', 'approved')
           .gte('created_at', sixMonthsCutoffIso)
           .order('created_at', { ascending: false })
@@ -132,6 +147,11 @@ class GroupStoreClass {
         seenInviteUrls.add(urlKey);
         combined.push(g);
       }
+    }
+
+    if (isServer) {
+      this.serverCache = combined;
+      this.serverCacheExpiresAt = Date.now() + SERVER_CACHE_TTL_MS;
     }
 
     return combined;

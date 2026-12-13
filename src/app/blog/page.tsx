@@ -6,8 +6,10 @@ import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { MathanKarthikaAcademyBanner } from '@/components/MathanKarthikaAcademyBanner';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { BLOG_POSTS } from '@/lib/data';
-import { BlogDirectoryClient } from '@/components/BlogDirectoryClient';
+import { BlogDirectoryClient, BlogSummary } from '@/components/BlogDirectoryClient';
 import { BookOpen, FileText } from 'lucide-react';
+
+export const revalidate = 604800;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
@@ -26,6 +28,21 @@ export const metadata = {
 };
 
 export default function BlogIndexPage() {
+  const summaries: BlogSummary[] = BLOG_POSTS.map((p) => ({
+    id: p.id,
+    title: p.title,
+    slug: p.slug,
+    canonicalPath: p.canonicalPath,
+    excerpt: p.excerpt,
+    category: p.category,
+    cluster: p.cluster,
+    readTime: p.readTime,
+    imageUrl: p.imageUrl,
+    imageAlt: p.imageAlt,
+    primaryKeyword: p.primaryKeyword,
+    tags: p.tags,
+  }));
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
       <Header />
@@ -78,7 +95,7 @@ export default function BlogIndexPage() {
         </div>
 
         {/* Interactive Cluster A–F + Tamil Nadu SEO Hub Directory */}
-        <BlogDirectoryClient posts={BLOG_POSTS} />
+        <BlogDirectoryClient posts={summaries} />
 
         <AdSenseUnit slotKey="betweenSections" />
       </main>

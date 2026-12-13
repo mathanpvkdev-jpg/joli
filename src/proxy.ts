@@ -87,7 +87,15 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // Scope middleware strictly to API endpoints & locked admin/moderation portals
+  // so static/ISR HTML pages serve straight from Vercel CDN without extra origin hits.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|ads\\.txt|robots\\.txt|sitemap(?:-[a-z]+)?\\.xml|images|logos|icons).*)',
+    '/api/:path*',
+    '/admin',
+    '/admin/:path*',
+    '/local-biz/admin',
+    '/local-biz/admin/:path*',
+    '/moderation',
+    '/moderation/:path*',
   ],
 };

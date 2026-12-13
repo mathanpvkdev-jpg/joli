@@ -18,7 +18,7 @@ import { filterHealthyGroupsByGeo, resolveGeoPathSegments } from '@/lib/geo-dire
 import { getTnLocalProfile, TN_LOCAL_PROFILES } from '@/lib/tamil-local-seo';
 import { ChevronRight, Globe, HelpCircle, MapPin, ShieldCheck, Users } from 'lucide-react';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 interface TamilPageProps {
   params: Promise<{

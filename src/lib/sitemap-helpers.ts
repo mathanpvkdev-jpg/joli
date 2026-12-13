@@ -11,7 +11,21 @@ export interface SitemapEntry {
   priority: number;
 }
 
+const SITEMAP_CACHE_TTL_MS = 10 * 60 * 1000;
+let cachedSitemapData: Awaited<ReturnType<typeof computeSegmentedSitemapData>> | null = null;
+let cachedSitemapExpiresAt = 0;
+
 export async function buildSegmentedSitemapData() {
+  if (cachedSitemapData && Date.now() < cachedSitemapExpiresAt) {
+    return cachedSitemapData;
+  }
+  const result = await computeSegmentedSitemapData();
+  cachedSitemapData = result;
+  cachedSitemapExpiresAt = Date.now() + SITEMAP_CACHE_TTL_MS;
+  return result;
+}
+
+async function computeSegmentedSitemapData() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
   const nowDate = new Date();
   const currentDate = new Date('2026-12-06');

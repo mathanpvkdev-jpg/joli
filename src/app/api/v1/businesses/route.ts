@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createSuccessResponse, createErrorResponse } from '@/core/contracts/api.contract';
 import { SEED_BUSINESSES } from '@/lib/local-biz/seed-data';
+import { createServerClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,7 +49,12 @@ export async function GET(request: NextRequest) {
       totalCount: list.length,
       limit,
       nextCursor: list.length > limit ? 'biz-next-cursor' : null,
-    })
+    }),
+    {
+      headers: {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+      },
+    }
   );
 }
 
@@ -75,10 +81,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const newBusiness = {
+    const baseSlug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const slug = `${baseSlug || 'business'}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const now = new Date().toISOString();
+
+    let newBusiness: Record<string, unknown> = {
       id: `biz-${Date.now()}`,
       name: cleanName,
-      slug: cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+      slug,
       phone: cleanPhone,
       state: cleanState,
       city: cleanCity,
@@ -86,10 +96,37 @@ export async function POST(request: NextRequest) {
       categoryId: cleanCategoryId,
       status: 'approved',
       isVerified: true,
-      rating: 5.0,
-      reviewCount: 0,
-      createdAt: new Date().toISOString(),
+      createdAt: now,
     };
+
+    const sb = createServerClient();
+    if (sb) {
+      const { data: inserted } = await sb
+        .from('businesses')
+        .insert([
+          {
+            name: cleanName,
+            slug,
+            phone: cleanPhone,
+            state: cleanState,
+            city_name: cleanCity,
+            address: cleanAddress,
+            category_name: cleanCategoryId,
+            is_active: true,
+          },
+        ])
+        .select('id, slug, created_at')
+        .maybeSingle();
+
+      if (inserted) {
+        newBusiness = {
+          ...newBusiness,
+          id: inserted.id,
+          slug: inserted.slug,
+          createdAt: inserted.created_at || now,
+        };
+      }
+    }
 
     return NextResponse.json(
       createSuccessResponse(newBusiness, { requestId }),

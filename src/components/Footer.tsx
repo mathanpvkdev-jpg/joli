@@ -13,7 +13,34 @@ import {
   EyeOff,
   Sparkles,
 } from 'lucide-react';
-import { TOP_100_INDIAN_CITIES, TOP_100_CATEGORIES } from '@/lib/data';
+
+const FEATURED_INDIAN_CITIES = [
+  { label: 'Chennai', href: '/india/tamil-nadu/chennai' },
+  { label: 'Coimbatore', href: '/india/tamil-nadu/coimbatore' },
+  { label: 'Madurai', href: '/india/tamil-nadu/madurai' },
+  { label: 'Tiruppur', href: '/india/tamil-nadu/tiruppur' },
+  { label: 'Salem', href: '/india/tamil-nadu/salem' },
+  { label: 'Bengaluru', href: '/india/karnataka/bengaluru' },
+  { label: 'Hyderabad', href: '/india/telangana/hyderabad' },
+  { label: 'Mumbai', href: '/india/maharashtra/mumbai' },
+  { label: 'New Delhi', href: '/india/delhi/new-delhi' },
+  { label: 'Kochi', href: '/india/kerala/kochi' },
+  { label: 'Pune', href: '/india/maharashtra/pune' },
+  { label: 'Kolkata', href: '/india/west-bengal/kolkata' },
+];
+
+const FEATURED_CATEGORIES = [
+  { label: 'Jobs & Careers', href: '/groups?category=Jobs+%26+Careers' },
+  { label: 'Education', href: '/groups?category=Education' },
+  { label: 'Programming', href: '/groups?category=Programming' },
+  { label: 'Technology', href: '/groups?category=Technology' },
+  { label: 'Business & B2B', href: '/groups?category=Business' },
+  { label: 'Home Services', href: '/groups?category=Home+Services+%26+Repairs' },
+  { label: 'Stock Market', href: '/groups?category=Stock+Market+%26+Finance' },
+  { label: 'Cooking & Food', href: '/groups?category=Cooking+%26+Recipes' },
+  { label: 'Gaming', href: '/groups?category=Gaming' },
+  { label: 'All Categories →', href: '/categories' },
+];
 
 export const Footer: React.FC = () => {
   return (
@@ -37,49 +64,48 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-        {/* SEO SECTION 1: TOP 100 INDIAN CITIES */}
+        {/* SEO SECTION 1: TOP INDIAN CITY HUBS */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-emerald-400" />
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-200">
-              Top 100 Indian Cities — WhatsApp &amp; Telegram Group Links (SEO)
-            </h3>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-200">
+                Top Indian City Hubs — Community Directories
+              </h3>
+            </div>
+            <Link href="/cities" className="text-[11px] font-bold text-emerald-400 hover:underline">
+              All Cities →
+            </Link>
           </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
-            Find active WhatsApp groups, Telegram channels, and Arattai communities in all major cities across India:
-          </p>
-          <div className="flex flex-wrap gap-1.5 pt-1 max-h-48 overflow-y-auto pr-2 scrollbar-none">
-            {TOP_100_INDIAN_CITIES.map((city, idx) => (
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {FEATURED_INDIAN_CITIES.map((city) => (
               <Link
-                key={`${city}-${idx}`}
-                href={`/groups/india/${city.toLowerCase().replace(/\s+/g, '-')}`}
+                key={city.href}
+                href={city.href}
                 className="text-[11px] px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
               >
-                📍 {city} Groups
+                📍 {city.label} Groups
               </Link>
             ))}
           </div>
         </div>
 
-        {/* SEO SECTION 2: TOP 100 POPULAR CATEGORIES */}
+        {/* SEO SECTION 2: CORE GROUP CATEGORIES */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-amber-400" />
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-200">
-              Top 100 Group Categories — Verified Links (SEO)
+              Popular Community Categories
             </h3>
           </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
-            Explore verified social communities across popular Indian topics, careers, entertainment, and trading:
-          </p>
-          <div className="flex flex-wrap gap-1.5 pt-1 max-h-48 overflow-y-auto pr-2 scrollbar-none">
-            {TOP_100_CATEGORIES.map((category, idx) => (
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {FEATURED_CATEGORIES.map((cat) => (
               <Link
-                key={`${category}-${idx}`}
-                href={`/groups/india/${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                key={cat.href}
+                href={cat.href}
                 className="text-[11px] px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-amber-400 hover:border-amber-500/40 transition-colors"
               >
-                {category}
+                {cat.label}
               </Link>
             ))}
           </div>
