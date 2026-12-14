@@ -9,7 +9,7 @@ export const revalidate = 86400;
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
 
 export const metadata: Metadata = {
-  title: 'Active WhatsApp, Arattai & Telegram Groups Directory | JoinGroupLinks.in',
+  title: 'Active WhatsApp, Arattai & Telegram Groups Directory',
   description:
     'Browse checked WhatsApp, Arattai (by Zoho), Telegram, Instagram, and community group invite links across India and worldwide.',
   alternates: {
