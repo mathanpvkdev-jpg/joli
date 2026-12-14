@@ -3,9 +3,12 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
+
 export const metadata = {
   title: 'Community Guidelines | GroupHub',
   description: 'GroupHub community guidelines for group admins and members.',
+  alternates: { canonical: `${siteUrl}/community-guidelines` },
 };
 
 export default function GuidelinesPage() {

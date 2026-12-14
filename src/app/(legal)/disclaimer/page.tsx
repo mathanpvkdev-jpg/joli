@@ -5,10 +5,13 @@ import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { AlertCircle, ShieldCheck } from 'lucide-react';
 import { ContextualSafetyBanner } from '@/components/ContextualSafetyBanner';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
+
 export const metadata = {
   title: 'Disclaimer Notice | JoinGroupLinks.in & Nammabus',
   description:
     'Disclaimer: JoinGroupLinks.in is an independent public directory and is not affiliated with, sponsored, or endorsed by WhatsApp, Meta Platforms Inc., Telegram Messenger, Instagram, or Arattai Zoho.',
+  alternates: { canonical: `${siteUrl}/disclaimer` },
 };
 
 export default function DisclaimerPage() {

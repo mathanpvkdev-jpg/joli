@@ -3,9 +3,12 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
+
 export const metadata = {
   title: 'Privacy Policy | GroupHub Directory',
   description: 'Privacy policy for GroupHub. Read about how we handle user data and Google AdSense cookie compliance.',
+  alternates: { canonical: `${siteUrl}/privacy-policy` },
 };
 
 export default function PrivacyPolicyPage() {

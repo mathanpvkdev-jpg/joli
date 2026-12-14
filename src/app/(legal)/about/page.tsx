@@ -3,9 +3,12 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
+
 export const metadata = {
   title: 'About Us | GroupHub Directory',
   description: 'Learn about GroupHub, India\'s searchable social group directory for active WhatsApp and Telegram communities.',
+  alternates: { canonical: `${siteUrl}/about` },
 };
 
 export default function AboutPage() {

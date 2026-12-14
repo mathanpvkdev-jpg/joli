@@ -28,7 +28,7 @@ export async function buildSegmentedSitemapData() {
 async function computeSegmentedSitemapData() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
   const nowDate = new Date();
-  const currentDate = new Date('2026-12-06');
+  const currentDate = new Date('2026-12-14');
   const sixMonthsCutoffIso = getSixMonthsAgoDate(nowDate).toISOString();
 
   let liveGroupEntries: Array<{
@@ -44,7 +44,7 @@ async function computeSegmentedSitemapData() {
     created_at?: string;
     updated_at?: string;
   }> = [];
-  let liveBizEntries: Array<{ slug: string; updated_at?: string }> = [];
+  let liveBizEntries: Array<{ slug: string; city_name?: string; category_name?: string; updated_at?: string }> = [];
 
   if (isSupabaseConfigured && supabase) {
     try {
@@ -57,7 +57,7 @@ async function computeSegmentedSitemapData() {
           .limit(500),
         supabase
           .from('businesses')
-          .select('slug, updated_at')
+          .select('slug, city_name, category_name, updated_at')
           .eq('is_active', true)
           .limit(500),
       ]);
@@ -123,15 +123,35 @@ async function computeSegmentedSitemapData() {
 
   const allGroups = Array.from(mergedGroupsMap.values());
 
-  const mergedBizMap = new Map<string, { slug: string; updatedAt: string }>();
+  const mergedBizMap = new Map<string, { slug: string; cityName: string; categoryName: string; updatedAt: string }>();
   for (const b of SEED_BUSINESSES) {
-    mergedBizMap.set(b.slug, { slug: b.slug, updatedAt: b.updated_at || '2026-12-06' });
+    mergedBizMap.set(b.slug, {
+      slug: b.slug,
+      cityName: b.city_name || '',
+      categoryName: b.category_name || '',
+      updatedAt: b.updated_at || '2026-12-14',
+    });
   }
   for (const lb of liveBizEntries) {
     if (!mergedBizMap.has(lb.slug)) {
-      mergedBizMap.set(lb.slug, { slug: lb.slug, updatedAt: lb.updated_at || '2026-12-06' });
+      mergedBizMap.set(lb.slug, {
+        slug: lb.slug,
+        cityName: lb.city_name || '',
+        categoryName: lb.category_name || '',
+        updatedAt: lb.updated_at || '2026-12-14',
+      });
     }
   }
+  const allBusinesses = Array.from(mergedBizMap.values());
+
+  const matchesBizCity = (bizCityName: string, city: { name: string; slug: string }) => {
+    const bLower = bizCityName.toLowerCase().trim();
+    const bSlug = bLower.replace(/\s+/g, '-');
+    const cSlug = city.slug.toLowerCase();
+    if (bLower === city.name.toLowerCase() || bSlug === cSlug) return true;
+    if (cSlug === 'bengaluru' && bLower === 'bangalore') return true;
+    return false;
+  };
 
   // 1. Core Static Pages
   const coreRoutes: SitemapEntry[] = [
@@ -161,7 +181,6 @@ async function computeSegmentedSitemapData() {
     '/local-biz/products',
     '/local-biz/services',
     '/submit-group',
-    '/promote',
     '/blog',
     '/about',
     '/contact',
@@ -239,13 +258,18 @@ async function computeSegmentedSitemapData() {
     }
   }
 
+  // Only include LocalBiz city hubs in sitemap-cities.xml when they have > 0 active businesses
+  // (matching local-biz/in/[city] getIndexationRobots(matching.length, true) so 0 noindex URLs appear in sitemaps).
   for (const city of SEED_CITIES) {
-    cityEntries.push({
-      url: `${baseUrl}/local-biz/in/${city.slug}`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.82,
-    });
+    const bizCount = allBusinesses.filter((b) => matchesBizCity(b.cityName, city)).length;
+    if (bizCount > 0) {
+      cityEntries.push({
+        url: `${baseUrl}/local-biz/in/${city.slug}`,
+        lastModified: currentDate,
+        changeFrequency: 'weekly',
+        priority: 0.82,
+      });
+    }
   }
 
   // 3. Threshold-Gated Language & Category Hubs (sitemap-categories.xml)
@@ -286,23 +310,26 @@ async function computeSegmentedSitemapData() {
     }
   }
 
-  for (const b of SEED_BUSINESSES) {
-    const citySlug = b.city_name.toLowerCase().replace(/\s+/g, '-');
-    const catMatch = SEED_CATEGORIES.find(
-      (c) => c.id === b.category_id || c.name.toLowerCase() === b.category_name.toLowerCase()
-    );
-    const cityMatch = SEED_CITIES.find(
-      (c) => c.slug === citySlug || c.name.toLowerCase() === b.city_name.toLowerCase()
-    );
-    if (cityMatch && catMatch) {
-      const targetUrl = `${baseUrl}/local-biz/in/${cityMatch.slug}/${catMatch.slug}`;
-      if (!categoryEntries.some((r) => r.url === targetUrl)) {
-        categoryEntries.push({
-          url: targetUrl,
-          lastModified: currentDate,
-          changeFrequency: 'weekly',
-          priority: 0.78,
-        });
+  // Only include LocalBiz city+category intersections in sitemap-categories.xml when >= MIN_INDEXABLE_GROUPS (5)
+  // active businesses match (exact parity with getIndexationRobots(matching.length, false)).
+  for (const city of SEED_CITIES) {
+    const cityBusinesses = allBusinesses.filter((b) => matchesBizCity(b.cityName, city));
+    if (cityBusinesses.length < MIN_INDEXABLE_GROUPS) continue;
+
+    for (const cat of SEED_CATEGORIES) {
+      const catCount = cityBusinesses.filter(
+        (b) => b.categoryName.toLowerCase() === cat.name.toLowerCase()
+      ).length;
+      if (catCount >= MIN_INDEXABLE_GROUPS) {
+        const targetUrl = `${baseUrl}/local-biz/in/${city.slug}/${cat.slug}`;
+        if (!categoryEntries.some((r) => r.url === targetUrl)) {
+          categoryEntries.push({
+            url: targetUrl,
+            lastModified: currentDate,
+            changeFrequency: 'weekly',
+            priority: 0.78,
+          });
+        }
       }
     }
   }

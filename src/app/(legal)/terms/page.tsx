@@ -3,9 +3,12 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in').replace(/\/+$/, '');
+
 export const metadata = {
   title: 'Terms & Conditions | GroupHub Directory',
   description: 'Terms of Service for using GroupHub social directory.',
+  alternates: { canonical: `${siteUrl}/terms` },
 };
 
 export default function TermsPage() {

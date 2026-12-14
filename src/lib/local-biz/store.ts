@@ -235,11 +235,16 @@ class LocalBizStoreClass {
     const cityVal = params?.city || params?.city_slug;
     if (cityVal) {
       const c = cityVal.toLowerCase().trim();
+      const aliasSet = new Set<string>([c]);
+      if (c === 'bengaluru' || c === 'bangalore') {
+        aliasSet.add('bengaluru');
+        aliasSet.add('bangalore');
+      }
       results = results.filter(
         (b) =>
-          b.city_name.toLowerCase() === c ||
+          aliasSet.has(b.city_name.toLowerCase()) ||
           b.city_id === cityVal ||
-          b.city_name.toLowerCase().replace(/\s+/g, '-') === c ||
+          aliasSet.has(b.city_name.toLowerCase().replace(/\s+/g, '-')) ||
           (b.area && b.area.toLowerCase().includes(c)) ||
           (b.pincode && b.pincode.includes(c)) ||
           (b.state && b.state.toLowerCase().includes(c))
