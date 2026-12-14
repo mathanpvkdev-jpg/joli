@@ -60,3 +60,6 @@ export const edgeRateLimiter = new SlidingWindowRateLimiter(120, 60000);
 
 // Stricter write limiter instance (20 POST/PUT/DELETE req / min per IP) to block UGC/API spam bots
 export const writeRateLimiter = new SlidingWindowRateLimiter(20, 60000);
+
+// Strict brute-force limiter for private admin authentication (5 attempts / 15 min per IP)
+export const adminAuthRateLimiter = new SlidingWindowRateLimiter(5, 15 * 60 * 1000, 5000);

@@ -154,18 +154,11 @@ export default function LoginPage() {
     setLoading(true);
 
     setTimeout(() => {
-      const isAdmin = email.toLowerCase().includes('admin') || password.trim() === 'admin123';
-      if (isAdmin && typeof window !== 'undefined') {
-        localStorage.setItem('grouphub_admin_authenticated', 'true');
-      }
-
-      const assignedRole: UserRole = isAdmin ? 'admin' : currentRole.roleType;
-
       setStoredUser({
-        id: isAdmin ? 'usr_admin' : `usr_${activeRole}_${Date.now()}`,
+        id: `usr_${activeRole}_${Date.now()}`,
         email: email || currentRole.defaultEmail,
-        name: isAdmin ? 'Super Admin' : (email.split('@')[0] || currentRole.defaultName),
-        role: assignedRole,
+        name: email.split('@')[0] || currentRole.defaultName,
+        role: currentRole.roleType,
         accountType: activeRole,
         businessName: activeRole === 'seller' ? 'Apex Works & Services' : undefined,
         isVip: true,
@@ -177,11 +170,7 @@ export default function LoginPage() {
       });
 
       setLoading(false);
-      if (isAdmin) {
-        router.push('/admin');
-      } else {
-        router.push(currentRole.redirectUrl);
-      }
+      router.push(currentRole.redirectUrl);
     }, 350);
   };
 

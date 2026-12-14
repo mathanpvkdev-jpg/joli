@@ -19,6 +19,7 @@ const testFiles = [
   'tests/unit/playzone-games.test.ts',
   'tests/unit/playzone-scoring.test.ts',
   'tests/security/authorization.test.ts',
+  'tests/security/admin-auth.test.ts',
   'tests/performance/latency-budget.test.ts',
   'tests/integration/health-check.test.ts',
 ];
@@ -58,10 +59,10 @@ for (const tf of testFiles) {
     const fn = new Function('exports', 'module', 'require', transpiled.outputText);
     fn(moduleMock.exports, moduleMock, createCustomRequire(path.dirname(fullPath)));
 
-    // Execute exported test runner functions
+    // Execute exported test runner functions (await promises so async security tests report failures)
     for (const key of Object.keys(moduleMock.exports)) {
       if (typeof moduleMock.exports[key] === 'function') {
-        moduleMock.exports[key]();
+        await moduleMock.exports[key]();
       }
     }
 

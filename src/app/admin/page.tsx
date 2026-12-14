@@ -6,8 +6,6 @@ import Image from 'next/image';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { getStoredUser, storeUser } from '@/lib/auth';
-import { ADMIN_PORTAL_LOCKED } from '@/lib/forms-config';
 import { INITIAL_GROUPS, CATEGORIES, SAFE_COUNTRIES, PAID_PROMOTION_BANNERS } from '@/lib/data';
 import { Group, Category, Platform, PaidPromotionBanner } from '@/lib/types';
 import {
@@ -66,34 +64,6 @@ interface ImportRecord {
 }
 
 export default function AdminPage() {
-  if (ADMIN_PORTAL_LOCKED) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
-        <div className="max-w-md w-full rounded-3xl bg-slate-900 border border-slate-800 p-8 text-center space-y-4 shadow-2xl">
-          <div className="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 mx-auto flex items-center justify-center">
-            <ShieldCheck className="w-8 h-8" />
-          </div>
-          <h1 className="text-xl font-black">Admin Portal Currently Locked</h1>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Auto-Admit mode is active for all group and business submissions. Manual admin approvals are disabled at this time.
-          </p>
-          <Link
-            href="/"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors"
-          >
-            Return to Home
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  // ADMIN AUTHENTICATION GATE STATE
-  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
-  const [adminEmailInput, setAdminEmailInput] = useState('');
-  const [adminPasswordInput, setAdminPasswordInput] = useState('');
-  const [authError, setAuthError] = useState('');
-
   const [groups, setGroups] = useState<Group[]>(INITIAL_GROUPS);
   const [categoriesList, setCategoriesList] = useState<Category[]>(CATEGORIES);
   const [activeTab, setActiveTab] = useState<'groups' | 'paidpromotions' | 'bulk' | 'history' | 'autoapprove' | 'submissions'>('groups');
@@ -187,13 +157,6 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Check saved Admin authentication session or logged in admin user
-      const authStored = localStorage.getItem('grouphub_admin_authenticated');
-      const currentUser = getStoredUser();
-      if (authStored === 'true' || currentUser?.role === 'admin') {
-        setIsAdminAuthenticated(true);
-      }
-
       // Read custom paid promotions
       const stored = localStorage.getItem('grouphub_custom_paid_promotions');
       if (stored) {
@@ -247,41 +210,15 @@ export default function AdminPage() {
     setTimeout(() => setSubmissionSettingMsg(''), 4000);
   };
 
-  // Admin Auth Submit Handler
-  const handleAdminLoginSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (
-      (adminEmailInput.trim().toLowerCase() === 'admin@grouphub.com' ||
-        adminEmailInput.trim().toLowerCase() === 'admin' ||
-        adminEmailInput.trim().toLowerCase() === 'admin@nammabus.com') &&
-      adminPasswordInput.trim() === 'admin123'
-    ) {
-      setIsAdminAuthenticated(true);
-      setAuthError('');
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('grouphub_admin_authenticated', 'true');
-      }
-      storeUser({
-        id: 'usr_admin',
-        email: adminEmailInput.trim() || 'admin@nammabus.com',
-        name: 'Super Admin',
-        role: 'admin',
-        isVip: true,
-        freeGroupsCountThisWeek: 0,
-        allowedGroupsLimit: 100,
-        allowedSponsoredLimit: 10,
-        submittedGroupIds: [],
-        sponsoredGroupIds: [],
-      });
-    } else {
-      setAuthError('❌ Invalid Admin Credentials. Access denied.');
+  const handleAdminLogout = async () => {
+    try {
+      await fetch('/api/v1/admin/auth/logout', { method: 'POST' });
+    } catch {
+      // ignore network failures on logout
     }
-  };
-
-  const handleAdminLogout = () => {
-    setIsAdminAuthenticated(false);
     if (typeof window !== 'undefined') {
       localStorage.removeItem('grouphub_admin_authenticated');
+      window.location.assign('/');
     }
   };
 
@@ -697,119 +634,6 @@ export default function AdminPage() {
     document.body.removeChild(link);
   };
 
-  // IF ADMIN IS NOT AUTHENTICATED: DISPLAY SECURE ADMIN LOGIN SCREEN
-  if (!isAdminAuthenticated) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between">
-        <Header />
-
-        <main className="flex-grow flex items-center justify-center p-4 my-auto">
-          <div className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 p-8 shadow-2xl space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-amber-500 p-0.5 mx-auto flex items-center justify-center shadow-lg">
-                <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-                  <Lock className="w-7 h-7 text-amber-400" />
-                </div>
-              </div>
-              <h1 className="text-2xl font-black text-white tracking-tight">Admin Portal Authentication</h1>
-              <p className="text-xs text-slate-400">
-                Enter your Super Admin credentials to access group moderation, bulk upload & paid ads controls.
-              </p>
-            </div>
-
-            {authError && (
-              <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-xs font-semibold text-rose-400 text-center animate-fade-in">
-                {authError}
-              </div>
-            )}
-
-            <form onSubmit={handleAdminLoginSubmit} className="space-y-4">
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-300 block">Admin Email Address *</label>
-                <input
-                  type="text"
-                  required
-                  value={adminEmailInput}
-                  onChange={(e) => setAdminEmailInput(e.target.value)}
-                  placeholder="Enter admin email"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-700 bg-slate-950 text-white outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-300 block">Admin Passkey / Password *</label>
-                <input
-                  type="password"
-                  required
-                  value={adminPasswordInput}
-                  onChange={(e) => setAdminPasswordInput(e.target.value)}
-                  placeholder="Enter admin password"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-700 bg-slate-950 text-white outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-xl text-xs font-black text-slate-950 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-400 hover:from-emerald-300 hover:to-emerald-400 shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>LOG IN TO ADMIN PANEL NOW</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-
-            {/* Quick 1-Click Demo Auto Login */}
-            <div className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80 text-center space-y-2">
-              <span className="text-[11px] text-slate-400 font-semibold block">
-                Default: <code className="text-emerald-400 font-bold">admin@grouphub.com</code> / <code className="text-emerald-400 font-bold">admin123</code>
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setAdminEmailInput('admin@grouphub.com');
-                  setAdminPasswordInput('admin123');
-                  setIsAdminAuthenticated(true);
-                  if (typeof window !== 'undefined') {
-                    localStorage.setItem('grouphub_admin_authenticated', 'true');
-                  }
-                  storeUser({
-                    id: 'usr_admin',
-                    email: 'admin@grouphub.com',
-                    name: 'Super Admin',
-                    role: 'admin',
-                    isVip: true,
-                    freeGroupsCountThisWeek: 0,
-                    allowedGroupsLimit: 100,
-                    allowedSponsoredLimit: 10,
-                    submittedGroupIds: [],
-                    sponsoredGroupIds: [],
-                  });
-                }}
-                className="w-full py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs shadow-md shadow-purple-600/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01]"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                <span>⚡ 1-Click Super Admin Instant Login</span>
-              </button>
-            </div>
-
-            <div className="pt-4 border-t border-slate-800 text-center">
-              <Link
-                href="/local-biz/admin"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-950/60 hover:bg-blue-900/60 text-blue-300 border border-blue-800/50 text-xs font-bold transition-all"
-              >
-                <Building2 className="w-4 h-4 text-blue-400" />
-                <span>Switch to Nammabus Admin Panel</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </main>
-
-        <Footer />
-      </div>
-    );
-  }
-
-  // IF AUTHENTICATED: DISPLAY FULL ENTERPRISE ADMIN PANEL
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
       <Header />

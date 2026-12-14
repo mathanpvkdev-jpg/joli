@@ -7,7 +7,6 @@ import { Footer } from '@/components/Footer';
 import { PaidPromotionCarousel } from '@/components/PaidPromotionCarousel';
 import { UserProfile, Group } from '@/lib/types';
 import { INITIAL_GROUPS } from '@/lib/data';
-import { ADMIN_PORTAL_LOCKED } from '@/lib/forms-config';
 import {
   User,
   Zap,
@@ -127,16 +126,6 @@ export default function UserDashboardPage() {
                   Email: <strong className="text-slate-200">{user.email}</strong> • Managing {userGroups.length} Active Group Listings
                 </p>
               </div>
-
-              {!ADMIN_PORTAL_LOCKED && user?.role === 'admin' && (
-                <Link
-                  href="/admin"
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 shadow-md flex items-center gap-1.5"
-                >
-                  <ShieldAlert className="w-4 h-4" />
-                  <span>Open Admin Control Portal →</span>
-                </Link>
-              )}
 
               {user.role === 'normal' && (
                 <Link

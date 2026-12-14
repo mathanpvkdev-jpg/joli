@@ -29,6 +29,20 @@ const nextConfig: NextConfig = {
         source: '/dashboard/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
+      {
+        source: '/(admin|local-biz/admin|moderation|portal-access)',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Cache-Control', value: 'private, no-store, no-cache, must-revalidate' },
+        ],
+      },
+      {
+        source: '/(admin|local-biz/admin|moderation|portal-access)/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Cache-Control', value: 'private, no-store, no-cache, must-revalidate' },
+        ],
+      },
     ];
   },
 };

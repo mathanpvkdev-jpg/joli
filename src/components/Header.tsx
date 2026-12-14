@@ -33,7 +33,7 @@ import { STATES, UNION_TERRITORIES, ALL_INDIA_LOCATIONS, getDistrictsForState } 
 import { MobileBottomNav } from './MobileBottomNav';
 import { BusinessAnnouncementBanner } from './BusinessAnnouncementBanner';
 import { SafetyWarningBanner } from './SafetyWarningBanner';
-import { REGISTER_BUSINESS_URL, SUBMIT_GROUP_URL, ADMIN_PORTAL_LOCKED } from '@/lib/forms-config';
+import { REGISTER_BUSINESS_URL, SUBMIT_GROUP_URL } from '@/lib/forms-config';
 
 export const Header: React.FC = () => {
   return (
@@ -419,17 +419,6 @@ function HeaderContent() {
                       <LayoutDashboard className="w-3.5 h-3.5 text-emerald-600" />
                       <span>User Profile &amp; Saved</span>
                     </Link>
-
-                    {!ADMIN_PORTAL_LOCKED && user.role === 'admin' && (
-                      <Link
-                        href="/local-biz/admin"
-                        onClick={() => setUserDropdownOpen(false)}
-                        className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950/30 transition-colors"
-                      >
-                        <ShieldCheck className="w-3.5 h-3.5" />
-                        <span>Admin Control Centre</span>
-                      </Link>
-                    )}
 
                     <div className="h-[1px] bg-slate-100 dark:bg-slate-800 my-1" />
 

@@ -1,33 +1,63 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { edgeRateLimiter, writeRateLimiter } from '@/core/security/rate-limiter';
-import { ADMIN_PORTAL_LOCKED } from '@/lib/forms-config';
+import { isProtectedAdminPath, verifyAdminRequest } from '@/lib/admin-auth';
 
 /**
  * Next.js 16 Request Proxy (Edge Security & Access Control)
  */
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const requestId = crypto.randomUUID();
   const ip =
     request.headers.get('x-real-ip') ||
     request.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
     '127.0.0.1';
   const pathname = request.nextUrl.pathname;
+  const isAdminPath = isProtectedAdminPath(pathname);
+  const isPrivatePortalLogin = pathname === '/portal-access' || pathname.startsWith('/portal-access/');
+  const isProtectedAdminApi =
+    pathname.startsWith('/api/v1/admin/') && !pathname.startsWith('/api/v1/admin/auth/');
 
-  // 1. Lock Admin & Moderation Portals (Auto-Admit Mode active until manual approval is enabled)
-  if (
-    ADMIN_PORTAL_LOCKED &&
-    (pathname === '/admin' ||
-      pathname.startsWith('/admin/') ||
-      pathname === '/local-biz/admin' ||
-      pathname.startsWith('/local-biz/admin/') ||
-      pathname === '/moderation' ||
-      pathname.startsWith('/moderation/'))
-  ) {
-    return NextResponse.redirect(new URL('/', request.url));
+  // 1. Strict Edge Session Gate for all Admin & Moderation URLs
+  // Unauthenticated visitors are redirected silently to `/` so private admin URLs never appear publicly.
+  if (isAdminPath) {
+    const adminSession = await verifyAdminRequest(request);
+    if (!adminSession) {
+      const redirectResponse = NextResponse.redirect(new URL('/', request.url));
+      redirectResponse.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate');
+      redirectResponse.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      redirectResponse.headers.set('x-request-id', requestId);
+      return redirectResponse;
+    }
   }
 
-  // 2. Apply tiered sliding-window rate limiting to API routes
+  // 2. Reject unauthenticated access to protected Admin API routes
+  if (isProtectedAdminApi) {
+    const adminSession = await verifyAdminRequest(request);
+    if (!adminSession) {
+      return new NextResponse(
+        JSON.stringify({
+          success: false,
+          error: {
+            code: 'ADMIN_AUTH_REQUIRED',
+            message: 'Unauthorized: Valid admin session required.',
+            requestId,
+          },
+        }),
+        {
+          status: 401,
+          headers: {
+            'Content-Type': 'application/json',
+            'Cache-Control': 'no-store',
+            'X-Robots-Tag': 'noindex, nofollow, noarchive',
+            'x-request-id': requestId,
+          },
+        }
+      );
+    }
+  }
+
+  // 3. Apply tiered sliding-window rate limiting to API routes
   if (pathname.startsWith('/api/')) {
     const isWriteMethod = request.method !== 'GET' && request.method !== 'HEAD' && request.method !== 'OPTIONS';
     const limiter = isWriteMethod ? writeRateLimiter : edgeRateLimiter;
@@ -57,8 +87,11 @@ export function proxy(request: NextRequest) {
 
   const response = NextResponse.next();
 
-  // Keep auth & private account dashboards crawlable cleanly while preventing indexation
-  if (
+  // Prevent search engine indexation or CDN caching of any admin/login routes
+  if (isAdminPath || isPrivatePortalLogin || isProtectedAdminApi) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    response.headers.set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+  } else if (
     pathname === '/login' ||
     pathname === '/sign-up' ||
     pathname === '/dashboard' ||
@@ -87,7 +120,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Scope middleware strictly to API endpoints & locked admin/moderation portals
+  // Scope middleware strictly to API endpoints & locked admin/moderation/private login portals
   // so static/ISR HTML pages serve straight from Vercel CDN without extra origin hits.
   matcher: [
     '/api/:path*',
@@ -97,5 +130,7 @@ export const config = {
     '/local-biz/admin/:path*',
     '/moderation',
     '/moderation/:path*',
+    '/portal-access',
+    '/portal-access/:path*',
   ],
 };

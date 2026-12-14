@@ -113,27 +113,17 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     e.preventDefault();
     if (!email.trim() || !password.trim()) return;
 
-    const isAdmin =
-      email.trim().toLowerCase() === 'admin@grouphub.com' || password.trim() === 'admin123';
-
     let userRole: UserRole = 'normal';
-    if (isAdmin) {
-      userRole = 'admin';
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('grouphub_admin_authenticated', 'true');
-      }
-    } else if (selectedRole === 'seller') {
+    if (selectedRole === 'seller') {
       userRole = 'seller';
     } else if (selectedRole === 'group_admin') {
       userRole = 'group_admin';
-    } else {
-      userRole = 'normal';
     }
 
     const registeredUser: UserProfile = {
-      id: isAdmin ? 'usr_admin' : `usr_${selectedRole}_${Date.now()}`,
+      id: `usr_${selectedRole}_${Date.now()}`,
       email: email.trim(),
-      name: isAdmin ? 'Super Admin' : (name.trim() || email.split('@')[0] || currentRoleCfg.defaultName),
+      name: name.trim() || email.split('@')[0] || currentRoleCfg.defaultName,
       whatsappNumber: whatsappNumber.trim() || '+91 98765 43210',
       country: country || 'India',
       state: state || 'Tamil Nadu',
@@ -153,12 +143,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     storeUser(registeredUser);
     if (onLoginSuccess) onLoginSuccess(registeredUser);
     onClose();
-
-    if (isAdmin) {
-      router.push('/admin');
-    } else {
-      router.push(currentRoleCfg.redirectUrl);
-    }
+    router.push(currentRoleCfg.redirectUrl);
   };
 
   const handleQuickDemoLogin = (roleKey: LoginModalRole) => {
