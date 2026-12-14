@@ -18,14 +18,15 @@
 ## Vertical 2: Nammabus (Local Services, Verified Merchants & B2B Suppliers)
 - Main Directory: /local-biz and /local-biz/businesses
 - Programmatic City & Category Hubs: /local-biz/in/{city-slug} and /local-biz/in/{city-slug}/{category-slug}
-  - Priority Tamil Nadu & South India Cities: /local-biz/in/chennai, /local-biz/in/coimbatore, /local-biz/in/madurai, /local-biz/in/trichy, /local-biz/in/salem, /local-biz/in/tiruppur, /local-biz/in/bangalore, /local-biz/in/hyderabad, /local-biz/in/kochi
+  - Priority Tamil Nadu & South India Cities: /local-biz/in/chennai, /local-biz/in/coimbatore, /local-biz/in/madurai, /local-biz/in/trichy, /local-biz/in/salem, /local-biz/in/tiruppur, /local-biz/in/bengaluru, /local-biz/in/hyderabad, /local-biz/in/kochi
   - Major National Metros: /local-biz/in/mumbai, /local-biz/in/delhi, /local-biz/in/pune, /local-biz/in/ahmedabad, /local-biz/in/kolkata, /local-biz/in/jaipur
 - URL Pattern (Individual Business): /local-biz/businesses/{slug}
 - Key Categories: Home Services & Repairs, Electricians & Plumbers, AC & Appliance Service, Wedding Photographers, Caterers & Home Bakers, Boutiques & Tailors, Packers & Movers, Building Contractors, PGs & Rentals, B2B Wholesale & Manufacturing, Industrial Machinery, Solar Panels, Textile & Apparel, Healthcare & Clinics.
 - Conversion & Trust Signals: Direct Call, Direct WhatsApp Chat, Multi-Vendor 60-Second Quote Matcher (/api/v1/leads), GST Verification & Year Established badges, Pincode/District search, Google Maps Directions.
 
-## Editorial Content & 100 Cluster A–J SEO + GEO Guides
-- Safety Guides & Directory Roundups: /blog and /blog/{slug} (125 total articles including all 100 Cluster A–J SEO & GEO guides)
+## Editorial Content & SEO + GEO Guides
+- Safety Guides & Directory Roundups: /blog and /blog/{slug} (145 indexed guides across Clusters A–J, Batch 1, and 2027 Master Plan articles)
+- Bilingual Tamil Nadu Hubs (hreflang en-IN ⇄ ta-IN): /india/tamil-nadu, /ta/india/tamil-nadu, /india/tamil-nadu/chennai, /ta/india/tamil-nadu/chennai
 - Clusters Covered:
   - A. General WhatsApp Groups (10 articles: Main India Directory, Best 2026, Free Links, Latest Updates, Popular, Active, Public vs Private, Interests, New, Discovery)
   - B. Education & Students (12 articles: Indian Students, School, College, NEET, JEE, UPSC, TNPSC, SSC/Railway, Banking, English Learning, Coding, Competitive Study Material)

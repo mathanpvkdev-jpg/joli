@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import { SEED_CATEGORIES } from '@/lib/local-biz/seed-data';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 
 export const metadata: Metadata = {
-  title: 'Nammabus – India\'s Trusted Local Business & Service Directory',
+  title: 'Nammabus – Verified Local Business Directory India',
   description: 'Discover verified local businesses, home technicians, wedding photographers, caterers, tailors, and B2B manufacturers across 300+ Indian cities with zero broker commissions.',
   keywords: [
     'local business directory India',
@@ -40,35 +39,10 @@ export const metadata: Metadata = {
   },
 };
 
-const localBizDirectorySchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Nammabus India Local Business & Services Catalog',
-  description: 'Verified directory of local businesses, technicians, B2B suppliers, and service providers across India.',
-  itemListElement: SEED_CATEGORIES.map((cat, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    item: {
-      '@type': 'Service',
-      name: cat.name,
-      description: `Verified ${cat.name} businesses, shops, and service providers across India.`,
-      url: `${siteUrl}/local-biz/businesses?category=${encodeURIComponent(cat.slug)}`,
-    },
-  })),
-};
-
 export default function LocalBizLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBizDirectorySchema) }}
-      />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

@@ -13,10 +13,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'JoinGroupLinks.in – Active WhatsApp, Arattai & Telegram Group Links | Nammabus',
-    template: '%s | JoinGroupLinks.in & Nammabus',
+    default: 'JoinGroupLinks.in – WhatsApp, Arattai & Telegram Group Links',
+    template: '%s | JoinGroupLinks.in',
   },
-  description: "Browse 1,000+ verified WhatsApp, Arattai (by Zoho), Telegram, Instagram, YouTube, X, Discord & Facebook group links across India and worldwide, plus Nammabus local businesses.",
+  description: "Browse verified WhatsApp, Arattai (by Zoho), Telegram, Instagram, YouTube, X & Discord group links across India and worldwide, plus Nammabus local businesses.",
   keywords: [
     'WhatsApp group links India',
     'Chennai job WhatsApp groups',
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_IN',
     url: siteUrl,
-    siteName: 'Nammabus & GroupHub',
-    title: 'Nammabus & GroupHub – Verified Business Directory & Searchable Group Links',
-    description: "Discover 50,000+ active WhatsApp & Telegram communities, verified local merchants, and instant PlayZone games across India.",
+    siteName: 'JoinGroupLinks.in & Nammabus',
+    title: 'JoinGroupLinks.in – Active Groups & Local Business Directory',
+    description: "Discover active WhatsApp, Arattai & Telegram communities, verified local merchants, and free PlayZone games across India.",
     images: [
       {
         url: `${siteUrl}/og-image.png`,
@@ -103,11 +103,6 @@ const organizationSchema = {
     '@type': 'PostalAddress',
     addressCountry: 'IN',
   },
-  sameAs: [
-    'https://twitter.com',
-    'https://facebook.com',
-    'https://instagram.com',
-  ],
 };
 
 const websiteSchema = {

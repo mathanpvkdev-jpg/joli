@@ -22,11 +22,14 @@
 - Multi-Platform Broadcast Channels Hub: https://joingrouplinks.in/channels
 - X (Twitter) Communities Hub: https://joingrouplinks.in/x
 - ChatGPT & AI Assistants Guide (Gemini AI, Grok AI, Claude AI, Antigravity, Codex, Claude Code, Meta AI, Qwen AI): https://joingrouplinks.in/chatgpt
+- Tamil Nadu WhatsApp & Telegram Groups (English): https://joingrouplinks.in/india/tamil-nadu
+- Tamil Nadu Native Tamil Groups Hub (தமிழ்): https://joingrouplinks.in/ta/india/tamil-nadu
+- Chennai Community Groups Hub: https://joingrouplinks.in/india/tamil-nadu/chennai
 - Verified Local Businesses Directory: https://joingrouplinks.in/local-biz/businesses
 - Pan-India Business Cities Index: https://joingrouplinks.in/local-biz/cities
 - Chennai Local Businesses Hub: https://joingrouplinks.in/local-biz/in/chennai
 - Coimbatore Local Businesses Hub: https://joingrouplinks.in/local-biz/in/coimbatore
-- Bangalore Local Businesses Hub: https://joingrouplinks.in/local-biz/in/bangalore
+- Bengaluru Local Businesses Hub: https://joingrouplinks.in/local-biz/in/bengaluru
 - Business Categories (40+ Services): https://joingrouplinks.in/local-biz/categories
 - B2B Wholesale & Factory Suppliers: https://joingrouplinks.in/b2b
 - Editorial Guides & Safety Articles: https://joingrouplinks.in/blog
@@ -59,7 +62,11 @@
 
 ## Machine-Readable Endpoints
 - Full LLM Directory Context: https://joingrouplinks.in/llms-full.txt
-- XML Sitemap: https://joingrouplinks.in/sitemap.xml
+- Master XML Sitemap: https://joingrouplinks.in/sitemap.xml
+- City Hubs Sitemap: https://joingrouplinks.in/sitemap-cities.xml
+- Category Hubs Sitemap: https://joingrouplinks.in/sitemap-categories.xml
+- Verified Listings Sitemap: https://joingrouplinks.in/sitemap-groups.xml
+- Guides & Blog Sitemap: https://joingrouplinks.in/sitemap-guides.xml
 - Public Search API: https://joingrouplinks.in/api/v1/search?q=chennai
 - Public Groups API: https://joingrouplinks.in/api/v1/groups
 - Public Businesses API: https://joingrouplinks.in/api/v1/businesses

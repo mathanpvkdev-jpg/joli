@@ -193,7 +193,7 @@ export function buildProgrammaticSeoMeta(opts: {
   const langLabel = languageName ? `${languageName} ` : '';
   const catLabel = categoryName ? `${categoryName} ` : '';
 
-  const title = `${langLabel}${catLabel}WhatsApp, Arattai & Telegram Groups in ${locationLabel}`;
+  const title = `${langLabel}${catLabel}WhatsApp & Telegram Groups in ${locationLabel}`;
   const description =
     matchingCount > 0
       ? `Browse ${matchingCount} checked ${langLabel.toLowerCase()}${catLabel.toLowerCase()}WhatsApp, Arattai, Telegram & community group links in ${locationLabel}. Direct invites, zero spam.`
