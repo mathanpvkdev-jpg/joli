@@ -14,8 +14,6 @@ export default function robots(): MetadataRoute.Robots {
     '/api/*',
     '/moderation',
     '/moderation/*',
-    '/portal-access',
-    '/portal-access/*',
   ];
 
   return {
