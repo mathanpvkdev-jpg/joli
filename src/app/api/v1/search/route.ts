@@ -83,7 +83,7 @@ export async function GET(request: NextRequest) {
           category: g.category,
           platform: g.platform,
           isVerified: g.isVerified,
-          url: `/groups/${g.id}`,
+          url: `/group/${g.slug}`,
         });
       }
     }
@@ -94,7 +94,12 @@ export async function GET(request: NextRequest) {
         totalCount: results.length,
         limit,
         nextCursor: results.length > limit ? 'next-cursor-token' : null,
-      })
+      }),
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+        },
+      }
     );
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : 'Search processing failed';

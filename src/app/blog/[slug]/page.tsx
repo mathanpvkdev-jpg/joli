@@ -12,6 +12,14 @@ import { GroupStore } from '@/lib/groups/store';
 import { buildGroupItemListSchema } from '@/lib/seo-engine';
 import { BookOpen, Clock, Calendar, ChevronRight, HelpCircle, ArrowRight, Tag, ShieldCheck, Users } from 'lucide-react';
 
+export const revalidate = 604800;
+
+export async function generateStaticParams() {
+  return BLOG_POSTS.filter((p) => !p.canonicalPath).map((p) => ({
+    slug: p.slug,
+  }));
+}
+
 interface ArticlePageProps {
   params: Promise<{
     slug: string;
@@ -22,35 +30,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const resolvedParams = await params;
   const post = BLOG_POSTS.find((p) => p.slug === resolvedParams.slug);
 
-  if (!post) return { title: 'Article Not Found | GroupHub' };
+  if (!post) return { title: 'Article Not Found | JoinGroupLinks.in' };
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://joingrouplinks.in';
-
-  const allGroups = await GroupStore.getGroups();
-  const matchTokens = [
-    post.primaryKeyword || '',
-    post.category,
-    ...post.tags,
-  ]
-    .join(' ')
-    .toLowerCase()
-    .split(/\s+/)
-    .filter((w) => w.length > 3 && !['whatsapp', 'group', 'groups', 'links', 'india', 'active'].includes(w));
-
-  const scoredGroups = allGroups
-    .map((g) => {
-      const hay = `${g.name} ${g.description} ${g.category} ${g.language} ${g.city || ''} ${g.state || ''}`.toLowerCase();
-      const score = matchTokens.reduce((acc, tok) => (hay.includes(tok) ? acc + 1 : acc), 0);
-      return { g, score };
-    })
-    .sort((a, b) => b.score - a.score || (b.g.viewsCount || 0) - (a.g.viewsCount || 0));
-
-  const matchingGroups = scoredGroups.slice(0, 4).map((x) => x.g);
-
-  const itemListSchema =
-    matchingGroups.length > 0
-      ? buildGroupItemListSchema(siteUrl, `${post.title} – Featured Communities`, matchingGroups)
-      : null;
   const title = post.metaTitle || `${post.title} | GroupHub Blog`;
   const description = post.metaDescription || post.excerpt;
   const canonicalUrl = `${siteUrl}${post.canonicalPath || `/blog/${resolvedParams.slug}`}`;

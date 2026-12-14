@@ -14,7 +14,12 @@ export async function GET(request: NextRequest) {
       createSuccessResponse(
         { state: stateQuery, districts, totalCount: districts.length },
         { requestId }
-      )
+      ),
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=86400',
+        },
+      }
     );
   }
 
@@ -24,6 +29,11 @@ export async function GET(request: NextRequest) {
   };
 
   return NextResponse.json(
-    createSuccessResponse(payload, { requestId })
+    createSuccessResponse(payload, { requestId }),
+    {
+      headers: {
+        'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=86400',
+      },
+    }
   );
 }

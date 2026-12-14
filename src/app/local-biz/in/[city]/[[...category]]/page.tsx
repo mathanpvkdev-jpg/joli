@@ -6,10 +6,27 @@ import { LocalBizHeader } from '@/components/local-biz/LocalBizHeader';
 import { LocalBizFooter } from '@/components/local-biz/LocalBizFooter';
 import { BusinessCard } from '@/components/local-biz/BusinessCard';
 import { MultiQuoteBanner } from '@/components/local-biz/MultiQuoteBanner';
-import { SEED_CITIES, SEED_CATEGORIES } from '@/lib/local-biz/seed-data';
+import { SEED_CITIES, SEED_CATEGORIES, SEED_BUSINESSES } from '@/lib/local-biz/seed-data';
 import { LocalBizStore } from '@/lib/local-biz/store';
 import { getIndexationRobots } from '@/lib/seo-engine';
 import { MapPin, ChevronRight, Building2, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+
+export const revalidate = 86400;
+
+export async function generateStaticParams() {
+  const populatedSlugs = new Set<string>();
+  for (const b of SEED_BUSINESSES) {
+    const raw = (b.city_name || '').toLowerCase().trim();
+    const matched = SEED_CITIES.find(
+      (c) =>
+        c.name.toLowerCase() === raw ||
+        c.slug === raw.replace(/\s+/g, '-') ||
+        (raw === 'bangalore' && c.slug === 'bengaluru')
+    );
+    if (matched) populatedSlugs.add(matched.slug);
+  }
+  return Array.from(populatedSlugs).map((city) => ({ city }));
+}
 
 interface CityGeoPageProps {
   params: Promise<{

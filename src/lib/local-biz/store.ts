@@ -34,8 +34,15 @@ const SAVED_STORAGE_KEY = 'localbiz_saved';
 const CATEGORIES_STORAGE_KEY = 'localbiz_categories';
 const CITIES_STORAGE_KEY = 'localbiz_cities';
 
+// Server-side in-memory cache TTL (5 min) to stay well within Supabase Free Tier egress & connection limits
+const BIZ_SERVER_CACHE_TTL_MS = 5 * 60 * 1000;
+const BUSINESS_SELECT_COLUMNS =
+  'id, name, slug, description, short_description, logo_url, cover_image_url, phone, whatsapp, email, website, address, area, city_id, city_name, state, pincode, category_id, category_name, subcategory_id, subcategory_name, business_type, year_established, gst_number, status, verification_status, is_featured, is_active, views_count, rating, reviews_count, created_at, updated_at';
+
 class LocalBizStoreClass {
   private businesses: Business[] = [...SEED_BUSINESSES];
+  private serverDbCache: Business[] | null = null;
+  private serverDbCacheExpiresAt = 0;
   private categories: Category[] = [...SEED_CATEGORIES];
   private cities: City[] = [...SEED_CITIES];
   private products: Product[] = [...SEED_PRODUCTS];
@@ -46,6 +53,11 @@ class LocalBizStoreClass {
   private banners: Banner[] = [...SEED_BANNERS];
   private professionals: Professional[] = [...SEED_PROFESSIONALS];
   private initialized: boolean = false;
+
+  public invalidateServerCache() {
+    this.serverDbCache = null;
+    this.serverDbCacheExpiresAt = 0;
+  }
 
   constructor() {
     this.initStore();
@@ -171,27 +183,40 @@ class LocalBizStoreClass {
     let combinedPool: Business[] = [...this.businesses];
 
     if (isSupabaseConfigured && supabase) {
-      try {
-        const { data, error } = await supabase
-          .from('businesses')
-          .select('*')
-          .eq('is_active', true)
-          .order('created_at', { ascending: false })
-          .limit(200);
+      const hasValidServerCache =
+        typeof window === 'undefined' &&
+        this.serverDbCache !== null &&
+        Date.now() < this.serverDbCacheExpiresAt;
 
-        if (!error && data && data.length > 0) {
-          const seenSlugs = new Set<string>();
-          const merged: Business[] = [];
-          for (const b of [...(data as Business[]), ...this.businesses]) {
-            if (!seenSlugs.has(b.slug)) {
-              seenSlugs.add(b.slug);
-              merged.push(b);
+      if (hasValidServerCache) {
+        combinedPool = this.serverDbCache!;
+      } else {
+        try {
+          const { data, error } = await supabase
+            .from('businesses')
+            .select(BUSINESS_SELECT_COLUMNS)
+            .eq('is_active', true)
+            .order('created_at', { ascending: false })
+            .limit(200);
+
+          if (!error && data && data.length > 0) {
+            const seenSlugs = new Set<string>();
+            const merged: Business[] = [];
+            for (const b of [...(data as Business[]), ...this.businesses]) {
+              if (!seenSlugs.has(b.slug)) {
+                seenSlugs.add(b.slug);
+                merged.push(b);
+              }
+            }
+            combinedPool = merged;
+            if (typeof window === 'undefined') {
+              this.serverDbCache = merged;
+              this.serverDbCacheExpiresAt = Date.now() + BIZ_SERVER_CACHE_TTL_MS;
             }
           }
-          combinedPool = merged;
+        } catch {
+          // Fallback to local store
         }
-      } catch (e) {
-        // Fallback to local store
       }
     }
 
@@ -442,6 +467,7 @@ class LocalBizStoreClass {
           .single();
 
         if (!error && inserted) {
+          this.invalidateServerCache();
           return this.enrichBusiness(inserted as Business);
         }
         if (error) {
@@ -469,6 +495,7 @@ class LocalBizStoreClass {
       if (isSupabaseConfigured && supabase) {
         try {
           await supabase.from('businesses').update(updates).eq('id', id);
+          this.invalidateServerCache();
         } catch (e) {}
       }
       return true;

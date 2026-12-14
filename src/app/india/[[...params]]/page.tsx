@@ -5,6 +5,25 @@ import { generateGeoDirectoryMetadata } from '@/lib/geo-directory-helpers';
 
 export const revalidate = 86400;
 
+export async function generateStaticParams() {
+  return [
+    { params: [] },
+    { params: ['tamil-nadu'] },
+    { params: ['tamil-nadu', 'chennai'] },
+    { params: ['karnataka'] },
+    { params: ['karnataka', 'bengaluru'] },
+    { params: ['maharashtra'] },
+    { params: ['maharashtra', 'mumbai'] },
+    { params: ['tamil'] },
+    { params: ['tamil', 'education'] },
+    { params: ['english'] },
+    { params: ['english', 'jobs'] },
+    { params: ['english', 'education'] },
+    { params: ['english', 'technology'] },
+    { params: ['hindi'] },
+  ];
+}
+
 interface IndiaPageProps {
   params: Promise<{
     params?: string[];

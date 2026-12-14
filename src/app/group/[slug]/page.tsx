@@ -8,6 +8,10 @@ import { ClientGroupSlugFallback } from '@/components/ClientGroupSlugFallback';
 
 export const revalidate = 86400;
 
+export async function generateStaticParams() {
+  return INITIAL_GROUPS.map((g) => ({ slug: g.slug }));
+}
+
 interface GroupPageProps {
   params: Promise<{
     slug: string;
