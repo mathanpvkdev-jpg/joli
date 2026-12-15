@@ -163,7 +163,7 @@ export const RightPageScrollLine: React.FC = () => {
     <aside
       aria-label={hasJoinSteps ? 'Step 1 to Step 2 scroll progress bar' : 'Page scroll progress bar'}
       className={`fixed right-2 sm:right-4 z-40 flex flex-col items-center justify-between pointer-events-none select-none transition-all duration-200 ${
-        hasJoinSteps ? 'top-24 bottom-64 md:bottom-56' : 'top-28 bottom-64 md:bottom-56'
+        hasJoinSteps ? 'top-20 bottom-[316px] sm:bottom-[348px] md:bottom-[356px]' : 'top-24 bottom-[316px] sm:bottom-[348px] md:bottom-[356px]'
       }`}
     >
       {/* Top Action: STEP 1 or TOP */}
