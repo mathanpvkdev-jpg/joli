@@ -95,6 +95,7 @@ class GroupStoreClass {
         combined.push(g);
       }
     }
+    combined.sort((a, b) => (a.priorityRank ?? 99999) - (b.priorityRank ?? 99999));
     return combined;
   }
 
@@ -148,6 +149,8 @@ class GroupStoreClass {
         combined.push(g);
       }
     }
+
+    combined.sort((a, b) => (a.priorityRank ?? 99999) - (b.priorityRank ?? 99999));
 
     if (isServer) {
       this.serverCache = combined;

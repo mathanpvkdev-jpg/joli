@@ -53,6 +53,7 @@ export interface Group {
   status: GroupStatus;
   isVerified: boolean;
   isFeatured: boolean;
+  priorityRank?: number;
   lastChecked: string;
   reportsCount: number;
   viewsCount: number;

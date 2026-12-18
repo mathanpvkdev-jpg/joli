@@ -3,6 +3,7 @@ import { SEO_GEO_50_ARTICLES } from './seo-geo-articles';
 import { BATCH1_WHATSAPP_ARTICLES } from './batch1-whatsapp-articles';
 import { MASTER50_BATCH1_CATEGORY_A } from './master50-batch1-category-a';
 import { EXTRA_200_CATEGORIES } from './extra-categories';
+import { INDIA_STATE_WHATSAPP_GROUPS } from './india-state-channels';
 
 export const PLATFORM_MAP: Record<
   Platform,
@@ -354,6 +355,7 @@ const INSTAGRAM_GROUPS: Group[] = TOP_INSTAGRAM_COMMUNITIES.map((ig, idx) => ({
 }));
 
 export const INITIAL_GROUPS: Group[] = [
+  ...INDIA_STATE_WHATSAPP_GROUPS,
   {
     id: 'demo-001',
     name: '[OFFICIAL ARATTAI] Zoho Developer & Startup Network 🇮🇳',

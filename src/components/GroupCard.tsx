@@ -111,12 +111,12 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
         {/* Top color accent bar */}
         <div className={`h-1 w-full bg-gradient-to-r ${pStyle.gradient}`} />
 
-        {/* Featured Badge Overlay */}
+        {/* Featured / Priority Badge Bar */}
         {group.isFeatured && (
-          <div className="absolute top-3 right-3 z-10">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-md shadow-amber-500/30">
+          <div className="px-4 pt-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-sm">
               <Zap className="w-3 h-3 fill-slate-950" />
-              SPONSORED
+              {group.priorityRank ? `TOP PRIORITY #${group.priorityRank}` : 'SPONSORED'}
             </span>
           </div>
         )}

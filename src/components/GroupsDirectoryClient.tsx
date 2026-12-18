@@ -13,6 +13,7 @@ import { GroupStore } from '@/lib/groups/store';
 import { ENABLE_GOOGLE_FORMS } from '@/lib/forms-config';
 import { SUPPORTED_LANGUAGES } from '@/lib/seo-engine';
 import { GroupCard } from '@/components/GroupCard';
+import { IndiaStatesChannelsBanner } from '@/components/IndiaStatesChannelsBanner';
 import { AdSenseUnit } from '@/components/AdSenseUnit';
 
 const GROUP_LANGUAGES = ['All', ...SUPPORTED_LANGUAGES.map((l) => l.name)];
@@ -89,15 +90,18 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
         !(g.language || 'English').toLowerCase().includes(selectedLanguage.toLowerCase())
       )
         return false;
-      if (
-        selectedState !== 'All' &&
-        !(g.state || '').toLowerCase().includes(selectedState.toLowerCase())
-      )
-        return false;
+      if (selectedState !== 'All') {
+        const stLower = selectedState.toLowerCase();
+        const gState = (g.state || '').toLowerCase();
+        const isDelhiMatch = stLower.startsWith('delhi') && gState === 'delhi';
+        if (!isDelhiMatch && !gState.includes(stLower)) return false;
+      }
       if (verifiedOnly && !g.isVerified) return false;
       return true;
     }).sort((a, b) => {
       if (sortBy === 'members') return b.memberCount - a.memberCount;
+      const rankDiff = (a.priorityRank ?? 99999) - (b.priorityRank ?? 99999);
+      if (rankDiff !== 0) return rankDiff;
       if (sortBy === 'latest') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       return (b.viewsCount || 0) - (a.viewsCount || 0);
     });
@@ -387,9 +391,10 @@ export function GroupsDirectoryClient({ initialGroups }: { initialGroups?: Group
           </section>
 
           {/* ========================================================
-              3. POPULAR & RECENTLY ADDED GROUPS GRID
+              3. TOP PRIORITY INDIA 28 STATES & 8 UTs + GROUPS GRID
              ======================================================== */}
           <section className="w-full py-space-xl px-gutter max-w-7xl mx-auto space-y-6">
+            <IndiaStatesChannelsBanner />
             {/* Competitor-grade Quick Intent & Language Discovery Bar */}
             <div className="bg-surface-container-low rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
